@@ -125,6 +125,25 @@ What is genuinely missing is this:
   `RESULTS.md` §S3b-D and `CLAIMS.md` §4c. **New prohibition:** the within-model α/PV rank reversal is
   descriptive only — n = 3, post-hoc, exact-reversal probability 1/6, never with a p-value.
 
+- ✅ **D. DONE 2026-08-15 20:10 — the variance decomposition** (this was item C above; see there).
+- ✅ **E. DONE 2026-08-15 21:10 — answer-set mass BY ITEM POSITION.** `check_mass_by_position.py`
+  → `mass_by_position.csv`. **This falsified a claim `CLAIMS.md` §4b was already licensing.** The
+  8B's first item is **0.821–0.926, the worst in the ladder** (the 0.98–0.996 range came from the
+  1.5B rungs only, and `diag_8b_ryff.json` never stored a first-item value). The regimes differ in
+  the **direction** of the trend: 8B **converges** (ρ +0.436/+0.449/+0.713, p ≤ .004) to 1.000 from
+  item 10; both 1.5B rungs **decay** (ρ −0.891 to −0.474) to 0.107–0.243. Guard reproduces
+  `diag_ryff_1p5b.json`'s first/mean/min to 1e-6 on all six frames. §4b struck and corrected in
+  place; §4d added. **Checklist item upgraded to "report answer-set mass by position"** — a
+  single-item check ranks these systems backwards.
+- ✅ **F. DONE 2026-08-15 21:20 — what makes a null hard.** `analyze_null_choice.py` →
+  `metrics_null_choice.csv`, **zero new compute**. **α ranks the nulls in the opposite order to
+  their actual hardness:** N1b (α = 0.919, PV = 0.000%) is the **easiest** null for **3/3** models;
+  N2 (α = −0.606, PV = 44.2%, more than any real model) is the **hardest**. The thesis, a third
+  time, **with no model involved**. Robustness: the 8B excludes 0.5 vs **5/5** nulls (0.823–0.897),
+  both 1.5B rungs vs **1/5** in the wrong direction — **the dissociation survives every choice of
+  null.** New mandatory disclosure (§4e): the headline 0.897 is against the *easiest* null and must
+  be quoted with the range. No p-value permitted (n = 5, ties at PV = 0).
+
 **Refused from that review: splitting into "Study A / Study B" with administration-sensitivity as a
 co-equal second study.** At T−44h with zero words written, two framings, two related-work sections and
 a 150-word abstract carrying both is the largest single risk to the submission — and it runs against
@@ -160,8 +179,14 @@ Do not start any of these while a blocker is open. They are upside, not requirem
   administration-induced (coherence 0.246 → 0.794) and the 8B sign reversal **recovers K&E's published
   direction** (d −0.592 → +0.293). Answer-set mass 0.0007 → 1.0000. Core Ryff result untouched
   (its own mass is 0.9955–0.9979). See `RESULTS.md` §S5, `CLAIMS.md` §3, `PREREGISTRATION.md` D6.
-- **Chat administration at the 1.5B rungs** (~5 min, HF). The only thing needed to say whether the
-  1.5B acquiescence is likewise administration-induced. Currently we make no claim there.
+- 🔄 **Chat administration at the 1.5B rungs — RUNNING 2026-08-15 21:35 as `D7`.**
+  **Pre-registered before the run** (`PREREGISTRATION.md` D7, commit `60d1a48`) with four
+  predictions and an explicit falsification condition: **if the AUC interval under chat
+  administration excludes 0.5, a material part of the headline dissociation was a response-
+  formatting artifact and the paper must say so.** Instruct rung only — the base checkpoint ships a
+  ChatML template it was never trained against, and `model_runner.py` chose the plain prompt
+  precisely so base/instruct would not be confounded by formatting. `run_ryff_chat_1p5b.py` →
+  `analyze_d7.py`, which scores P1–P4 against their stated thresholds.
 - **A frontier API rung** — the one thing that would most strengthen the acquiescence claim.
   Bounded cost, out of pocket. Would let us say something about frontier scale, which we currently cannot.
 - **A float32 8B rung** to break the size/quantisation confound. Needs hardware we do not have locally;
