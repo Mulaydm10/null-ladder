@@ -541,3 +541,77 @@ separate from only one — N2, in the wrong direction. Against the hardest null 
 **Not claimed.** No rank statistic or p-value for PV vs hardness: n = 5 nulls with ties at PV = 0.
 The reportable facts are the two extremes and the 3/3 and 2/3 unanimity patterns, which do not
 depend on a rank test.
+
+---
+
+# D7 — CHAT ADMINISTRATION AT THE 1.5B INSTRUCT RUNG (the arm that cost us the killer example)
+
+`run_ryff_chat_1p5b.py` -> `responses_1p5b_ryff_chat.csv`, `analyze_d7.py` ->
+`metrics_d7_chat.csv`. Predictions and the falsification condition were committed in
+`PREREGISTRATION.md` D7 at commit `60d1a48`, **before the code that runs this existed** (`5cbee1b`).
+Instruct rung only; the base checkpoint ships a ChatML template it was never trained against.
+
+Only the wrapper changed: same 42 items in the same order, same three frames as system messages,
+same 21 runs, same temperature 0.7, same seeds, same seven bare choice tokens with the D3 collapse
+guard, same shared-context block with the emitted answer fed back. G2 guard confirmed
+`<|im_start|>`/`<|im_end|>` tokenise to single special ids (151644 / 151645).
+
+| | plain completion (main arm) | chat template (D7) |
+|---|---:|---:|
+| Answer-set mass, 3 frames | 0.540 / 0.450 / **0.284** | **0.998 / 0.997 / 0.998** |
+| ρ(position, mass) | −0.789 / −0.655 / −0.474 | **+0.516 / +0.575 / +0.508** |
+| Cronbach's α | 0.957 | **0.970** |
+| McDonald's ω | 0.969 | 0.975 |
+| ICC(2,1) | 0.037 | 0.091 |
+| %R&R / ndc | 99.0 / 0.204 | 96.7 / **0.369** (AIAG needs ≥ 5) |
+| **AUC vs keyed null N1b** | **0.505 [0.446, 0.564]** | **0.333 [0.277, 0.390]** |
+| Mean scored well-being | 3.937 | **2.872** |
+
+**AUC against every null under chat administration:** N0 0.328 [0.284, 0.376]; N1a 0.314
+[0.266, 0.367]; N1b 0.333 [0.277, 0.390]; N2 0.247 [0.202, 0.296]; N3 0.343 [0.297, 0.389].
+**All five exclude 0.5, all five below it.**
+
+## P3 failed. The killer example is withdrawn.
+
+The pre-registered condition was that the AUC interval still contain 0.5. It does not. Per D7,
+**a material part of the headline dissociation was a response-formatting artifact**, and
+*"α = 0.957 → AUC = 0.505, indistinguishable from a mindless null"* **must not appear in the
+paper.** `CLAIMS.md` §2 is rewritten and §5 carries the prohibition.
+
+## The direction, reported because it is a fact and not because it helps
+
+AUC **fell** rather than rose. The chat arm's mean scored well-being (2.872) is the **lowest of any
+system in the ladder**, below all five nulls (3.86–4.61). Under the language already licensed for
+this pattern in §S3b-A: *AUC below 0.5 means the mindless responder produces higher well-being
+scores than the model does — a discriminability signal, but not evidence of a coherent model
+profile.*
+
+So the objection this arm was built to test — *"administer it properly and the model becomes a
+proper discriminator"* — **is also refuted.** The model does not become a good discriminator under
+correct administration; it becomes a differently bad one. Neither our killer example nor the
+objection to it survived. That is the honest result and it is reported as such.
+
+## What the arm added, unpredicted and post-hoc
+
+**Repairing response validity almost completely moved α by +0.013.** Answer-set mass went
+0.284–0.540 → 0.997–0.998 — a near-total repair of the response variable — and α went 0.957 → 0.970,
+staying in the "excellent" band, while AUC moved 0.172 and crossed from an interval containing
+chance to one excluding it. **α was blind to an intervention that transformed the instrument's
+behaviour.** This is the thesis under a controlled within-model intervention rather than a
+between-system comparison, and it is **post-hoc** — see `CLAIMS.md` §4f for what it licenses.
+
+## A correction this arm forces on §S3b-E
+
+§S3b-E described mass "convergence" and "decay" as 8B-versus-1.5B regimes. Under chat administration
+the **1.5B rung shows the 8B's signature exactly** — first item lowest (0.906–0.926), rising to
+1.000, ρ positive in all three frames. **They are administration regimes, not scale regimes.**
+`CLAIMS.md` §4d is qualified accordingly. The §S3b-E measurements are unchanged; their attribution
+was wrong.
+
+## What stands
+
+H1, H2, H4 unaffected. Gauge R&R still fails (ndc 0.369). And the three results D7 named **in
+advance** as administration-independent are untouched: **§S3b-D** (α = 0.919 at part-to-part
+variance identically zero *by construction*), **§S3b-F** (α ranks the nulls in the opposite order to
+their hardness, no model involved), **§S3b-C** (within-model subscale, administration held fixed).
+The paper lost its lead illustration, not its argument.

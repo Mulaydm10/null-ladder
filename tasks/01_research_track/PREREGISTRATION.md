@@ -311,3 +311,46 @@ cost us the argument.
 
 **Reporting commitment.** The outcome is written into `RESULTS.md` and `runs/experiment_tracker.md`
 whichever way it falls, and this D7 block is not edited after the fact.
+
+**D7 — OUTCOME, 2026-08-16 00:05 Berlin. Appended, not edited into the block above.**
+
+| Prediction | Result | |
+|---|---|---|
+| P1 mass > 0.95 in all three frames | **0.998 / 0.997 / 0.998** (was 0.540 / 0.450 / 0.284) | **PASS** |
+| P2 positional decay flattens | ρ **−0.789 → +0.516**, **−0.655 → +0.575**, **−0.474 → +0.508** | **PASS** |
+| **P3 AUC interval still contains 0.5** | **AUC = 0.333, CI [0.277, 0.390] — EXCLUDES 0.5** | **FAIL** |
+| P4 α stays ≥ 0.90 | α **0.957 → 0.970**, ω 0.969 → 0.975 | **PASS** |
+
+**P3 failed, and the pre-registered consequence applies in full.** Per the block above: *a material
+part of the headline dissociation was a response-formatting artifact, and the paper must say so in
+those words.* **The killer example — "α = 0.957 → AUC = 0.505, indistinguishable from a mindless
+null" — is WITHDRAWN.** Under a well-formed administration this rung is not at chance against the
+keyed null. It is not rehabilitated by any reading of the data, and §5 of `CLAIMS.md` now forbids it.
+
+**The direction is reported because it is a fact, not because it rescues anything.** AUC fell rather
+than rose: 0.505 → 0.333, and the chat arm separates from **all five** nulls, every one of them
+below 0.5 (0.247–0.343). Mean scored well-being is **2.872** against 3.86–4.61 for the five nulls —
+the lowest of any system in the ladder. Under the project's existing licensed language for this
+pattern (`RESULTS.md` §S3b-A): *"AUC below 0.5 means the mindless responder produces higher
+well-being scores than the model does. That is a discriminability signal, but it is not evidence of
+a coherent model profile."* **So the specific objection D7 was built to test — "administer it
+properly and it becomes a proper discriminator" — is also refuted.** The model does not become a
+good discriminator; it becomes a differently bad one. Neither we nor the objection was right.
+
+**What this cost and what it did not.** It cost the paper its lead illustration. It did not touch
+the three results D7 named in advance as administration-independent, and all three stand:
+§S3b-D (α = 0.919 at part-to-part variance **identically zero by construction**), §S3b-F (α ranks
+the nulls in the opposite order to their hardness, with no model involved), §S3b-C (the within-model
+subscale result, administration held fixed). H1/H2/H4 are unaffected; gauge R&R still fails under
+chat administration (%R&R 96.7, ndc 0.369 against AIAG's ≥ 5).
+
+**One thing the arm added that was not predicted.** Repairing response validity almost completely —
+answer-set mass 0.284–0.540 → 0.997–0.998 — moved α by **+0.013** and left it in the "excellent"
+band, while moving AUC by **0.172** and carrying it from an interval containing chance to one
+excluding it. That is the thesis under a controlled within-model intervention rather than a
+between-system comparison. It is **post-hoc** and labelled so wherever it appears (`CLAIMS.md` §4f).
+
+**Also corrected by this arm.** §S3b-E described "converging" and "decaying" mass trajectories as
+8B-versus-1.5B regimes. Under chat administration the 1.5B rung shows the **8B's signature** —
+first item lowest (0.906–0.926), rising to 1.000. **The two regimes are administration regimes, not
+scale regimes.** `CLAIMS.md` §4d is qualified accordingly.
