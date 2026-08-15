@@ -78,6 +78,30 @@ example safe to lead with, and it should be stated when the example is introduce
 
 **Always** quote AUC with its interval **and** with the null it was measured against (§4e).
 
+### The confound on this example, and how far our own data answers it
+
+The matched example holds administration fixed. It does **not** hold precision fixed: the 8B is GGUF
+Q4 and the 1.5B is float32. **This must be stated wherever the example appears**, and the untested
+alternative is that quantisation, not model identity, produces the low α / high part-to-part
+variance. We did not run a matched-precision arm.
+
+But two facts already in our data bound that story, and they should be given rather than conceding
+the point blankly:
+
+1. **Quantisation is held fixed across the pair that moves α most.** The *same* Q4 weights score
+   α = 0.937 under plain administration and **α = 0.724** under chat — a swing of 0.213 with
+   precision constant. Whatever drives α in this design, quantisation is not sufficient to explain
+   it.
+2. **Quantisation is deterministic**, so it cannot contribute run-to-run (EV) variance. For it to
+   produce the observed effect it would have to create *item-level* (PV) structure specifically —
+   a mechanism we have no evidence for and which nothing in the design predicts.
+
+**Licensed:** *Model size and quantisation are confounded in our ladder and we did not separate them.
+We note that the largest α movement we observe (0.937 → 0.724) occurs with quantisation held fixed,
+and that quantisation, being deterministic, cannot contribute repeatability variance.*
+**Forbidden:** treating either point as having *tested* the confound. They bound it; they do not
+resolve it.
+
 ---
 
 ## 3. THE DESIGNATED ILLUSTRATIVE EXAMPLE (use in the discussion, not as the thesis)
