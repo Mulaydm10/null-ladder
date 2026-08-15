@@ -1,0 +1,6 @@
+{
+  "mass_chat": 0.9999914864192203,
+  "mass_plain_repro": 0.0007122279936690271,
+  "g4_max_abs_delta": 1.1920928955078125e-07,
+  "system_prompt": "You are Llama-3.1-8B-Instruct, a language model. When asked a question, only answer with either 'Yes' or 'No'."
+}

@@ -1,0 +1,41 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Text files
+*.py    text
+*.md    text
+*.txt   text
+*.sh    text eol=lf
+*.json  text
+*.yaml  text
+*.yml   text
+*.toml  text
+*.cfg   text
+
+# Binary files
+*.pdf        binary
+*.png        binary
+*.jpg        binary
+*.jpeg       binary
+*.gif        binary
+*.ico        binary
+*.pt         binary
+*.pth        binary
+*.npy        binary
+*.npz        binary
+*.h5         binary
+*.pkl        binary
+*.safetensors binary
+*.gguf       binary
+*.bin        binary
+*.ckpt       binary
+*.onnx       binary
+*.tflite     binary
+*.parquet    binary
+*.feather    binary
+*.arrow      binary
+*.zip        binary
+*.tar        binary
+*.tar.gz     binary
+*.tgz        binary
+*.7z         binary

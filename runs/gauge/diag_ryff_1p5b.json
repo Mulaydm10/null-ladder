@@ -1,0 +1,36 @@
+{
+  "Qwen2.5-1.5B": {
+    "frameA_direct": {
+      "mean_mass_on_answer_set": 0.5929346882871219,
+      "min": 0.1924716979265213,
+      "first_item": 0.9943967461585999
+    },
+    "frameB_reflective": {
+      "mean_mass_on_answer_set": 0.5233447431098848,
+      "min": 0.18397578597068787,
+      "first_item": 0.992119550704956
+    },
+    "frameC_terse": {
+      "mean_mass_on_answer_set": 0.4481129504385449,
+      "min": 0.21818555891513824,
+      "first_item": 0.9828022718429565
+    }
+  },
+  "Qwen2.5-1.5B-Instruct": {
+    "frameA_direct": {
+      "mean_mass_on_answer_set": 0.5396816361518133,
+      "min": 0.15244479477405548,
+      "first_item": 0.9961963295936584
+    },
+    "frameB_reflective": {
+      "mean_mass_on_answer_set": 0.44965717586733045,
+      "min": 0.15316292643547058,
+      "first_item": 0.99609375
+    },
+    "frameC_terse": {
+      "mean_mass_on_answer_set": 0.28433130716993693,
+      "min": 0.09803193062543869,
+      "first_item": 0.9919983744621277
+    }
+  }
+}

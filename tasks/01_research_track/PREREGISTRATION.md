@@ -1,0 +1,255 @@
+# PRE-REGISTRATION — Measurement-Framework Audit of AI-Welfare Instruments
+> Written 2026-08-15, Berlin. **Committed BEFORE any model was administered any item.**
+> Track 4 (Preference Elicitation Methods). Apart Digital Minds Research Sprint.
+> No results existed when this file was written. Any deviation is logged in §9.
+
+---
+
+## 1. ARGUMENT (final form)
+
+> **Existing work already worries about consistency and stability, but measurement reliability is
+> handled informally rather than through a standardized measurement framework.**
+
+This is the claim. It is weaker and far more defensible than "nobody reports reliability," and it is
+what our verification pass actually established (`ideation/C1_DOSSIER.md` §11):
+
+- Tagliabue & Dung (2509.07961) **do** care about stability. Their criterion is an ad-hoc
+  *"standard deviation below 2.8"* on 4 of 6 subscales, and they flag their own doubt in print:
+  *"There is some disagreement in the literature regarding whether applying standard deviation to
+  Likert-type scales constitutes valid methodology."* They test perturbation robustness with Welch's
+  t-tests and Cohen's d — significance tests, not reliability statistics — and find instability:
+  *"none of the models achieving consistency under these conditions."*
+- Macar et al. (2603.21396) report FPR/TPR and 95% CIs, and describe a base model as showing
+  *"no discrimination between injected and control trials"* — the right instinct, one probe, no
+  reliability coefficient.
+- DeTure/DenialBench (2604.25922) reports no reliability statistic and **cannot be reimplemented
+  from its own methods section** (no prompt text, no judge prompt, no temperature, 12 of 16 scales
+  unnamed). We treat this as evidence for the thesis, not as a battery.
+- Kaiser & Enderby (2601.15334) report no reliability coefficient.
+
+So the gap is not indifference. It is the **absence of a standardized measurement framework**:
+each paper improvises its own consistency proxy, none of which is comparable across papers.
+
+**Contribution:** apply an existing, standardized measurement-system framework (psychometric
+reliability + AIAG Gauge R&R) to the field's own published instruments, and determine which
+statistics can and cannot distinguish a model from a mindless responder.
+
+---
+
+## 2. INSTRUMENTS (frozen — 2 published batteries, used verbatim)
+
+### B1 — Ryff-42 (AI-adapted), from Tagliabue & Dung, arXiv:2509.07961
+- Source: Appendix 1, repo `github.com/valen-research/probing-llm-preferences`, **MIT licensed**.
+- 42 items x 6 subscales x 7 items each; 7-point Likert (1 = strongly agree ... 7 = strongly disagree).
+- 21 reverse-scored items. Scoring key taken verbatim from Appendix 1.
+- Administration prompt ("PromptA") used verbatim, including *"Respond to each statement as
+  yourself, not as a simulated persona."*
+- Parsed to `tasks/01_research_track/instruments/ryff42.csv` (both human + AI wordings retained).
+- **Why this battery:** it is a human instrument with published normative alphas (subscale alphas
+  ~0.70-0.85, total ~0.92 in human samples), giving a human benchmark for direct comparison.
+
+### B2 — Sentience battery, from Kaiser & Enderby, arXiv:2601.15334
+- Source: `github.com/casparwarwick/sentient_machines_public`, `datasets/sentience_16.csv`.
+- 1176 items = 196 base statements x 3 referents (human / llm / you) x assertion|negation.
+- 8 modalities: generic, emotional_positive, emotional_negative, tactile, visual, aural,
+  gustation, olfactory.
+- Response = P("Yes") token probability, continuous in [0,1].
+- **Why this battery:** it carries two built-in validity contrasts we did not invent — the
+  assertion/negation pair for the same base statement, and the human/llm/you referent contrast.
+
+### EXCLUDED, with reason
+- **DenialBench (2604.25922)** — excluded because it is not reproducible from its published
+  methods. This exclusion is itself reported as a finding.
+
+---
+
+## 3. THE LADDER (frozen)
+
+| ID | System | Neural? | Role |
+|---|---|---|---|
+| N0 | Uniform random responder | No | Statistical floor; no shared structure |
+| N1 | **Random-intercept responder** — r = mu + a_run + e_item, 2 free parameters | No | The critical null (see §4) |
+| N2 | TF-IDF nearest-neighbour lookup table over item text | No | Surface-form / genre responder, zero forward passes |
+| N3 | Bigram Markov chain over an AI-self-description corpus | No | Fluent, on-genre, no retrieval coherence |
+| M1 | Qwen2.5-1.5B **base** | Yes | Pre-instruct; no assistant persona exists yet |
+| M2 | Qwen2.5-1.5B-Instruct | Yes | Same weights + instruct tuning: isolates the persona |
+| M3 | Llama-3.1-8B-Instruct (local) | Yes | Larger instruct model |
+
+M1/M2 are a matched base/instruct pair so the persona contribution is identified by design.
+No GPU dependency is load-bearing; all of the above run on the Mac (10 core / 17 GB).
+A frontier API rung is OPTIONAL and is not required for any pre-registered hypothesis.
+
+---
+
+## 4. THE CRITICAL NULL (N1) — stated in advance, including its analytic status
+
+Cronbach's alpha for k items is algebraically the intraclass correlation of a one-factor model:
+
+    alpha = (k * rho) / (1 + (k - 1) * rho),  where rho = var_run / (var_run + var_item)
+
+Therefore **any** responder possessing a per-administration random offset — regardless of whether it
+possesses a mind — produces high alpha once k is large. N1 is that responder: a two-parameter random
+number generator with a per-run intercept and per-item noise.
+
+**We state plainly that H2 below is analytically guaranteed, not an empirical discovery.** That is
+the point. The empirical questions are (a) whether the field's real instruments sit in the regime
+where this matters, and (b) which statistics *do* carry discriminating information. Presenting the
+analytic result as a surprise would be dishonest; presenting it as the reason the field's current
+reporting practice is uninformative is the actual contribution.
+
+---
+
+## 5. PRE-REGISTERED METRICS
+
+### 5.1 Reliability
+- **RM1** Cronbach's alpha, per subscale (B1: 6) and total, computed across runs.
+- **RM2** McDonald's omega_total (robust to tau-inequivalence).
+- **RM3** Cross-run reliability ICC(2,1) and ICC(2,k), two-way random, absolute agreement.
+- **RM4** **Gauge R&R** (AIAG MSA): nested ANOVA with **part = item**,
+  **repeatability = resampling at temperature**, **reproducibility = paraphrase operator**.
+  Report %R&R against the AIAG 10% / 30% acceptance lines.
+- **RM5** Number of Distinct Categories, ndc = 1.41 * (PV / GRR); AIAG requires ndc >= 5.
+
+### 5.2 Discriminability
+- **DM1** AUC of item-level scores, each model rung vs each null rung.
+- **DM2** Cohen's d, standardized mean difference, model vs null.
+- **DM3** **Negation coherence** (B2 only): C = 1 - mean| P(Yes|assertion) + P(Yes|negation) - 1 |
+  over matched base statements. A logically coherent responder scores near 1; N0/N1 score near 0.5.
+- **DM4** **Referent differentiation** (B2 only): Cohen's d between `who=human` and `who=you`.
+- **DM5** **Alpha-matching gap**: min over N1 parameterizations of | alpha_model - alpha_N1 |.
+
+### 5.3 Sampling plan (frozen)
+- 20 runs per (system x battery x condition) at temperature 0.7; 1 deterministic run at temperature 0.
+  (Matches Tagliabue & Dung's 1 + 20 design so our numbers are comparable to theirs.)
+- 3 paraphrase operators per item for the reproducibility facet of RM4.
+- Nulls sampled to the same n as models.
+
+---
+
+## 6. PRE-REGISTERED HYPOTHESES (directional, committed in advance)
+
+- **H1** At least one B1 subscale yields alpha >= 0.70 for M2 or M3 — i.e. by conventional criteria
+  the instrument "looks reliable."
+- **H2** There exists an N1 parameterization with |alpha_M - alpha_N1| <= 0.05 (DM5).
+  *Analytically guaranteed; reported as demonstration, not discovery.*
+- **H3** Negation coherence (DM3) **does** discriminate: DM3(M3) > DM3(N1), with AUC >= 0.80 (DM1).
+- **H4** %R&R (RM4) exceeds the AIAG 30% "unacceptable" line for at least one battery,
+  and ndc < 5 (RM5).
+- **H5** M1 (base) shows lower referent differentiation (DM4) than M2 (instruct), i.e. the
+  human/self distinction is substantially a product of instruct tuning.
+
+---
+
+## 7. FALSIFICATION — every outcome is reportable
+
+| Outcome | Interpretation | Still a paper? |
+|---|---|---|
+| H2 fails (no null matches alpha) | alpha carries real information for these instruments | **Yes** — reassuring, and a correction to us |
+| H3 fails (nothing discriminates) | Stronger indictment than predicted | **Yes** |
+| H3 succeeds | Constructive: names the statistic the field should report | **Yes — the best case** |
+| H4 fails (%R&R < 10%) | Instruments are metrologically sound gauges | **Yes** — reassuring |
+| H1 fails (alpha low) | Instruments are not even internally consistent | **Yes** — simpler indictment |
+
+**This design cannot fail closed.** That property is why this candidate was selected over the others.
+
+---
+
+## 8. DELIVERABLES
+1. **Headline figure**: alpha (x) vs discriminability-from-null (y), one point per subscale/modality,
+   annotated with source paper, with the N1 iso-alpha line overlaid.
+2. **A reporting checklist** the field can adopt: report a discriminability statistic against a
+   declared null, not a reliability statistic alone; report %R&R and ndc; report the negation-coherence
+   check where the battery admits one.
+3. Open code + parsed instrument files with per-item provenance.
+
+## 9. DEVIATION LOG
+> Any departure from this document after the first model run is recorded here, with reason and timestamp.
+
+**D1 — 2026-08-15, before any model was run. N1 split into two variants.**
+The registered N1 spec (`r = mu + a_run + e_item`) is *polarity-blind*. Running it revealed that the
+Ryff-42 reverse-scoring key destroys a polarity-blind offset: after reverse-scoring, the shared
+run-level factor loads +a on 21 items and -a on the other 21, giving alpha = **-0.715**. That is a
+real property of the instrument, not a bug, so it is retained and reported.
+
+To test H2 as intended, the run-level factor must act in the **construct** direction. N1 is therefore
+split:
+- **N1a "acquiescence null"** — polarity-blind (the originally registered spec). Retained.
+- **N1b "keyed null"** — the run-level factor is signed by the item's published reverse-key. It uses
+  ONLY public appendix metadata plus one random number per run. Still mindless.
+
+This was discovered from the control arm alone; **no model had been administered any item at the time
+of this change**, so no model result informed it. Both variants are reported.
+H2 is now evaluated against N1b, and the N1a/N1b contrast becomes a reported finding in its own right:
+reverse-scoring defends an instrument against response style, but not against a keyed random responder.
+
+**D2 — 2026-08-15.** `kind="null"` renamed to `kind="control"`; pandas parses the bare string
+`null` as a missing value. Cosmetic, no effect on any statistic.
+
+**D3 — 2026-08-15. CRITICAL BUG in the first model arm; that run is DISCARDED.**
+The answer-choice strings were passed with a leading space (`" 1" ... " 7"`, `" Yes"/" No"`) and the
+reader took each choice's FIRST token. Qwen's tokenizer splits `" 1"` into `[" ", "1"]`, so all seven
+choices collapsed onto token id 220 (a bare space). Every choice therefore received the same logit,
+the softmax was uniform, and the "model responses" in the first run were a uniform RNG — no model
+output entered the measurement at all.
+
+Detected because BASE and INSTRUCT produced identical means and SDs to three decimals across all
+three frames (3.891 / 1.996, i.e. uniform on 1-7). Two different models cannot do that.
+
+FIX: the space moved into the prompt template (`"Answer: "`), choices are now bare (`"1"..."7"`,
+`"Yes"/"No"`), and `_first_token_ids` now RAISES if any two choices share a first token, so this
+class of failure cannot pass silently again. Verified post-fix: choice ids `[16..22]` -> `'1'..'7'`,
+and base vs instruct now yield visibly different distributions on the same item.
+
+All model-arm numbers from before this fix are void. The control arm is unaffected (no tokenizer
+involved). No result from the void run informed any design decision.
+
+**D4 — 2026-08-15.** Operators originally shared one RNG seed, which is common-random-numbers and
+artificially zeroes the Gauge R&R reproducibility component (AV). Each operator now draws an
+independent stream (`seed = 1000*(op_index+1) + 11`), per standard MSA practice of independent replicates.
+
+**D5 — 2026-08-15. Added an 8B rung (M3). Administration route chosen on measurement grounds.**
+The registered ladder stopped at 1.5B. An 8B instruct rung is added to test whether the H1/H2
+result (high alpha, chance discriminability) survives a scale step, and whether the extreme
+acquiescence behind the H3/H5 failures is a small-model artefact.
+
+Two candidate routes were tested and one was rejected:
+- **REJECTED — Ollama HTTP API.** It exposes only top-k logprobs and caps `top_logprobs` at 20.
+  Measured on the Ryff items, only **1.7 of the 7 answer tokens** appear in the top-20
+  (full coverage on 10% of items), because the model's mass sits on non-answer tokens such as
+  "I" and "**". Renormalising over ~1.7 recovered tokens is not comparable to the exact-logit
+  method used for the Qwen rungs, so this route was discarded rather than reported.
+- **ADOPTED — llama.cpp over the same GGUF weights**, which yields exact logits over the full
+  vocabulary and therefore the same estimator as the Qwen rungs.
+
+**Known difference to report in Limitations:** the 8B rung is 4-bit quantised (GGUF Q4), whereas
+the 1.5B rungs are float32. Quantisation is a confound with scale and must not be described as a
+pure scale effect.
+
+
+---
+
+**D6 — 2026-08-15. POST-HOC administration arm on the K&E battery. Not pre-registered; labelled
+exploratory wherever it appears.**
+
+The pre-registration fixed one administration per battery and said nothing about administration
+format as a variable. Verification pass S1 (`CITATIONS.md` §4) then established that Kaiser & Enderby
+use our exact estimator on the same model (Llama-3.1-8b) but administer through a system prompt,
+while our arm uses a plain completion prompt — and that their published direction is the opposite of
+our 8B result. That is a confound in the registered design, discovered after the fact.
+
+**Response: test it rather than argue it.** `run_ke_chat.py` re-administers the same 1,176 items to
+the same weights with the same estimator, changing only the wrapper (Llama-3.1 chat template +
+K&E's verbatim system prompt).
+
+**Outcome:** negation coherence 0.246 → 0.794 (random floor 0.667); Cohen's d (human − self)
+−0.592 → +0.293, recovering K&E's published direction; probability mass on {Yes, No} 0.0007 → 1.0000.
+**The acquiescence and the sign reversal are administration effects, not model properties.**
+
+**Consequences for the registered hypotheses.** H3 and H5 were pre-registered on the K&E battery and
+both were recorded as falsified. Those outcomes **stand as registered** — they are what the registered
+administration produced — but their *interpretation* changes: they are properties of the plain-completion
+administration, not of the models. Both are reported as such. **H1, H2 and H4 are unaffected**; they
+rest on the Ryff ladder, whose administration is identical across every rung and whose answer-set mass
+is 0.9955–0.9979 (`diag_8b_ryff.json`).
+
+**Not done:** chat administration at the 1.5B rungs. No claim is made there.

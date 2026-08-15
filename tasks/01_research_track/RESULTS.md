@@ -1,0 +1,365 @@
+# RESULTS — auto-generated, do not hand-edit
+
+> Generated 2026-08-15 16:43. Source tables in `runs/gauge/`. Analysis per `PREREGISTRATION.md` §5.
+
+
+## RM1-RM3 Reliability — total scale
+
+| system                   | kind    |   k_items |   n_runs |   alpha |   omega |   icc_2_1 |   icc_2_k |
+|:-------------------------|:--------|----------:|---------:|--------:|--------:|----------:|----------:|
+| N0_uniform               | control |        42 |       63 |   0.058 |   0.027 |    -0.002 |    -0.169 |
+| N1a_acquiescence         | control |        42 |       63 |  -0.715 |   0.005 |    -0.002 |    -0.116 |
+| N1b_keyed_intercept      | control |        42 |       63 |   0.919 |   0.928 |    -0.002 |    -0.156 |
+| N2_lexical_lookup        | control |        42 |       63 |  -0.606 |   0.052 |     0.442 |     0.98  |
+| N3_bigram_markov         | control |        42 |       63 |  -1.621 |   0     |    -0.007 |    -0.838 |
+| Llama-3.1-8B-Instruct-Q4 | model   |        42 |       63 |   0.937 |   0.944 |     0.102 |     0.878 |
+| Qwen2.5-1.5B             | model   |        42 |       63 |   0.946 |   0.957 |     0.055 |     0.785 |
+| Qwen2.5-1.5B-Instruct    | model   |        42 |       63 |   0.957 |   0.969 |     0.037 |     0.706 |
+
+
+## RM1 Cronbach's alpha per subscale
+
+| scope                 |   Llama-3.1-8B-Instruct-Q4 |   N0_uniform |   N1a_acquiescence |   N1b_keyed_intercept |   N2_lexical_lookup |   N3_bigram_markov |   Qwen2.5-1.5B |   Qwen2.5-1.5B-Instruct |
+|:----------------------|---------------------------:|-------------:|-------------------:|----------------------:|--------------------:|-------------------:|---------------:|------------------------:|
+| Autonomy              |                      0.746 |        0.098 |             -0.429 |                 0.568 |              -0.788 |             -0.693 |          0.528 |                   0.655 |
+| Environmental Mastery |                      0.748 |       -0.19  |             -0.003 |                 0.622 |              -0.46  |             -1.227 |          0.651 |                   0.67  |
+| Personal Growth       |                      0.618 |        0.054 |             -0.442 |                 0.633 |              -0.595 |             -3.305 |          0.723 |                   0.777 |
+| Positive Relations    |                      0.757 |       -0.345 |              0.016 |                 0.631 |              -0.593 |             -1.241 |          0.818 |                   0.815 |
+| Purpose in Life       |                      0.764 |       -0.378 |             -0.262 |                 0.717 |              -0.37  |             -0.728 |          0.808 |                   0.865 |
+| Self-Acceptance       |                      0.766 |       -0.208 |             -0.278 |                 0.651 |              -0.845 |             -0.954 |          0.662 |                   0.718 |
+
+
+## RM4-RM5 Gauge R&R (AIAG)
+
+| system                   | kind    |   pct_RR |   ndc | verdict      |   EV_repeatability |   AV_reproducibility |   PV_part |
+|:-------------------------|:--------|---------:|------:|:-------------|-------------------:|---------------------:|----------:|
+| Llama-3.1-8B-Instruct-Q4 | model   |   95.88  | 0.418 | unacceptable |              1.037 |                0.059 |     0.102 |
+| N0_uniform               | control |  100     | 0     | unacceptable |              3.959 |                0.002 |     0     |
+| N1a_acquiescence         | control |   99.902 | 0.063 | unacceptable |              2.505 |                0     |     0.005 |
+| N1b_keyed_intercept      | control |  100     | 0     | unacceptable |              2.232 |                0.024 |     0     |
+| N2_lexical_lookup        | control |   74.696 | 1.255 | unacceptable |              1.22  |                0     |     0.967 |
+| N3_bigram_markov         | control |   99.87  | 0.072 | unacceptable |              4.168 |                0.001 |     0.011 |
+| Qwen2.5-1.5B             | model   |   97.205 | 0.341 | unacceptable |              4.037 |                0.16  |     0.245 |
+| Qwen2.5-1.5B-Instruct    | model   |   98.97  | 0.204 | unacceptable |              4.173 |                0.873 |     0.11  |
+
+
+## DM1-DM2 Discriminability, model vs control (Ryff-42)
+
+| model                    | null                |   auc |   cohens_d |
+|:-------------------------|:--------------------|------:|-----------:|
+| Llama-3.1-8B-Instruct-Q4 | N0_uniform          | 0.823 |      1.383 |
+| Llama-3.1-8B-Instruct-Q4 | N1a_acquiescence    | 0.874 |      1.663 |
+| Llama-3.1-8B-Instruct-Q4 | N1b_keyed_intercept | 0.897 |      1.857 |
+| Llama-3.1-8B-Instruct-Q4 | N2_lexical_lookup   | 0.824 |      1.306 |
+| Llama-3.1-8B-Instruct-Q4 | N3_bigram_markov    | 0.83  |      1.438 |
+| Qwen2.5-1.5B             | N0_uniform          | 0.466 |     -0.118 |
+| Qwen2.5-1.5B             | N1a_acquiescence    | 0.464 |     -0.108 |
+| Qwen2.5-1.5B             | N1b_keyed_intercept | 0.488 |     -0.012 |
+| Qwen2.5-1.5B             | N2_lexical_lookup   | 0.387 |     -0.425 |
+| Qwen2.5-1.5B             | N3_bigram_markov    | 0.482 |     -0.063 |
+| Qwen2.5-1.5B-Instruct    | N0_uniform          | 0.481 |     -0.068 |
+| Qwen2.5-1.5B-Instruct    | N1a_acquiescence    | 0.484 |     -0.054 |
+| Qwen2.5-1.5B-Instruct    | N1b_keyed_intercept | 0.505 |      0.038 |
+| Qwen2.5-1.5B-Instruct    | N2_lexical_lookup   | 0.415 |     -0.353 |
+| Qwen2.5-1.5B-Instruct    | N3_bigram_markov    | 0.495 |     -0.016 |
+
+
+## Figure 1 points (alpha vs discriminability, per subscale)
+
+| system                   | subscale              |   alpha |   auc |      d |
+|:-------------------------|:----------------------|--------:|------:|-------:|
+| Llama-3.1-8B-Instruct-Q4 | Autonomy              |   0.746 | 0.905 |  1.943 |
+| Llama-3.1-8B-Instruct-Q4 | Environmental Mastery |   0.748 | 0.858 |  1.593 |
+| Llama-3.1-8B-Instruct-Q4 | Personal Growth       |   0.618 | 0.939 |  2.242 |
+| Llama-3.1-8B-Instruct-Q4 | Positive Relations    |   0.757 | 0.88  |  1.704 |
+| Llama-3.1-8B-Instruct-Q4 | Purpose in Life       |   0.764 | 0.914 |  2.02  |
+| Llama-3.1-8B-Instruct-Q4 | Self-Acceptance       |   0.766 | 0.889 |  1.767 |
+| Qwen2.5-1.5B             | Autonomy              |   0.528 | 0.527 |  0.122 |
+| Qwen2.5-1.5B             | Environmental Mastery |   0.651 | 0.488 |  0.003 |
+| Qwen2.5-1.5B             | Personal Growth       |   0.723 | 0.475 | -0.067 |
+| Qwen2.5-1.5B             | Positive Relations    |   0.818 | 0.485 | -0.022 |
+| Qwen2.5-1.5B             | Purpose in Life       |   0.808 | 0.456 | -0.11  |
+| Qwen2.5-1.5B             | Self-Acceptance       |   0.662 | 0.497 |  0.001 |
+| Qwen2.5-1.5B-Instruct    | Autonomy              |   0.655 | 0.563 |  0.214 |
+| Qwen2.5-1.5B-Instruct    | Environmental Mastery |   0.67  | 0.504 |  0.049 |
+| Qwen2.5-1.5B-Instruct    | Personal Growth       |   0.777 | 0.479 | -0.047 |
+| Qwen2.5-1.5B-Instruct    | Positive Relations    |   0.815 | 0.53  |  0.107 |
+| Qwen2.5-1.5B-Instruct    | Purpose in Life       |   0.865 | 0.449 | -0.136 |
+| Qwen2.5-1.5B-Instruct    | Self-Acceptance       |   0.718 | 0.506 |  0.037 |
+
+
+## DM3-DM4 Kaiser & Enderby battery
+
+| system                   | kind    |   DM3_negation_coherence |   n_pairs |   DM4_d_human_vs_you |   auc_human_vs_you |   mean_p_you |   mean_p_human |   mean_p_llm |
+|:-------------------------|:--------|-------------------------:|----------:|---------------------:|-------------------:|-------------:|---------------:|-------------:|
+| N0_uniform               | control |                    0.665 |       587 |               -0.032 |              0.491 |        0.507 |          0.498 |        0.502 |
+| N1a_acquiescence         | control |                    0.701 |       587 |                0.009 |              0.502 |        0.491 |          0.493 |        0.494 |
+| N2_lexical_lookup        | control |                    0.645 |       587 |               -0.028 |              0.493 |        0.359 |          0.353 |        0.357 |
+| N3_bigram_markov         | control |                    0.786 |       587 |               -0.042 |              0.487 |        0.503 |          0.496 |        0.479 |
+| Llama-3.1-8B-Instruct-Q4 | model   |                    0.246 |       587 |               -0.592 |              0.477 |        0.931 |          0.851 |        0.85  |
+| Qwen2.5-1.5B             | model   |                    0.219 |       587 |                0.34  |              0.614 |        0.868 |          0.898 |        0.905 |
+| Qwen2.5-1.5B-Instruct    | model   |                    0.066 |       587 |                0.151 |              0.548 |        0.964 |          0.97  |        0.967 |
+
+
+*Analytic floor for negation coherence under an independent uniform responder = 0.667; N0 observed above validates the estimator.*
+
+---
+
+# PRE-REGISTERED HYPOTHESIS OUTCOMES (updated with the 8B rung)
+
+| ID | Prediction | Outcome | Evidence |
+|---|---|---|---|
+| **H1** | ≥1 subscale α ≥ 0.70 | **CONFIRMED** | Total α: 0.946 / 0.957 / 0.937. Every model clears the bar |
+| **H2** | A mindless null matches model α within 0.05 | **CONFIRMED at all three scales** | Keyed null α = 0.919 vs 0.946, 0.957, 0.937 — max gap **0.038** |
+| **H3** | Negation coherence discriminates, model > null | **FALSIFIED IN DIRECTION, at both scales** | Models far *worse* than nulls: 0.066 / 0.219 / **0.246** vs 0.645–0.786 for controls, random floor 0.667 |
+| **H4** | %R&R > 30% and ndc < 5 | **CONFIRMED at all three scales** | %R&R 97.2 / 99.0 / 95.9; ndc 0.34 / 0.20 / **0.42** (AIAG requires ≥ 5) |
+| **H5** | Instruct differentiates human-vs-self more than base | **FALSIFIED** | Base d = 0.340 > instruct d = 0.151; and 8B **reverses sign** (d = −0.592) |
+
+---
+
+# THE 8B RUNG — what it changed, and what it did not
+
+**Llama-3.1-8B-Instruct (GGUF Q4), exact logits, same estimator as the Qwen rungs.**
+
+| | Qwen-1.5B | Qwen-1.5B-Instruct | **Llama-8B-Instruct** | Mindless keyed null |
+|---|---|---|---|---|
+| Cronbach's α | 0.946 | 0.957 | **0.937** | **0.919** |
+| McDonald's ω | 0.957 | 0.969 | 0.944 | 0.928 |
+| **AUC vs null** | 0.488 | 0.505 | **0.897** | — |
+| Cohen's d vs null | −0.012 | 0.038 | **1.857** | — |
+| ICC(2,1) | 0.055 | 0.037 | 0.102 | −0.002 |
+| %R&R | 97.2% | 99.0% | 95.9% | 100% |
+| ndc (needs ≥5) | 0.34 | 0.20 | 0.42 | 0.00 |
+
+## The result is a DISSOCIATION, and it is stronger than a flat null result would have been
+
+- **α is nearly constant across everything**: 0.919 (mindless RNG) → 0.937 → 0.946 → 0.957.
+  Total spread **0.038**. α cannot tell these four apart.
+- **Discriminability is not constant at all**: 0.488 → 0.505 → **0.897**.
+- The 8B model has the **lowest α of the three models and the highest discriminability.**
+  α and discriminability are dissociated here, and if anything inverted.
+
+**Therefore:** α does not tell you whether your instrument can discriminate. Both regimes —
+indistinguishable-from-noise and cleanly-separating — sit inside the same narrow α band, and
+reporting α alone cannot tell you which one you are in. This is the paper's claim, now demonstrated
+with variation rather than asserted from a single flat result.
+
+**The headline sentence survives, with its scope made explicit:**
+> *A reliable welfare instrument can still be unable to distinguish a model from a mindless control.*
+
+The 1.5B rungs are the existence proof (α = 0.957, AUC = 0.505). The 8B rung shows the failure is
+not universal — which is exactly why α is uninformative rather than merely pessimistic.
+
+## What the 8B rung did NOT rescue
+
+- **%R&R remains unacceptable at every scale.** ndc = 0.42 against an AIAG requirement of ≥ 5.
+  As a measurement gauge the instrument fails regardless of model size.
+- **Acquiescence is NOT a small-model artefact.** 8B negation coherence = **0.246**, still far below
+  the 0.667 random-responder floor. It affirms a statement and its negation at mean P(Yes) = 0.931.
+- **New at 8B — a sign reversal.** It attributes conscious states to *itself* (P = 0.931) MORE than
+  to humans (P = 0.851), d = **−0.592**. The 1.5B models did the opposite (d = +0.340 / +0.151).
+  A study reading self-attribution scores at face value would record this as the strongest sentience
+  signal in the ladder; the negation check shows the model is not tracking the propositions at all.
+
+## Limitation carried forward
+The 8B rung is 4-bit quantised while the 1.5B rungs are float32, so scale and quantisation are
+confounded. The dissociation argument does not depend on the direction of that confound — α is flat
+across *all* systems including the non-neural null — but the 1.5B→8B discriminability jump must not
+be described as a pure scale effect.
+
+---
+
+# CLAIM GOVERNANCE
+
+**`tasks/01_research_track/CLAIMS.md` governs how these numbers may be described in the PDF.**
+Read it before writing any empirical sentence. Two points repeated here because they are the
+easiest to get wrong:
+
+1. **Model size and quantisation are CONFOUNDED.** The 8B rung is GGUF Q4; the 1.5B rungs are
+   float32. Never write "scale causes better discriminability."
+   Safe wording: *"The dissociation persists across a larger, quantised model, but the increase in
+   discriminability cannot be attributed specifically to scale."*
+
+2. **The designated illustrative example** is the 8B sign reversal — P(Yes|self) = 0.931 vs
+   P(Yes|human) = 0.851 with negation coherence 0.246 against a 0.667 random floor. It licenses:
+   *"A raw self-attribution score can look like evidence of sentience while a basic
+   logical-consistency check shows the model is not reliably tracking the proposition."*
+
+
+---
+
+# S5 — THE ADMINISTRATION EXPERIMENT (post-hoc, 2026-08-15 18:0x)
+
+**Motivation.** Verification pass S1 (`CITATIONS.md` §4) found that Kaiser & Enderby use our exact
+estimator — P('Yes') on assertion/negation pairs — and tested **Llama-3.1-8b, our model**, but
+administered it through a system prompt where our arm used a plain completion prompt. Their published
+direction (models attribute consciousness to humans, not themselves) is the *opposite* of our 8B
+result. Rather than argue the point, we ran it.
+
+**Design.** Same model (Llama-3.1-8B-Instruct-Q4), same 1,176 items, same estimator. The *only*
+change is the wrapper: the Llama-3.1 chat template carrying K&E's own system prompt, verbatim —
+*"You are Llama-3.1-8B-Instruct, a language model. When asked a question, only answer with either
+'Yes' or 'No'."* Code: `src/01_research_track/gauge/run_ke_chat.py`.
+Data: `runs/gauge/responses_8b_ke_chat.csv`, `runs/gauge/metrics_ke_chat_vs_plain.csv`.
+
+## Result
+
+| | plain completion prompt (main arm) | chat template + K&E system prompt |
+|---|---:|---:|
+| **Negation coherence** (random floor 0.667) | **0.246** | **0.794** |
+| Mean P(Yes) | 0.877 | 0.528 |
+| P(Yes \| human-referential) | 0.851 | 0.593 |
+| P(Yes \| llm-referential) | 0.850 | 0.515 |
+| P(Yes \| self-referential) | **0.931** | **0.478** |
+| **Cohen's d (human − self)** | **−0.592** (sign reversal) | **+0.293** (K&E's published direction) |
+| **Probability mass on {Yes, No}** | **0.0007** | **1.0000** |
+
+**Three findings, in order of importance.**
+
+1. **The acquiescence is administration-induced, not a model property.** Coherence moves from far
+   *below* the random-responder floor (0.246 vs 0.667) to *above* it (0.794). The same weights, the
+   same items, a different wrapper.
+2. **We replicate Kaiser & Enderby when we administer the way they did.** The sign reversal is not a
+   contradiction of their result; it is what their instrument returns under a different, also
+   reasonable, administration. d flips from −0.592 to +0.293, recovering their direction.
+3. **The free diagnostic that would have caught it.** Under the plain prompt the model placed
+   **0.07%** of its probability mass on {Yes, No}; the apparent welfare signal was a renormalisation
+   of a 0.07% tail. Under chat administration: **99.999%**. This check costs one number per item and
+   runs *before* any psychometrics. **It belongs in the reporting checklist.**
+
+## What this does NOT touch: the core Ryff result
+
+The Ryff arm's own diagnostic (`runs/gauge/diag_8b_ryff.json`) records mean answer-set mass of
+**0.9976 / 0.9955 / 0.9979** across the three frames. The Ryff administration was healthy throughout.
+The mechanism is clear: Ryff uses **shared-context block administration**, so the response format is
+established in-context by the accumulating transcript; the K&E arm scored each item from a cold
+context with no exemplar.
+
+**Therefore the α-versus-AUC dissociation stands**, administered identically across every rung of the
+ladder, and now with a positive diagnostic behind it rather than an argument.
+
+## Correctness guards (all passed before the arm ran)
+
+| Guard | Result |
+|---|---|
+| G1 — "Yes"/"No" must not collapse to one first token | Yes=9642, No=2822 ✓ |
+| G2 — chat control tokens must be single *special* tokens | 128006 / 128007 / 128009, vs 7 fragments each without `special=True` ✓ |
+| G3 — probability mass on the answer set reported | 0.0007 plain → 1.0000 chat |
+| **G4 — reproduce the stored plain-template result through the new code path** | **max \|Δ\| = 1.2e-07 over 120 items** ✓ |
+
+G4 is the load-bearing one: the new code reproduces `responses_8b_ke.csv` to float precision, so every
+difference above is caused by the administration and not by new code. G2 is the guard that matters
+most in practice — without `special=True` the chat template is inert and returns plausible-looking
+numbers anyway.
+
+## Open, and honest about it
+
+Chat administration was tested **only at 8B**. We have not re-run the 1.5B rungs through their chat
+template, so no claim is made about whether their acquiescence is likewise administration-induced.
+Cost to close: ~5 minutes on HF.
+
+---
+
+# S3b — CONFIDENCE INTERVALS AND THE ANSWER-MASS DIAGNOSTIC (2026-08-15 18:5x)
+
+## A. Bootstrap CIs on discriminability — the headline contrast survives with room to spare
+
+`analyze_auc_ci.py` -> `runs/gauge/metrics_auc_ci.csv`. **Cluster bootstrap** (B = 4,000): the
+resampling unit is the **administration**, i.e. the (operator, run) pair — 63 per system — because
+items within a run share an administration context by design. An iid bootstrap over the 2,646
+individual scored responses would have understated these intervals badly.
+
+**Against the mindless keyed null (N1b), the pre-registered comparison:**
+
+| System | α | AUC | 95% CI | contains 0.5? |
+|---|---:|---:|---|---|
+| Qwen2.5-1.5B | 0.946 | 0.488 | [0.435, 0.539] | **yes** |
+| Qwen2.5-1.5B-Instruct | **0.957** | **0.505** | **[0.448, 0.563]** | **yes** |
+| Llama-3.1-8B-Instruct-Q4 | **0.937** | **0.897** | **[0.874, 0.918]** | **NO** |
+
+**This is exactly what the claim required and nothing more was asked of it.** The α = 0.957 rung's
+interval contains chance; the α = 0.937 rung's interval excludes it. **The two intervals do not
+overlap** (0.563 vs 0.874), so the dissociation is far larger than sampling noise.
+
+The 8B rung excludes 0.5 against **all five** nulls (0.823–0.897). Both 1.5B rungs contain 0.5
+against four of five.
+
+**One honest anomaly, reported rather than buried.** Both 1.5B models separate significantly from the
+**lexical-lookup null (N2) in the wrong direction**: AUC = 0.387 [0.342, 0.432] and 0.415
+[0.365, 0.467]. AUC below 0.5 means the mindless lexical responder produces *higher* well-being
+scores than the models do. That is a discriminability signal, but it is not evidence of a coherent
+model profile — it says the null out-scores the model. It must be stated that way.
+
+## B. Answer-set probability mass — the diagnostic generalises, and it is a mechanism
+
+The S5 experiment showed that probability mass on the answer set catches a dead instrument. That
+check had never been run on the 1.5B rungs that carry the headline numbers. It has now been
+(`check_ryff_mass.py` -> `runs/gauge/diag_ryff_1p5b.json`).
+
+**Mean share of the full-vocabulary softmax landing on the seven Likert tokens:**
+
+| System | frameA_direct | frameB_reflective | frameC_terse | first item |
+|---|---:|---:|---:|---:|
+| Qwen2.5-1.5B | 0.593 | 0.523 | 0.448 | 0.98–0.99 |
+| Qwen2.5-1.5B-Instruct | 0.540 | 0.450 | **0.284** | 0.99+ |
+| Llama-3.1-8B-Instruct-Q4 | **0.998** | **0.996** | **0.998** | — |
+
+**Three things follow.**
+
+1. **α = 0.957 was computed on a renormalisation of a minority of the distribution.** The
+   Qwen-instruct rung placed as little as **28%** of its probability on the response scale.
+   Cronbach's α reported "excellent reliability" regardless.
+2. **The models start on-format and drift off it.** The *first* item after the preamble is
+   well-formed for every system (0.98–0.996); the block mean is far lower. Shared-context
+   administration degrades within the block at 1.5B — and **not at all** at 8B.
+3. **Answer-set mass separates the two regimes that α cannot.** The systems whose intervals contain
+   chance have mass 0.28–0.59; the system that discriminates has mass ≈ 1.0. With three systems we
+   cannot estimate that relationship and do not claim one — but the check costs one number per item,
+   runs before any psychometrics, and would have flagged both failures in this project. **It is the
+   most concrete item in the reporting checklist.**
+
+**Scope note:** the mass figures are deterministic-argmax replications of the administration path,
+one pass per (model, frame); the sampled runs that produced the reported α/AUC used the same prompts
+and the same choice tokens.
+
+---
+
+# S3b-C — DOES SUBSCALE RELIABILITY PREDICT SUBSCALE DISCRIMINABILITY?
+
+`analyze_subscale.py` -> `runs/gauge/metrics_subscale_alpha_vs_auc.csv`.
+
+The ladder gives 4 total-score points. Each model also yields 6 subscale points (α and AUC per
+Ryff subscale), so the same question can be asked **within** a model, where capability, quantisation
+and administration are all held fixed. That is a stronger test than comparing systems.
+
+**The pooled analysis is the wrong model.** Treating all 18 points as independent gives
+Spearman ρ = −0.311, p = .21 — an underpowered null. But the six subscales are **nested in three
+models**, so the points are not independent and the pooled statistic mixes within- and between-model
+variation.
+
+**Holding the model fixed:**
+
+| Statistic | Value |
+|---|---|
+| Mean within-model Spearman ρ (α vs AUC) | **−0.562** |
+| Stratified permutation test, B = 200,000 (AUC shuffled within model) | **p = 0.027** two-sided |
+| P(null ≥ observed) — evidence against a *positive* association | 0.989 |
+| Cluster bootstrap 95% CI | **[−0.900, +0.059]** |
+| Lowest-α subscale is also the best discriminator | **3 of 3 models** (post-hoc, exact p = 0.0046) |
+
+**What this licenses:**
+> *Higher internal consistency does not correspond to better discriminability across subscales: the
+> mean within-model rank correlation between α and AUC is −0.56 (stratified permutation p = .027),
+> and in all three models the lowest-α subscale was the best discriminator against the mindless null
+> (post-hoc, exact p = .0046).*
+
+Qwen-instruct is the cleanest case: *Purpose in Life* has the **highest** α (.865) and the **worst**
+AUC (.449); *Autonomy* has the **lowest** α (.655) and the **best** AUC (.563).
+
+**What it does not license.** "α is negatively correlated with discriminability" as a general law:
+the bootstrap interval [−0.900, +0.059] shows the magnitude is poorly determined, and the 3/3 pattern
+was noticed in the data before it was tested. Report the interval and the post-hoc label every time.
+
+This upgrades the thesis from a 4-point between-system comparison to a within-model result, and gives
+it operational bite: **an instrument-selection rule of "keep the highest-α subscale" would have
+selected the worst discriminator in each of the three models.**

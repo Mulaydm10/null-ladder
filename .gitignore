@@ -1,0 +1,112 @@
+# Data and experimental outputs
+data/*
+!data/.gitignore
+*.csv
+*.tsv
+*.npy
+*.npz
+*.pt
+*.pth
+*.h5
+*.pickle
+*.pkl
+
+# Logs
+*.log
+logs/*
+!logs/.gitignore
+!logs/README.md
+
+# Model weights / checkpoints
+*.bin
+*.safetensors
+*.gguf
+*.onnx
+*.ckpt
+*.tflite
+
+# Dataset archives
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.parquet
+*.feather
+*.arrow
+
+# ML experiment tracking
+wandb/
+mlruns/
+mlflow/
+outputs/
+results/
+lightning_logs/
+
+# Scratch space
+scratch/*
+!scratch/.gitignore
+
+# Models
+models/*
+!models/.gitignore
+
+# Secrets
+.env
+.env.*
+!.env.example
+secrets/
+*credentials*.json
+*.pem
+*.key
+
+# Caches
+.cache/
+huggingface/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Jupyter
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+
+# Claude Code internal state
+.claude/
+
+# IDE / Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+._*
+Thumbs.db
+
+# --- project-specific, added 2026-08-15 ---
+# Kaiser & Enderby items: upstream repo has NO LICENCE (GitHub API: "license": null).
+# Never redistribute. Regenerable from the upstream repo via the parse script.
+tasks/01_research_track/instruments/KE_sentience_16.csv
+# Third-party PDFs kept locally for verification; do not redistribute.
+tasks/01_research_track/reference/_primary/
+# Bulk raw responses (regenerable from src/); metrics CSVs are force-added instead.
+runs/gauge/responses_*.csv
+runs/gauge/probs_*.npy

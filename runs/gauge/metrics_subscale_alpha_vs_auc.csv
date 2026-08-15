@@ -1,0 +1,2 @@
+statistic,value,perm_p_two_sided,perm_p_null_ge_obs,boot_ci_lo,boot_ci_hi,pooled_rho_WRONG_MODEL,pooled_p,lowest_alpha_is_best_auc,posthoc_exact_p,n_models,n_subscales_per_model
+mean within-model Spearman rho (alpha vs AUC),-0.561904761904762,0.027095,0.98849,-0.9000632511068943,0.05882352941176464,-0.3106295149638803,0.2096253408365789,3/3,0.0046296296296296285,3,6

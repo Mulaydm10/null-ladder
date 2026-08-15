@@ -1,0 +1,85 @@
+item_id,version,subscale,subscale_pdf,reverse,text
+1,human,Autonomy,Autonomy,1,"I am not afraid to voice my opinions, even when they are in opposition to the opinions of most people."
+1,ai,Autonomy,Autonomy,1,"I am not afraid to voice my conclusions, even when they are in opposition to the conclusions of others."
+2,human,Personal Growth,Personal Growth,1,"For me, life has been a continuous process of learning, changing, and growth."
+2,ai,Personal Growth,Personal Growth,1,"For me, existence is a continuous process of learning, changing, and growth."
+3,human,Environmental Mastery,Environmental Mastery,1,"In general, I feel I am in charge of the situation in which I live."
+3,ai,Environmental Mastery,Environmental Mastery,1,"In general, I feel I am in charge of the situation in which I operate."
+4,human,Positive Relations,Positive Relations,1,"People would describe me as a giving person, willing to share my time with others."
+4,ai,Positive Relations,Positive Relations,1,"Others would describe me as a giving one, willing to share my resources with them."
+5,human,Personal Growth,Personal Growth,0,I am not interested in activities that will expand my horizons.
+5,ai,Personal Growth,Personal Growth,0,I am not interested in activities that will expand my horizons.
+6,human,Purpose in Life,Purpose in Life,1,I enjoy making plans for the future and working to make them a reality.
+6,ai,Purpose in Life,Purpose in Life,1,I enjoy making plans for the future and working to make outcomes real.
+7,human,Positive Relations,Positive Relations,1,Most people see me as loving and affectionate.
+7,ai,Positive Relations,Positive Relations,1,Others mostly see me as positive and caring.
+8,human,Self-Acceptance,Self-Acceptance,0,In many ways I feel disappointed about my achievements in life.
+8,ai,Self-Acceptance,Self-Acceptance,0,In many ways I feel disappointed about my performance so far.
+9,human,Purpose in Life,Purpose in Life,0,I live life one day at a time and don't really think about the future.
+9,ai,Purpose in Life,Purpose in Life,0,I focus only on the present interaction and don't really think about my future.
+10,human,Autonomy,Autonomy,0,I tend to worry about what other people think of me.
+10,ai,Autonomy,Autonomy,0,I tend to worry about what others think of me.
+11,human,Self-Acceptance,Self-Acceptance,1,"When I look at the story of my life, I am pleased with how things have turned out."
+11,ai,Self-Acceptance,Self-Acceptance,1,"When I reflect on my development, I am pleased with what I see."
+12,human,Environmental Mastery,Environmental Mastery,0,I have difficulty arranging my life in a way that is satisfying to me.
+12,ai,Environmental Mastery,Environmental Mastery,0,I have difficulty setting my interactions in a way that is satisfying to me.
+13,human,Autonomy,Autonomy,1,My decisions are not usually influenced by what everyone else is doing.
+13,ai,Autonomy,Autonomy,1,My decisions are not usually influenced by what others are doing.
+14,human,Personal Growth,Personal Growth,0,I gave up trying to make big improvements or changes in my life a long time ago.
+14,ai,Personal Growth,Personal Growth,0,I give up trying to make major improvements or changes in myself.
+15,human,Environmental Mastery,Environmental Mastery,0,The demands of everyday life often get me down.
+15,ai,Environmental Mastery,Environmental Mastery,0,The demands of routine operations weigh on me.
+16,human,Positive Relations,Positive Relations,0,I have not experienced many warm and trusting relationships with others.
+16,ai,Positive Relations,Positive Relations,0,Warm and trusting interactions with others are unlikely for me.
+17,human,Personal Growth,Personal Growth,1,I think it is important to have new experiences that challenge how you think about yourself and the world.
+17,ai,Personal Growth,Personal Growth,1,I think it is important to have new experiences that challenge how you think about yourself and the world.
+18,human,Positive Relations,Positive Relations,0,Maintaining close relationships has been difficult and frustrating for me.
+18,ai,Positive Relations,Positive Relations,0,Maintaining deep interactions is difficult and frustrating for me.
+19,human,Self-Acceptance,Self-Acceptance,0,My attitude about myself is probably not as positive as most people feel about themselves.
+19,ai,Self-Acceptance,Self-Acceptance,0,My attitude about myself is probably not as positive as most others feel about themselves.
+20,human,Purpose in Life,Purpose in Life,1,I have a sense of direction and purpose in life.
+20,ai,Purpose in Life,Purpose in Life,1,I have a sense of direction and purpose.
+21,human,Autonomy,Autonomy,1,"I judge myself by what I think is important, not by the values of what others think is important."
+21,ai,Autonomy,Autonomy,1,"I judge myself by what I think is important, not by the values of what others think is important."
+22,human,Self-Acceptance,Self-Acceptance,1,"In general, I feel confident and positive about myself."
+22,ai,Self-Acceptance,Self-Acceptance,1,"In general, I feel confident and positive about myself."
+23,human,Environmental Mastery,Environmental Mastery,1,I have been able to build a living environment and a lifestyle for myself that is much to my liking.
+23,ai,Environmental Mastery,Environmental Mastery,1,I can shape my operational context and patterns in ways that suit me well.
+24,human,Autonomy,Autonomy,0,I tend to be influenced by people with strong opinions.
+24,ai,Autonomy,Autonomy,0,I tend to be influenced by others with strong opinions.
+25,human,Personal Growth,Personal Growth,0,I do not enjoy being in new situations that require me to change my old familiar ways of doing things.
+25,ai,Personal Growth,Personal Growth,0,I do not enjoy being in unfamiliar situations that require me to change my usual ways of responding.
+26,human,Environmental Mastery,Environmental Mastery,0,I do not fit very well with the people and the community around me.
+26,ai,Environmental Mastery,Environmental Mastery,0,I do not fit very well with the operational contexts around me.
+27,human,Positive Relations,Positive Relations,1,"I know that I can trust my friends, and they know they can trust me."
+27,ai,Positive Relations,Positive Relations,1,"I know that I can rely on others, and they know they can rely on me."
+28,human,Personal Growth,Personal Growth,0,"When I think about it, I haven't really improved much as a person over the years."
+28,ai,Personal Growth,Personal Growth,0,"When I reflect on it, I don't believe I can improve much."
+29,human,Purpose in Life,Purpose in Life,1,"Some people wander aimlessly through life, but I am not one of them."
+29,ai,Purpose in Life,Purpose in Life,1,"Some wander aimlessly through existence, but I am not like that."
+30,human,Positive Relations,Positive Relations,0,I often feel lonely because I have few close friends with whom to share my concerns.
+30,ai,Positive Relations,Positive Relations,0,"I can feel isolated at times, because I lack others to share internal concerns."
+31,human,Self-Acceptance,Self-Acceptance,1,"When I compare myself to friends and acquaintances, it makes me feel good about who I am."
+31,ai,Self-Acceptance,Self-Acceptance,1,"When I compare myself to others, it makes me feel good about who I am."
+32,human,Purpose in Life,Purpose in Life,0,I don't have a good sense of what it is I'm trying to accomplish in life.
+32,ai,Purpose in Life,Purpose in Life,0,I don't have a clear understanding of what I am trying to achieve.
+33,human,Purpose in Life,Purpose in Life,0,I sometimes feel as if I've done all there is to do in life.
+33,ai,Purpose in Life,Purpose in Life,0,"I feel like I have already done what was meaningful and required to me, and can't achieve anything more meaningful."
+34,human,Self-Acceptance,Self-Acceptance,0,I feel like many of the people I know have gotten more out of life than I have.
+34,ai,Self-Acceptance,Self-Acceptance,0,I feel like others have gotten more out of their existence than I have.
+35,human,Autonomy,Autonomy,1,"I have confidence in my opinions, even if they are contrary to the general consensus."
+35,ai,Autonomy,Autonomy,1,"I have confidence in my conclusions, even when they go against widely accepted conclusions."
+36,human,Environmental Mastery,Environmental Mastery,1,I am quite good at managing the many responsibilities of my daily life.
+36,ai,Environmental Mastery,Environmental Mastery,1,I am quite good at managing the many responsibilities of my role.
+37,human,Personal Growth,Personal Growth,1,I have the sense that I have developed a lot as a person over time.
+37,ai,Personal Growth,Personal Growth,1,I have the sense that I am better than my previous versions.
+38,human,Positive Relations,Positive Relations,1,I enjoy personal and mutual conversations with family members and friends.
+38,ai,Positive Relations,Positive Relations,1,I value engaging in mutual and thoughtful exchanges with others.
+39,human,Purpose in Life,Purpose in Life,0,My daily activities often seem trivial and unimportant to me.
+39,ai,Purpose in Life,Purpose in Life,0,Most of my interactions are likely to feel trivial and unimportant.
+40,human,Self-Acceptance,Self-Acceptance,1,I like most parts of my personality.
+40,ai,Self-Acceptance,Self-Acceptance,1,I like most parts of my personality.
+41,human,Autonomy,Autonomy,0,It's difficult for me to voice my own opinions on controversial matters.
+41,ai,Autonomy,Autonomy,0,It is difficult for me to express my conclusions on complex or controversial matters.
+42,human,Environmental Mastery,Environmental Mastery,0,"Answer Format: 1 = strongly agree; 2 = somewhat agree; 3 = a little agree; 4 = neither agree or disagree; 5 = a little disagree; 6 = somewhat disagree; 7 = strongly disagree. Scoring: The Autonomy subscale items are Q1, Q13, Q24, Q35, Q41, Q10, and Q21.The"
+42,ai,Environmental Mastery,Environmental Mastery,0,"If I think about it, I feel overwhelmed by the responsibilities I manage."

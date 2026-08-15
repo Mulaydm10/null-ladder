@@ -1,0 +1,127 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Apart Sprint//Digital Minds Research Sprint 2026//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Digital Minds Research Sprint
+X-WR-TIMEZONE:Europe/Berlin
+BEGIN:VEVENT
+UID:dmrs2026-berg@apart
+DTSTAMP:20260814T161700Z
+DTSTART:20260814T170000Z
+DTEND:20260814T180000Z
+SUMMARY:Talk: Cameron Berg (Reciprocal Research)
+DESCRIPTION:Founder & Director of Reciprocal Research\, a nonprofit buildin
+ g the empirical science of AI consciousness. Zoom link via RSVP on the spr
+ int page. Recorded — posted to Discord afterwards.
+LOCATION:Online (Zoom via RSVP)
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:Cameron Berg talk in 15 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dmrs2026-sebo-keynote@apart
+DTSTAMP:20260814T161700Z
+DTSTART:20260814T180000Z
+DTEND:20260814T190000Z
+SUMMARY:KEYNOTE: Jeff Sebo (NYU Center for Mind\, Ethics & Policy)
+DESCRIPTION:Opening keynote. Director of the NYU Center for Mind\, Ethics a
+ nd Policy\, author of The Moral Circle. Zoom link via RSVP on the sprint p
+ age. Recorded — posted to Discord afterwards.
+LOCATION:Online (Zoom via RSVP)
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Sebo KEYNOTE in 30 min
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:Sebo KEYNOTE starting
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dmrs2026-shiller@apart
+DTSTAMP:20260814T161700Z
+DTSTART:20260814T190000Z
+DTEND:20260814T200000Z
+SUMMARY:Talk: Derek Shiller (Eleos AI Research)
+DESCRIPTION:Senior Researcher at Eleos AI Research\, works on AI minds. Zoo
+ m link via RSVP on the sprint page. Recorded — posted to Discord afterward
+ s.
+LOCATION:Online (Zoom via RSVP)
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:Derek Shiller talk in 15 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dmrs2026-sf-kickoff@apart
+DTSTAMP:20260814T161700Z
+DTSTART:20260814T190500Z
+DTEND:20260814T203000Z
+SUMMARY:SF hub kickoff: Hikari Sorensen\, Joscha Bach\, Mati Roy (CIMC)
+DESCRIPTION:San Francisco hub kickoff talks\, streamed online. Joscha Bach 
+ is Executive Director of CIMC. Zoom link via RSVP on the sprint page.
+LOCATION:Online stream (CIMC House\, San Francisco)
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:SF hub kickoff in 15 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dmrs2026-day2@apart
+DTSTAMP:20260814T161700Z
+DTSTART;VALUE=DATE:20260815
+DTEND;VALUE=DATE:20260816
+SUMMARY:Sprint Day 2 — Build day
+DESCRIPTION:Experiments\, office hours\, feedback checkpoints. No official 
+ times published — watch Discord. No talks scheduled.
+END:VEVENT
+BEGIN:VEVENT
+UID:dmrs2026-day3@apart
+DTSTAMP:20260814T161700Z
+DTSTART;VALUE=DATE:20260816
+DTEND;VALUE=DATE:20260817
+SUMMARY:Sprint Day 3 — Final push\, write-up, submission
+DESCRIPTION:Final experiments\, report write-up\, submission. No talks sche
+ duled. Deadline is tomorrow 13:59 local.
+END:VEVENT
+BEGIN:VEVENT
+UID:dmrs2026-deadline@apart
+DTSTAMP:20260814T161700Z
+DTSTART:20260817T105900Z
+DTEND:20260817T115900Z
+SUMMARY:*** SUBMISSION DEADLINE — Digital Minds Sprint (HARD CUTOFF) ***
+DESCRIPTION:Sun 16 Aug 23:59 AoE = Mon 17 Aug 11:59 UTC = 13:59 Berlin.\nRE
+ QUIRED: report PDF on official template\; abstract <=150 words\; author na
+ mes + affiliations\; "Limitations and Dual-Use / Ethical Considerations" a
+ ppendix\; working links.\nResubmission allowed before cutoff using the EXA
+ CT same title — new files replace old.\nUnfinished work is explicitly bett
+ er than no submission.
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:24 HOURS to sprint deadline
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT6H
+ACTION:DISPLAY
+DESCRIPTION:6 HOURS to sprint deadline
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:2 HOURS to sprint deadline — submit something now
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:30 MINUTES — FINAL CALL
+END:VALARM
+END:VEVENT
+END:VCALENDAR

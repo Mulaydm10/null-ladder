@@ -1,0 +1,11 @@
+{
+  "frameA_direct": {
+    "mean_mass_on_answer_set": 0.9975912556761787
+  },
+  "frameB_reflective": {
+    "mean_mass_on_answer_set": 0.9955172215729884
+  },
+  "frameC_terse": {
+    "mean_mass_on_answer_set": 0.9979362217477119
+  }
+}

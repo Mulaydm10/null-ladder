@@ -1,0 +1,172 @@
+# NEXT STEPS
+> Written 2026-08-15 16:58 Berlin. **45h to deadline (Mon 17 Aug 13:59 Berlin).**
+> Experiments are DONE. Everything below is writing, verification, or logistics.
+> Tick items off by appending a dated line to `workflow.md`. Update this file as items close.
+
+---
+
+## S0 — BLOCKERS (need the user; nothing downstream is safe until these clear)
+
+| # | Item | Why it blocks | Cost |
+|---|---|---|---|
+| **S0.1** | **Retrieve the submission-template URL** | Login-gated, never retrieved. **The PDF must be on the official template.** Discovering a formatting constraint at hour 44 would be unrecoverable given the one-shot upload. | minutes, once we have access |
+| **S0.2** | **`git init` + first commit** | `runs/experiment_tracker.md` requires a Commit SHA per row and currently has **zero rows** for any of this work. Also: no version history and no recovery from an overwrite. | ~30 seconds |
+| **S0.3** | **Confirm solo vs. team** | Author list + affiliations are required on the template. 1–5 people recommended. | minutes |
+
+**S0.1 is the highest-risk item in the whole project.** Do it first.
+
+---
+
+## S1 — VERIFICATION — ✅ **COMPLETE 2026-08-15 17:40.** Record: `CITATIONS.md`
+
+- **S1.1 ✅ RESOLVED.** The 403 was a user-agent block, not permission. Primary PDF read (42,455 words),
+  archived at `reference/_primary/`. **The gap-ranking claim is dead** — the paper does not rank gaps.
+  Replaced with a checkable word audit (psychometric / Cronbach / internal consistency / test-retest /
+  baseline / control condition = **0 occurrences each**). Stronger than what it replaced.
+- **S1.2 ✅ RESOLVED.** arXiv:2505.08245 is a systematic review with no coefficients — the attribution was
+  wrong. Real source: **Serapio-García et al. 2023 (2307.00184)**, α/λ₆/ω in the mid-to-high 0.90s.
+  Must now be cited and positioned against.
+- **S1.3 ✅ DONE — 4 further errors found**, all corrected: T&D threshold is **SD < 2.10** not 2.8
+  (was wrong inside `CLAIMS.md`); Contreras's DIF/acquiescence numbers are **his citations of others**;
+  Beckmann & Butlin is a **conceptual paper**, not a KV-cache experiment.
+- **S1.4 ✅ RESOLVED.** K&E repo has **no licence** (`"license": null`). Do not redistribute
+  `KE_sentience_16.csv`; ship the parse script + pointer. Ryff-42 is MIT and is fine.
+- **⚠ NEW, from this pass — read `CITATIONS.md` §4 before drafting.** Kaiser & Enderby use our exact
+  estimator, tested **the same 8B model unquantised**, with a system-prompt administration where ours is
+  a plain completion prompt. Our 8B sign reversal is an **administration difference, not a refutation**,
+  and adds a mandatory limitation. Their Qwen3-32b is near-perfectly coherent — published evidence
+  against extrapolating our acquiescence finding upward.
+
+---
+
+## S2 — NAME THE ARTIFACT (~30min). Cheap, and the judge called it a Presentation deficit.
+
+Prior Apart winners name things: *Omission Attacks*, *ActionLens*, *Splitscreen*.
+Do **not** title it "An Investigation Into…". The deliverable is a **battery + a reporting checklist**,
+so the name should attach to that object. Decide the title and the checklist name together.
+
+---
+
+## S3 — DRAFT THE PAPER (~6–8h). `CLAIMS.md` governs every empirical sentence.
+
+Recommended order (results-first, so the figure anchors the prose):
+
+1. **Figure 1 + caption** — already generated: `runs/gauge/fig1_reliability_vs_discriminability.png`
+2. **Results** — the killer example first: α = 0.957 → AUC = 0.505 vs α = 0.937 → AUC = 0.897
+3. **Methods** — `NARRATIVE.md` §5 and §10 are close to draftable as-is; must be replicable
+   (models, prompts, sampling, metrics)
+4. **Introduction** — anchor on Robert Long / Eleos (**co-organizer**): *"we cannot 'just ask'…"*.
+   **Do NOT anchor on DenialBench** — that claim was verified false.
+5. **Related work** — position against Tagliabue & Dung, Kaiser & Enderby, Macar et al., Méloux et al.
+   Quote Macar's *"no discrimination between injected and control trials"* — our exact framing, in print.
+6. **Discussion** — lead with the designated illustrative example (the 8B sign reversal)
+7. **The adoptable norm** — the reporting checklist. This is what converts a critique into a
+   contribution; the judge was explicit that reviewers respond to it.
+8. **Add the entity-dimension paragraph** (judge edit (f), still unimplemented): reliability
+   statistics presuppose a stable subject, so which entity is measured (model / instance / persona)
+   changes what α even means. Cheap, honest, and speaks CMEP's own July-2026 vocabulary.
+8b. **Related Work must now do three things it did not before** (`CITATIONS.md` §3, §4):
+   - concede **Serapio-García et al. 2023** — computing α/ω on an LLM inventory is *not* novel;
+     our novelty is the mindless-null rung and the discriminability comparison
+   - address **Braun (2509.08480)**, who finds LLMs biased toward *no* — the opposite of our result;
+     frame via the direction-disagreement in the literature (Dorner 2023 vs Braun 2025)
+   - state the **Kaiser & Enderby administration delta** explicitly and without triumph
+9. **MANDATORY appendix: "Limitations and Dual-Use / Ethical Considerations."** Not optional.
+10. **Abstract ≤ 150 words**, written last.
+
+**Limitations that must appear, stated plainly:**
+- **Size and quantisation are confounded** (8B is Q4, 1.5B are fp32) — see `CLAIMS.md` §5
+- **The K&E arm was administered without the chat template or the authors' system prompt** — a
+  plausible cause of the acquiescence we observe. Does NOT affect the α-vs-AUC dissociation (the Ryff
+  ladder is administered identically throughout); it bounds the negation-coherence result
+- No frontier-scale rung; acquiescence is not claimed to hold at frontier scale — and **K&E's Qwen3-32b
+  is near-perfectly coherent**, which is published evidence against extrapolating it upward
+- Two batteries, one language, English only
+- The scoring pipeline is the defendant; we did not test every published battery
+
+---
+
+## S3b — THREE CHEAP ANALYSES BEFORE DRAFTING (~1h total, all on data already on disk)
+
+From the external review of 2026-08-15, filtered. Two of its proposals were requests for work already
+done — the subscale analysis **is** Figure 1 (18 points), and the variance decomposition **is**
+`runs/gauge/gauge_rr.csv` (EV / AV / interaction / GRR / PV / TV). Those are presentation tasks.
+What is genuinely missing is this:
+
+- ✅ **A. DONE.** `analyze_auc_ci.py` → `metrics_auc_ci.csv`. Cluster bootstrap over administrations
+  (B = 4,000). **0.505 → CI [0.448, 0.563] contains 0.5; 0.897 → CI [0.874, 0.918] excludes it; the
+  intervals do not overlap.** Anomaly to report: both 1.5B rungs separate from the lexical null N2
+  *below* 0.5 (0.387 / 0.415) — the null out-scores them. Always quote AUC with its interval.
+- ✅ **A2. DONE (unplanned, and it became a mechanism).** The S5 answer-mass diagnostic had never been
+  run on the 1.5B rungs. `check_ryff_mass.py` → `diag_ryff_1p5b.json`: mass **0.448–0.593** (base),
+  **0.284–0.540** (instruct), vs **0.996–0.998** at 8B. **α = 0.957 was computed on a renormalisation
+  of as little as 28% of the distribution.** All systems are well-formed on item 1 and the 1.5B rungs
+  drift off-format within the block. See `CLAIMS.md` §4b for what this licenses and forbids.
+- ✅ **B. DONE — and the flagged phrasing problem is now SOLVED, not merely prohibited.**
+  `src/01_research_track/gauge/analyze_subscale.py` → `runs/gauge/metrics_subscale_alpha_vs_auc.csv`.
+  The pooled n=18 correlation (ρ = −0.311, p = .21) was the **wrong model** — the six subscales are
+  nested in three models, so the points are not independent. Holding the model fixed:
+  **mean within-model Spearman ρ = −0.562**, stratified permutation (B = 200,000) **p = 0.027**
+  two-sided, P(null ≥ observed) = 0.989, cluster-bootstrap 95% CI **[−0.900, +0.059]**.
+  **Licensed:** *"Higher internal consistency does not correspond to better discriminability across
+  subscales: the mean within-model rank correlation between α and AUC is −0.56 (stratified
+  permutation p = .027), and in all three models the lowest-α subscale was the best discriminator
+  against the mindless null (post-hoc, exact p = .0046)."*
+  **Still forbidden:** "α is negatively correlated with discriminability" as a general law — the
+  bootstrap interval [−0.90, +0.06] shows the magnitude is poorly determined, and the 3/3 pattern
+  was noticed before it was tested. Report the interval and the post-hoc label every time.
+- **C. Re-present the Gauge R&R as the answer to "why does α stay high".** Writing, not computing.
+
+**Refused from that review: splitting into "Study A / Study B" with administration-sensitivity as a
+co-equal second study.** At T−44h with zero words written, two framings, two related-work sections and
+a 150-word abstract carrying both is the largest single risk to the submission — and it runs against
+the standing instruction not to broaden the paper. The administration result is a Discussion section
+plus a limitation. One paper, one thesis. Track 4 gets full credit for it there.
+
+---
+
+## S4 — PRE-SUBMISSION CHECK (~1h). Do NOT skip; the PDF cannot be replaced.
+
+- Every empirical sentence traced to a row in `CLAIMS.md`
+- No forbidden claim present (`CLAIMS.md` §5 — **10 rows**)
+- Every citation traced to a **VERIFIED** row in `CITATIONS.md`; no sentence about another
+  paper without one. Dorner (2023) and Xie (2025) are still unverified — drop or fetch
+- `KE_sentience_16.csv` excluded from any public repo (no upstream licence)
+- Abstract ≤ 150 words; authors + affiliations present
+- Mandatory Limitations/Dual-Use appendix present
+- Methods replicable: models, prompts, sampling, metrics all stated
+- Track filed as **Track 4**; cross-track relevance in the abstract, not as the anchor
+- Falsification conditions and the pre-registration stated **before** the results section —
+  visible pre-commitment is the cheapest credibility signal and survives the AI-slop screen better
+  than polished prose
+- Figure legible in greyscale and at print size
+- Repo link (if shared) contains code + parsed instruments + provenance
+
+---
+
+## S5 — OPTIONAL, ONLY IF S0–S4 ARE COMPLETE
+
+Do not start any of these while a blocker is open. They are upside, not requirements.
+
+- ✅ **DONE 2026-08-15 18:05 — the K&E chat-template arm.** Result: the acquiescence **is**
+  administration-induced (coherence 0.246 → 0.794) and the 8B sign reversal **recovers K&E's published
+  direction** (d −0.592 → +0.293). Answer-set mass 0.0007 → 1.0000. Core Ryff result untouched
+  (its own mass is 0.9955–0.9979). See `RESULTS.md` §S5, `CLAIMS.md` §3, `PREREGISTRATION.md` D6.
+- **Chat administration at the 1.5B rungs** (~5 min, HF). The only thing needed to say whether the
+  1.5B acquiescence is likewise administration-induced. Currently we make no claim there.
+- **A frontier API rung** — the one thing that would most strengthen the acquiescence claim.
+  Bounded cost, out of pocket. Would let us say something about frontier scale, which we currently cannot.
+- **A float32 8B rung** to break the size/quantisation confound. Needs hardware we do not have locally;
+  the Omen is the only candidate.
+- Publish the reporting checklist as a standalone artifact.
+
+---
+
+## STATUS AT TIME OF WRITING
+- Experiments: **DONE.** Nothing running. Machine free.
+- Written: `PREREGISTRATION.md`, `RESULTS.md`, `CLAIMS.md`, `NARRATIVE.md`, `workflow.md`,
+  instruments + provenance, 11 code modules, all raw data.
+- Synced to Omen: all five documents, checksum-verified.
+- **Verification: DONE** (S1 closed 17:40). Bibliography verified in `CITATIONS.md`.
+- **Not started: the paper itself.**
+- Blockers remaining: **S0.1 template URL**, **S0.2 git init**, **S0.3 solo vs team**.
