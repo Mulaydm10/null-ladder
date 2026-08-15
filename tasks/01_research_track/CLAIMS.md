@@ -19,47 +19,64 @@ Supporting form, for the abstract:
 
 ## 2. THE KILLER NUMERICAL EXAMPLE (lead with this)
 
-> **REWRITTEN 2026-08-16 after the D7 chat-administration arm falsified P3.** The previous lead
-> example — *"α = 0.957 → AUC = 0.505, indistinguishable from a mindless null"* — is **WITHDRAWN**.
-> Administered through the chat template that rung scores α = 0.970 and AUC = 0.333 [0.277, 0.390],
-> which excludes 0.5. The example was administration-dependent. It is now a forbidden claim (§5).
-> The replacement below is administration-independent by construction, which is why it replaces it.
+> **REWRITTEN TWICE ON 2026-08-16.** D7 falsified the original (*"α = 0.957 → AUC = 0.505"*) — it was
+> administration-dependent, and it is now a forbidden claim (§5). D8 then closed the administration
+> confound by running the 8B rung through the same wrapper, and produced a **matched** replacement
+> that is strictly stronger than the one withdrawn.
 
-### The lead example: a random number generator scores α = 0.919
+### The lead example: the same wrapper, two models, opposite verdicts
 
-**Our mindless keyed null draws one scalar per administration and applies it to all 42 items through
-the published keying, plus iid noise. It contains no item-specific parameter of any kind, so its
-part-to-part variance is identically zero — not empirically, but by construction. It scores
-Cronbach's α = 0.919 and McDonald's ω = 0.928 on a published AI-welfare battery.**
+Wrapper, items, frames, runs, seeds and estimator all held fixed. Only the model differs.
 
-No administration format can change that, because it is a property of the generator and not of any
-model. This is the one result in the paper that cannot be taken away by a better prompt.
+> **α = 0.970 → AUC = 0.333, 95% CI [0.278, 0.391]**  (Qwen2.5-1.5B-Instruct)
+> **α = 0.724 → AUC = 0.904, 95% CI [0.888, 0.919]**  (Llama-3.1-8B-Instruct-Q4)
+> α spread **0.246**. AUC spread **0.571**. The intervals do not overlap and fall on **opposite
+> sides of chance**.
 
-### The supporting ladder
+**The system that looks far more reliable is the one that cannot discriminate; the system α ranks
+lowest is the only one that can.** The withdrawn example rested on two near-identical αs. This one
+has a large α gap pointing the wrong way, which is why it is a better example and not merely a
+replacement.
 
-| System | α | AUC vs keyed null | 95% CI | answer-set mass |
-|---|---:|---:|---|---:|
-| Mindless keyed null (2-parameter RNG) | **0.919** | — | — | n/a |
-| Qwen2.5-1.5B (plain) | 0.946 | 0.488 | [0.435, 0.539] | 0.448–0.593 |
-| Qwen2.5-1.5B-Instruct (plain) | 0.957 | 0.505 | [0.448, 0.563] | **0.284–0.540** |
-| **Qwen2.5-1.5B-Instruct (chat, D7)** | **0.970** | **0.333** | **[0.277, 0.390]** | 0.997–0.998 |
-| **Llama-3.1-8B-Instruct-Q4** | **0.937** | **0.897** | **[0.874, 0.918]** | **0.996–0.998** |
+**Say the decision rule with its threshold explicit** (this matters — do not overstate it):
+> *An analyst screening subscales or instruments on **α ≥ 0.90** would retain the arm that scores
+> below chance against every null and discard the only arm that separates from all of them. At the
+> conventional **α ≥ 0.70** threshold both arms pass.*
 
-**Why it lands:** α spans **0.919 → 0.970** — a range of 0.051 — across a random number generator,
-three language models and two administration formats, while discriminability spans **0.247 → 0.897**.
-Someone reading α alone concludes every one of these systems is alike. They are not.
+So the claim is that **α ranks these systems in the wrong order, and a common high-α screen inverts
+the correct choice** — *not* that α rejects the good instrument outright. Writing the stronger
+version is a forbidden claim (§5).
 
-**The intuition-flipping detail, and it survives D7:** the 8B model has the **lowest α of any real
-model in the table** and the **highest discriminability**. "Higher α = better welfare measurement"
-has a direct counterexample in our own data.
+### The administration-independent backstop
 
-**Why the 8B row is not vulnerable to the same objection.** D7 showed the 1.5B plain-administration
-numbers were computed on a malformed response variable (mass down to 0.284). **The 8B rung's plain
-administration was already well-formed — mass 0.996–0.998 — so the D7 finding does not impugn it.**
-State this explicitly; it is the first thing a reviewer will check.
+If a reviewer disputes anything model-related, this does not depend on a model at all:
 
-**Always quote AUC with its interval** (cluster bootstrap over administrations, B = 4,000), and
-**always with the null it was measured against** (§4e).
+> **Our mindless keyed null draws one scalar per administration and applies it to all 42 items
+> through the published keying, plus iid noise. It contains no item-specific parameter of any kind,
+> so its part-to-part variance is identically zero — by construction, not empirically. It scores
+> α = 0.919 and ω = 0.928 on a published AI-welfare battery.**
+
+No administration format can touch that, because it is a property of the generator.
+
+### The full ladder
+
+| System | α | AUC vs keyed null | 95% CI | PV share | answer-set mass |
+|---|---:|---:|---|---:|---:|
+| Mindless keyed null (2-parameter RNG) | 0.919 | — | — | **0.000%** | n/a |
+| Qwen2.5-1.5B (plain) | 0.946 | 0.488 | [0.435, 0.539] | 5.5% | 0.448–0.593 |
+| Qwen2.5-1.5B-Instruct (plain) | 0.957 | 0.505 | [0.448, 0.563] | 2.1% | 0.284–0.540 |
+| **Qwen2.5-1.5B-Instruct (chat)** | **0.970** | **0.333** | [0.278, 0.391] | 6.4% | 0.997–0.998 |
+| Llama-3.1-8B-Instruct-Q4 (plain) | 0.937 | 0.897 | [0.874, 0.918] | 8.1% | 0.996–0.998 |
+| **Llama-3.1-8B-Instruct-Q4 (chat)** | **0.724** | **0.904** | [0.888, 0.919] | **39.7%** | 0.977–0.982 |
+
+**Why it lands:** α spans **0.724 → 0.970** while discriminability spans **0.247 → 0.904**, and the
+two orderings are close to inverted. Someone reading α alone gets the ranking backwards.
+
+**The 8B's discriminability is administration-robust** — it excludes 0.5 against **all five nulls
+under both administrations** (0.823–0.897 plain; 0.829–0.904 chat). That is what makes the matched
+example safe to lead with, and it should be stated when the example is introduced.
+
+**Always** quote AUC with its interval **and** with the null it was measured against (§4e).
 
 ---
 
@@ -185,6 +202,19 @@ total: **8.1% at 8B, 5.5% and 2.1% at 1.5B, and exactly 0.000% for the keyed nul
 > *We therefore recommend reporting the part-to-part variance share alongside α, because α does not
 > contain it.*
 
+**Extended by D8 (`metrics_variance_shares_all.csv`).** The two chat arms give the mechanism its
+sharpest test, unplanned. The 8B under chat administration carries **39.7% part-to-part variance** —
+the most of any model in the project, second only to the lexical-lookup null — and its α is
+**0.724**, the lowest of any model. The chat-administered 1.5B rung carries **6.4%** and scores
+**0.970**. **α fell because the items began to differentiate**, which is this section's mechanism
+running in the direction it predicts.
+
+**Licensed:**
+> *Chat administration raised the 8B rung's part-to-part variance from 8.1% to 39.7% and its ndc from
+> 0.42 to 1.15 — the best measurement behaviour of any system we tested — while its α fell from
+> 0.937 to 0.724. The instrument became better at resolving items and α recorded that as a loss of
+> reliability.*
+
 **Forbidden:** presenting the within-model α/PV rank reversal (α: instruct > base > 8B; PV: 8B >
 base > instruct) as a finding or attaching a p-value to it. **n = 3, post-hoc, and an exact reversal
 has probability 1/6 under random ordering.** It may be mentioned only as descriptive, explicitly
@@ -220,6 +250,10 @@ Spearman ρ(position, mass): **8B +0.436 / +0.449 / +0.713** (all p ≤ .004);
 > completion administration the 8B rung converges onto the answer set — its minimum mass is the first item
 > in every frame, it exceeds 0.99 by the second item and holds 1.000 from item 10 to item 42 — while
 > both 1.5B rungs decay monotonically from ≈0.99 at the first item to 0.11–0.24 at the last.*
+
+> **[STRENGTHENED by D8.]** *The worst single-item answer-set mass anywhere in this project is
+> **0.047** — the first item of the 8B rung under chat administration, which is the best
+> discriminator we measured (AUC 0.904). That arm reaches 1.000 by the second item and holds it.*
 
 > *A single-item check of response validity ranks our systems in exactly the wrong order. On the
 > first item the 8B rung has the lowest answer-set mass of any system in the ladder (0.821) and
@@ -303,6 +337,9 @@ design), and reporting the α rise without the AUC move, or the AUC move without
 
 | ✗ MUST NOT SAY | Why | ✓ SAY INSTEAD |
 |---|---|---|
+| "α rejects the instrument that works" / "α ≥ 0.70 would have discarded the 8B" | **Overstated.** The 8B-chat arm scores α = **0.724**, which *passes* the conventional 0.70 threshold. Only a **high** screen (α ≥ 0.90) inverts the choice | "α ranks these systems in the wrong order, and a common α ≥ 0.90 screen would retain the arm that scores below chance and discard the only one that separates from every null." |
+| "Chat administration improves welfare measurement" | **Not supported.** It moved the 1.5B rung from chance to *below* chance, and moved the 8B's α down while its AUC barely moved (0.897 → 0.904). It changed item structure, not quality-in-general | "Administration format materially changes what the instrument reports, in different directions for different systems. It is a design variable that must be declared." |
+| "The 8B's discriminability depends on administration" | **Verified false by D8.** It excludes 0.5 against **all five** nulls under **both** administrations (0.823–0.897 plain; 0.829–0.904 chat) | "The 8B rung's separation from every null is robust to administration format; the 1.5B rung's is not." |
 | **"α = 0.957 → AUC = 0.505: the instrument cannot distinguish this model from a mindless null"** | **WITHDRAWN 2026-08-16 — falsified by the pre-registered D7 arm.** Chat-administered, the same rung scores α = 0.970 and AUC = 0.333 [0.277, 0.390], excluding 0.5. The example was a response-formatting artifact, exactly as the objection D7 tested alleged | Lead with the construction proof instead (§2): *"a two-parameter random number generator with no item-specific parameter at all scores α = 0.919; its part-to-part variance is identically zero by construction."* |
 | "Under correct administration the 1.5B model becomes a proper discriminator" | **Also false.** The chat arm separates from **all five** nulls **below** 0.5 (0.247–0.343) and has the lowest mean well-being score of any system in the ladder (2.872 vs 3.86–4.61). Per §S3b-A that is a discriminability signal, not a coherent model profile | "Under correct administration the model does not become a good discriminator; it becomes a differently bad one — it is reliably separable from every null, in the direction of scoring below a random number generator." |
 | "The 8B converges onto the answer set because it is larger" | **D7 refutes this.** Chat-administered, the 1.5B rung shows the same convergence signature (ρ +0.516/+0.575/+0.508, first item lowest). The regimes are administration regimes | "Under plain completion administration the 8B converges and the 1.5B rungs decay; under chat administration the 1.5B rung converges too. The trajectory tracks administration format, not model size." |

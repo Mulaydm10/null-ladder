@@ -744,3 +744,91 @@ no model in it; §S3b-C gives the within-model subscale result with administrati
 arm can cost us the best *example*. It cannot cost us the argument. That is the difference between a
 result and a paper, and it is worth noticing that the two analyses which made the experiment safe to
 run were both produced in the ninety minutes before I ran it.
+
+---
+
+## 16. The arm that cost us the headline, and the arm that gave it back (2026-08-16, 00:05–01:15 Berlin)
+
+### 16.1 D7: the falsification fired
+
+I wrote D7's falsification condition down and committed it before the runner existed, which is the
+only reason the result means anything. **P3 failed.** Chat-administered, the rung that carried
+*"α = 0.957 → AUC = 0.505, indistinguishable from a mindless null"* scores α = 0.970 and
+AUC = 0.333 [0.277, 0.390], excluding 0.5. The pre-registered consequence says a material part of
+the headline dissociation was a response-formatting artifact, so that is what the record now says,
+and the sentence is a forbidden claim.
+
+The direction is worth stating precisely because it refutes the objection as well as our example.
+The objection D7 was built to test was *"administer it properly and the model becomes a proper
+discriminator."* It doesn't. AUC **fell** rather than rose; the chat arm separates from **all five**
+nulls *below* 0.5 (0.247–0.343) and has the lowest mean well-being score of any system in the ladder
+(2.872 against 3.86–4.61). Under language this project had already licensed for exactly that
+pattern, a mindless responder out-scoring the model is a discriminability signal but not a coherent
+model profile. So the model does not become a good discriminator; it becomes a differently bad one.
+Neither we nor the objection was right, which is a worse outcome for us, since we were the ones
+leading with it.
+
+D7 also caught me attributing something to the wrong cause a second time in one day. §S3b-E had
+described mass "convergence" and "decay" as 8B-versus-1.5B regimes. Chat-administered, the 1.5B rung
+shows the 8B's signature exactly. They are **administration** regimes. The measurements were fine;
+the attribution was wrong — the same error class as the first-item claim, eight hours apart.
+
+### 16.2 The gap D7 opened, and why it could not be left as a caveat
+
+D7 left the headline table comparing a plain-administered 8B against a chat-administered 1.5B. Every
+remaining model-level claim therefore rested on a comparison where administration was not held
+fixed — immediately after an experiment proving administration can move a number across chance. My
+honest prior was that the 8B would barely move, since its plain administration was already
+well-formed at mass 0.996–0.998. **That is exactly the kind of prior D7 had just punished**, so I
+wrote it into D8 as a prediction that could be wrong rather than an assumption, and named the
+falsification: if the 8B's AUC failed to stay above 0.5, the paper would have **no surviving
+model-level discriminability claim at all** and would become an argument about instruments and
+controls only.
+
+The code needed care rather than reuse. `gguf_runner._logits` tokenises without `special=True`,
+which would have fragmented the Llama-3.1 control tokens into literal text and turned the chat
+template into a differently-worded plain prompt — producing entirely plausible numbers. The G4
+reproduction guard is what makes the new path trustworthy: plain text contains no special tokens, so
+it had to reproduce the stored 8B plain per-item mass, and it did, to 1.11e-16.
+
+### 16.3 D8: Q2 held, Q3 failed, and the failure was the find
+
+**Q2 passed.** The 8B excludes 0.5 against all five nulls under both administrations (0.823–0.897
+plain; 0.829–0.904 chat). Discriminability at 8B is administration-robust, and the confound is
+closed rather than caveated.
+
+**Q3 failed, and it is the best thing D8 produced.** Chat administration moved the 8B's **α from
+0.937 to 0.724** while its AUC barely moved. I checked the mechanism before believing it, and
+`metrics_variance_shares_all.csv` gives it: the 8B-chat arm carries **39.7% part-to-part variance**,
+the most of any model in the project and second only to the lexical-lookup null, against 6.4% for
+the chat-administered 1.5B rung. Its ICC quadruples, its %R&R is the best of any system, its ndc
+rises to 1.145. **α fell because the items began to differentiate** — which is precisely the
+mechanism §S3b-D identified, running in the direction it predicts. The instrument got better at
+resolving items and α recorded that as a loss of reliability.
+
+That produced a matched killer example strictly stronger than the one D7 withdrew. Same wrapper,
+same items, same seeds, only the model differs: **α = 0.970 → AUC = 0.333** against
+**α = 0.724 → AUC = 0.904**, intervals non-overlapping and on opposite sides of chance. The
+withdrawn example had two near-identical αs and asked the reader to notice that the AUCs differed.
+This one has a **large α gap pointing the wrong way**. An analyst screening on α ≥ 0.90 keeps the arm
+that scores below chance against every null and discards the only arm that separates from all of
+them.
+
+I made myself state the threshold rather than the slogan. At the conventional α ≥ 0.70 both arms
+pass — 0.724 clears it — so the honest claim is that **α ranks these systems in the wrong order and
+a common high-α screen inverts the correct choice**, not that α rejects the good instrument. The
+stronger version is now a forbidden claim.
+
+### 16.4 What the two arms cost and what they bought
+
+Twelve hours ago the paper's lead example was a coincidence of two similar αs under an administration
+we had not validated. It is now a matched contrast under a validated one, backed by a mechanism with
+a variance decomposition behind it, an administration-independent construction proof, and a control
+ladder that demonstrates the same inversion with no model in it. The falsification cost us the
+sentence we would have opened with, and the experiment run to repair the damage produced a better
+one. Both of those depended on writing the prediction down first, which is the only methodological
+claim in this project I would defend without qualification.
+
+**One limitation is unchanged and is not created by any of this:** size and quantisation remain
+confounded, since the 8B is Q4 and the 1.5B is fp32. The matched example holds administration fixed;
+it does not hold precision fixed, and it must not be written as if it did.

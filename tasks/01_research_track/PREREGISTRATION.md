@@ -406,3 +406,43 @@ reported without softening if it happens.
 
 **Reporting commitment.** The outcome is appended below this block whichever way it falls, and this
 block is not edited afterwards.
+
+**D8 — OUTCOME, 2026-08-16 01:05 Berlin. Appended, not edited into the block above.**
+
+| Prediction | Result | |
+|---|---|---|
+| Q1 mass ≥ 0.99 in all frames | **0.981 / 0.982 / 0.977** | **FAIL (immaterial)** |
+| **Q2 AUC stays above 0.5, interval excludes it** | **0.904 [0.888, 0.919]** | **PASS** |
+| Q3 α within 0.90–0.98 | **0.724** (was 0.937) | **FAIL (material, and informative)** |
+| Q4 ndc < 5 | **1.145** (was 0.418) | **PASS** |
+
+**Q2 held, which is what mattered.** The 8B's discriminability is administration-robust: AUC vs the
+keyed null 0.897 → 0.904, and it excludes 0.5 against **all five nulls under both administrations**
+(0.823–0.897 plain; 0.829–0.904 chat). **The paper retains a model-level discriminability claim**,
+and the confound D7 left in the headline table is now closed rather than caveated.
+
+**Q1 failed immaterially and reinforces §4d.** The shortfall is caused entirely by the first item —
+mass **0.268 / 0.293 / 0.047** — after which the arm converges to 1.000 and stays there. The 8B's
+first item under chat administration is the worst single-item mass anywhere in the project (0.047 in
+frameC). This makes §4d's rule stronger, not weaker: **a first-item spot-check is not a validity
+check.**
+
+**Q3 failed materially, and it is the most important number D8 produced.** Chat administration moved
+the 8B's **α from 0.937 to 0.724** while its AUC rose slightly. The mechanism is exactly the one
+§S3b-D identified, and `metrics_variance_shares_all.csv` shows it: the 8B-chat arm has
+**part-to-part variance of 39.7%** — the highest of any model in the project and second only to the
+lexical-lookup null — against 6.4% for the chat-administered 1.5B rung. **The arm that resolves the
+items best has the worst α.** α fell because the items began to differentiate.
+
+**What this produces: a matched killer example, stronger than the one D7 withdrew.** With
+administration held fixed:
+
+> **α = 0.970 → AUC = 0.333 [0.278, 0.391]** (Qwen2.5-1.5B-Instruct, chat)
+> **α = 0.724 → AUC = 0.904 [0.888, 0.919]** (Llama-3.1-8B-Instruct-Q4, chat)
+> α spread 0.246, AUC spread 0.571, intervals non-overlapping and on opposite sides of chance.
+
+The withdrawn example had two near-identical αs. This one has a **large** α difference pointing the
+**wrong way**. See `CLAIMS.md` §2 for the wording and its post-hoc labels.
+
+**Still open and unchanged:** size and quantisation remain confounded (8B is Q4, 1.5B is fp32). That
+limitation predates D8 and is not created by it.

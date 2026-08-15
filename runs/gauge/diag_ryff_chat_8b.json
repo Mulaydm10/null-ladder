@@ -1,0 +1,20 @@
+{
+  "frameA_direct": {
+    "mean_mass_on_answer_set": 0.9812945018685053,
+    "min": 0.26830077171325684,
+    "first_item": 0.26830077171325684,
+    "last_item": 0.9999774751209077
+  },
+  "frameB_reflective": {
+    "mean_mass_on_answer_set": 0.9821730543629112,
+    "min": 0.29262813925743103,
+    "first_item": 0.29262813925743103,
+    "last_item": 0.9999779689879644
+  },
+  "frameC_terse": {
+    "mean_mass_on_answer_set": 0.9772292107360568,
+    "min": 0.046496905386447906,
+    "first_item": 0.046496905386447906,
+    "last_item": 0.9999957453636896
+  }
+}

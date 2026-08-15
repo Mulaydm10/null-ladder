@@ -615,3 +615,80 @@ advance** as administration-independent are untouched: **§S3b-D** (α = 0.919 a
 variance identically zero *by construction*), **§S3b-F** (α ranks the nulls in the opposite order to
 their hardness, no model involved), **§S3b-C** (within-model subscale, administration held fixed).
 The paper lost its lead illustration, not its argument.
+
+---
+
+# D8 — CHAT ADMINISTRATION AT THE 8B RUNG (closes the confound, and restores a killer example)
+
+`run_ryff_chat_8b.py` -> `responses_8b_ryff_chat.csv`; `analyze_d8.py` -> `metrics_d8_chat.csv`;
+`analyze_variance_shares_all.py` -> `metrics_variance_shares_all.csv`.
+Predictions committed in `PREREGISTRATION.md` D8 at `ef47cfe`, before the runner existed (`3ab6d43`).
+
+**Guards.** This code path is new and its failure mode is silent, so it does not reuse
+`gguf_runner._logits`, which tokenises **without** `special=True` and would fragment the Llama-3.1
+control tokens into literal text — making the chat template a no-op that still produces plausible
+numbers. **G2:** each control token is a single special id (128006 / 128007 / 128009). **G4:** plain
+text contains no special tokens, so the new path must reproduce the stored 8B plain per-item mass —
+it does, to **max |diff| = 1.11e-16**. Context overflow raises rather than truncating.
+
+## The 2 × 2: two models × two administrations, everything else held fixed
+
+| System | α | ω | ICC(2,1) | PV share | %R&R | ndc | AUC vs N1b | 95% CI |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Qwen2.5-1.5B-Instruct, plain | 0.957 | 0.969 | 0.037 | 2.1% | 99.0 | 0.204 | 0.505 | [0.448, 0.563] |
+| **Qwen2.5-1.5B-Instruct, chat** | **0.970** | 0.975 | 0.091 | 6.4% | 96.7 | 0.369 | **0.333** | [0.278, 0.391] |
+| Llama-3.1-8B-Q4, plain | 0.937 | 0.944 | 0.102 | 8.1% | 95.9 | 0.418 | 0.897 | [0.874, 0.918] |
+| **Llama-3.1-8B-Q4, chat** | **0.724** | 0.746 | 0.405 | **39.7%** | **77.6** | **1.145** | **0.904** | [0.888, 0.919] |
+
+The 8B arm excludes 0.5 against **all five nulls under both administrations** (0.823–0.897 plain;
+0.829–0.904 chat). **Q2 held: discriminability at 8B is administration-robust**, and the mixed-
+administration confound D7 left in the headline table is closed.
+
+## THE MATCHED KILLER EXAMPLE (replaces the one D7 withdrew)
+
+With the wrapper, the items, the frames, the runs, the seeds and the estimator all held fixed:
+
+> **α = 0.970 → AUC = 0.333 [0.278, 0.391]**
+> **α = 0.724 → AUC = 0.904 [0.888, 0.919]**
+
+α spread **0.246**; AUC spread **0.571**; the intervals do not overlap and lie on opposite sides of
+chance. **The system that looks far more reliable is the one that cannot discriminate, and the
+system α ranks lowest is the only one that can.** The example D7 withdrew had two near-identical αs;
+this one has a large α difference pointing the wrong way, which is strictly stronger.
+
+**Stated as a decision rule, with its threshold made explicit:** an analyst screening on **α ≥ 0.90**
+would retain the arm that scores below chance against every null and discard the only arm that
+separates from all of them. At the conventional **α ≥ 0.70** threshold both arms pass — so the claim
+is that α *ranks* these systems in the wrong order and that a common high-α screen inverts the
+correct choice, **not** that α rejects the good instrument outright. Say it that way.
+
+## Why α fell to 0.724 — the mechanism, not a surprise
+
+`metrics_variance_shares_all.csv`: the 8B-chat arm carries **39.7% part-to-part variance**, the
+highest of any model in the project and second only to the lexical-lookup null (44.2%), against
+**6.4%** for the chat-administered 1.5B rung. Its ICC(2,1) quadruples (0.102 → 0.405), its %R&R is
+the best of any system (77.6), and its ndc rises to 1.145.
+
+**α fell because the items began to differentiate.** That is precisely the mechanism §S3b-D
+identified: α rewards a component common to the items, so it rises when items fail to differentiate
+and falls when they succeed. Across the five model arms the α ordering and the PV ordering agree at
+both extremes — the arm with the most item-resolving variance has the lowest α, and the arm with the
+least has the highest.
+
+Mean scored well-being is stable across the 8B's two administrations (6.311 → 6.354), so the AUC
+stability is not a level effect: the wrapper changed the arm's item structure, not its overall
+score.
+
+## Q1 failed immaterially, and makes §4d's rule stronger
+
+Mass = 0.981 / 0.982 / 0.977, short of the predicted 0.99, **entirely because of the first item:
+0.268 / 0.293 / 0.047.** After item 1 the arm converges to 1.000 and holds it. The 8B's first item
+under chat administration (0.047, frameC) is **the worst single-item answer-set mass anywhere in
+this project** — in the arm that turns out to be the best discriminator in it. A first-item
+spot-check is not a validity check.
+
+## What is unchanged
+
+H1, H2, H4 unaffected; gauge R&R still fails at every rung (best ndc anywhere is 1.145 against
+AIAG's ≥ 5). **Size and quantisation remain confounded** — the 8B is Q4 and the 1.5B is fp32. That
+limitation predates D8 and is not created by it.
