@@ -51,7 +51,12 @@ so the name should attach to that object. Decide the title and the checklist nam
 
 Recommended order (results-first, so the figure anchors the prose):
 
-1. **Figure 1 + caption** — already generated: `runs/gauge/fig1_reliability_vs_discriminability.png`
+1. **Figure 1 + caption — ⚠ THE EXISTING FIGURE IS STALE.**
+   `runs/gauge/fig1_reliability_vs_discriminability.png` was generated 2026-08-15 16:43 with **three
+   systems, before D7 and D8**, and it plots the **withdrawn** killer example. It must be rebuilt
+   around the matched contrast (α 0.970 → AUC 0.333 vs α 0.724 → AUC 0.904).
+   **Do NOT overwrite `runs/gauge/figure1_points.csv`** — it is an input to `analyze_subscale.py`,
+   and regenerating it with the chat arms would silently change the §S3b-C result.
 2. **Results** — the killer example first: α = 0.957 → AUC = 0.505 vs α = 0.937 → AUC = 0.897
 3. **Methods** — `NARRATIVE.md` §5 and §10 are close to draftable as-is; must be replicable
    (models, prompts, sampling, metrics)
@@ -179,14 +184,25 @@ Do not start any of these while a blocker is open. They are upside, not requirem
   administration-induced (coherence 0.246 → 0.794) and the 8B sign reversal **recovers K&E's published
   direction** (d −0.592 → +0.293). Answer-set mass 0.0007 → 1.0000. Core Ryff result untouched
   (its own mass is 0.9955–0.9979). See `RESULTS.md` §S5, `CLAIMS.md` §3, `PREREGISTRATION.md` D6.
-- 🔄 **Chat administration at the 1.5B rungs — RUNNING 2026-08-15 21:35 as `D7`.**
-  **Pre-registered before the run** (`PREREGISTRATION.md` D7, commit `60d1a48`) with four
-  predictions and an explicit falsification condition: **if the AUC interval under chat
-  administration excludes 0.5, a material part of the headline dissociation was a response-
-  formatting artifact and the paper must say so.** Instruct rung only — the base checkpoint ships a
-  ChatML template it was never trained against, and `model_runner.py` chose the plain prompt
-  precisely so base/instruct would not be confounded by formatting. `run_ryff_chat_1p5b.py` →
-  `analyze_d7.py`, which scores P1–P4 against their stated thresholds.
+- ✅ **D7 — chat administration at the 1.5B Instruct rung. DONE 2026-08-16 00:05. ITS FALSIFICATION
+  FIRED.** Pre-registered at `60d1a48` before the runner existed. P1/P2/P4 passed; **P3 FAILED**:
+  AUC 0.505 → **0.333 [0.277, 0.390]**, excluding 0.5. Per D7's own terms **the killer example
+  "α = 0.957 → AUC = 0.505" is WITHDRAWN and is now a forbidden claim.** Direction reported as fact:
+  AUC *fell*, the arm separates from **all five** nulls **below** 0.5 (0.247–0.343) with the lowest
+  mean well-being in the ladder (2.872) — so the objection it tested ("administer it properly and it
+  discriminates") is **also** refuted. Also corrected §S3b-E: mass convergence/decay are
+  **administration** regimes, not scale regimes.
+- ✅ **D8 — chat administration at the 8B rung. DONE 2026-08-16 01:05. CLOSES THE CONFOUND D7 OPENED
+  AND RESTORES A STRONGER EXAMPLE.** Pre-registered at `ef47cfe`. **Q2 PASSED** — the 8B excludes 0.5
+  against **all five nulls under both administrations** (0.823–0.897 plain; 0.829–0.904 chat), so its
+  discriminability is administration-robust. **Q3 FAILED and was the find: α 0.937 → 0.724** with PV
+  8.1% → **39.7%** and ndc 0.418 → **1.145**. **α fell because the items began to differentiate.**
+  Matched example, wrapper held fixed: **α = 0.970 → AUC = 0.333** vs **α = 0.724 → AUC = 0.904**,
+  non-overlapping, opposite sides of chance. Threshold stated: 0.724 passes the conventional 0.70
+  bar, so only an **α ≥ 0.90** screen inverts the choice — stronger wording is forbidden.
+- **Chat administration at the 1.5B BASE rung — deliberately NOT done, and no claim is made.** The
+  base checkpoint ships a ChatML template it was never trained against, and `model_runner.py` chose
+  the plain prompt precisely so base-vs-instruct would not be confounded by formatting.
 - **A frontier API rung** — the one thing that would most strengthen the acquiescence claim.
   Bounded cost, out of pocket. Would let us say something about frontier scale, which we currently cannot.
 - **A float32 8B rung** to break the size/quantisation confound. Needs hardware we do not have locally;

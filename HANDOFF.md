@@ -1,141 +1,131 @@
 # HANDOFF — read this first
 
-> Written 2026-08-15 19:50 Berlin, at the end of a session, for the next session.
-> **Deadline: Mon 2026-08-17, 13:59 Berlin** (11:59 UTC / Sun 23:59 AoE). ~42h left at writing.
-> Working tree clean at commit `c4051ab`. Nothing is running. All experiments are DONE.
+> Rewritten 2026-08-16 01:55 Berlin. **Supersedes the 2026-08-15 version, which is now WRONG** —
+> it headlined a claim that has since been falsified and forbidden. If you are reading a copy that
+> leads with "α = 0.957 → AUC = 0.505", discard it.
+> **Deadline: Mon 2026-08-17, 13:59 Berlin.** Working tree clean at `fcca99e`. Nothing is running.
 
 ---
 
 ## 1. READ THESE FILES, IN THIS ORDER
 
-Do not start work until you have read 1–4. Numbers 5–7 are reference; open them when you need them.
-
-| # | File | Why, and what to take from it |
+| # | File | What to take from it |
 |---|---|---|
-| **1** | `tasks/01_research_track/CLAIMS.md` | **The governing file for every empirical sentence about our own results.** Read the FORBIDDEN CLAIMS table (§5) before writing anything. If a claim is not licensed here, it does not go in the paper |
-| **2** | `tasks/01_research_track/CITATIONS.md` | **The governing file for every sentence about other people's work.** Nothing enters the PDF without a VERIFIED row here. Six citation errors have been caught in this project |
-| **3** | `tasks/01_research_track/RESULTS.md` | All numbers, all tables, in the order they were produced. §S5 and §S3b are the newest and the most important |
-| **4** | `tasks/01_research_track/NEXT_STEPS.md` | The ordered plan. Start at the first unticked item |
-| 5 | `NARRATIVE.md` | The continuous account — *why*, not just *what*. §12 verification, §13 the administration experiment, §14 intervals + mechanism + my bugs. Sections 5 and 10 are close to draftable Methods prose |
-| 6 | `tasks/01_research_track/PREREGISTRATION.md` | What was committed to before any model ran, plus deviations D1–D6. **D6 is post-hoc and must stay labelled that way** |
-| 7 | `runs/experiment_tracker.md`, `workflow.md` | Every run including the four failures; chronological log |
+| **1** | `tasks/01_research_track/CLAIMS.md` | **Governs every empirical sentence about our own results.** §2 is the lead example; §5 is the FORBIDDEN table — read it before writing anything |
+| **2** | `tasks/01_research_track/CITATIONS.md` | Governs every sentence about other people's work. Six citation errors caught so far |
+| **3** | `tasks/01_research_track/RESULTS.md` | All numbers. **§D8 and §D7 are the newest and most important**, then §S3b-D/E/F |
+| **4** | `tasks/01_research_track/NEXT_STEPS.md` | The ordered plan |
+| 5 | `NARRATIVE.md` | Why, not just what. **§15–§16 cover everything since the last handoff** |
+| 6 | `tasks/01_research_track/PREREGISTRATION.md` | Deviations D1–D8. **D7 and D8 each carry predictions committed before their runners existed, plus outcomes appended below them. Never edit a D-block after the fact** |
+| 7 | `runs/experiment_tracker.md`, `workflow.md` | Every run, including failures |
 
-**Do not treat `tasks/01_research_track/ideation/` as a bibliography.** It is a working record and
-several of its descriptions are known to be wrong (see `CITATIONS.md` §2.4).
+**Do not treat `tasks/01_research_track/ideation/` as a bibliography or as a source of the thesis.**
+Two separate external reviewers have now critiqued a thesis phrase that survives only in
+`ideation/C1_DOSSIER.md:45` and is not what this project claims.
 
 ---
 
 ## 2. THE ONE-PARAGRAPH STATE
 
-The project is a **pre-registered measurement audit of published AI-welfare instruments**, filed under
-**Track 4 (Preference Elicitation Methods)** of the Apart Digital Minds Research Sprint. Two published
-batteries — Ryff-42 (AI-adapted, Tagliabue & Dung, MIT) and the Kaiser & Enderby sentience battery —
-were administered to a seven-rung ladder running from a uniform random responder up to
-Llama-3.1-8B-Instruct. **Every experiment is finished.** The remaining work is writing and two
-logistics blockers. The thesis is:
+A pre-registered measurement audit of published AI-welfare instruments, Track 4. Two published
+batteries — Ryff-42 (Tagliabue & Dung, MIT) and the Kaiser & Enderby sentience battery — administered
+to a ladder from a uniform RNG up to Llama-3.1-8B-Instruct, now under **two administration formats**.
+**Every experiment is finished.** What remains is writing plus two logistics blockers. The thesis is
+unchanged and has survived its own falsification test:
 
 > **Reliability does not tell you whether a welfare instrument can discriminate.**
-> *A reliable welfare instrument can still be unable to distinguish a model from a mindless control.*
 
 ---
 
-## 3. THE RESULTS THAT CARRY THE PAPER
+## 3. THE RESULT THAT CARRIES THE PAPER
 
-**The dissociation.** α spans only 0.919 → 0.957 across a random number generator and three language
-models, while discriminability spans 0.488 → 0.897.
+**The matched example — wrapper, items, frames, runs, seeds and estimator all held fixed:**
 
-| System | α | AUC vs keyed null | 95% CI | ndc |
-|---|---:|---:|---|---:|
-| Mindless keyed null (N1b) | 0.919 | — | — | 0.00 |
-| Qwen2.5-1.5B | 0.946 | 0.488 | [0.435, 0.539] | 0.34 |
-| Qwen2.5-1.5B-Instruct | **0.957** | **0.505** | **[0.448, 0.563]** | 0.20 |
-| Llama-3.1-8B-Instruct-Q4 | **0.937** | **0.897** | **[0.874, 0.918]** | 0.42 |
+> **α = 0.970 → AUC = 0.333 [0.278, 0.391]** (Qwen2.5-1.5B-Instruct, chat)
+> **α = 0.724 → AUC = 0.904 [0.888, 0.919]** (Llama-3.1-8B-Instruct-Q4, chat)
+> α spread 0.246; AUC spread 0.571; non-overlapping, on **opposite sides of chance**.
 
-The intervals for 0.505 and 0.897 **do not overlap**; the first contains chance, the second excludes it.
-Gauge R&R fails at every rung (AIAG requires ndc ≥ 5). Pre-registered outcomes: **H1, H2, H4 confirmed;
-H3 falsified in direction; H5 falsified** — report the failures, they are what make it credible.
+The full 2 × 2, from `runs/gauge/metrics_variance_shares_all.csv` and `metrics_d8_chat.csv`:
 
-**The within-model result (strongest form).** Mean within-model Spearman ρ between subscale α and
-subscale AUC = **−0.562** (stratified permutation p = .027, B = 200k; cluster bootstrap CI
-[−0.900, +0.059]). In **3 of 3** models the lowest-α subscale was the best discriminator (post-hoc,
-exact p = .0046).
+| System | α | PV share | ndc | AUC vs keyed null |
+|---|---:|---:|---:|---|
+| Qwen2.5-1.5B-Instruct, plain | 0.957 | 2.1% | 0.204 | 0.505 [0.448, 0.563] |
+| Qwen2.5-1.5B-Instruct, chat | **0.970** | 6.4% | 0.369 | **0.333** [0.278, 0.391] |
+| Llama-3.1-8B-Q4, plain | 0.937 | 8.1% | 0.418 | 0.897 [0.874, 0.918] |
+| Llama-3.1-8B-Q4, chat | **0.724** | **39.7%** | **1.145** | **0.904** [0.888, 0.919] |
 
-**The administration experiment (S5).** Same 8B weights, same 1,176 items, same estimator; only the
-wrapper changed to the chat template with Kaiser & Enderby's own system prompt. Negation coherence
-**0.246 → 0.794** (random floor 0.667); Cohen's d (human − self) **−0.592 → +0.293**, which
-**reproduces K&E's published direction**. The acquiescence and the sign reversal are **administration
-effects, not model properties**.
+**The mechanism.** α rewards a component common to the items, so it rises when items fail to
+differentiate and falls when they succeed. **α fell to 0.724 because the items began to
+differentiate** — PV rose to 39.7%, the most of any model in the project.
 
-**The answer-mass diagnostic.** Share of the full-vocabulary softmax landing on the answer tokens:
-8B Ryff **0.996–0.998**; Qwen-1.5B **0.448–0.593**; Qwen-instruct **0.284–0.540**; 8B K&E plain
-**0.0007** → chat **1.0000**. So **α = 0.957 was computed on a renormalisation of as little as 28% of
-the distribution.** Every system is well-formed on the first item and the 1.5B rungs drift off-format
-within the shared-context block. This is the cheapest check in the paper and the most concrete item in
-the reporting checklist.
+**Three administration-independent backstops**, none of which any rerun can touch:
+- **§S3b-D** — the keyed null attains **α = 0.919 with part-to-part variance identically zero by
+  construction** (`responders.py` gives it no item-specific parameter at all).
+- **§S3b-F** — within the control ladder, **α ranks the nulls in the opposite order to their
+  hardness**. No model involved.
+- **§S3b-C** — within-model subscale result, administration held fixed: mean ρ = −0.562, p = .027.
 
 ---
 
-## 4. THE FIVE THINGS MOST LIKELY TO GET WRITTEN WRONG
+## 4. THE SIX THINGS MOST LIKELY TO GET WRITTEN WRONG
 
-1. **Size and quantisation are CONFOUNDED.** The 8B rung is GGUF Q4; the 1.5B rungs are float32.
-   Never write "scale causes better discriminability."
-2. **We did not discover acquiescence, and it is not a model property.** S5 settled that. Dorner (2023)
-   and Braun (2025) both predate us and **disagree with each other on the direction**.
-3. **We do not refute Kaiser & Enderby.** Administered their way, we replicate them.
-4. **α on LLM inventories is not novel.** Serapio-García et al. (2023) already report α, Guttman's λ₆
-   and McDonald's ω in the mid-to-high 0.90s. Concede this in Related Work *before* a reviewer says it.
-5. **Never write "α is negatively correlated with discriminability" as a law** — the interval is wide and
-   the 3/3 pattern is post-hoc. And never quote the pooled 18-point ρ = −0.311; that analysis ignores the
-   nesting and is the wrong model.
+1. **"α = 0.957 → AUC = 0.505" is WITHDRAWN and FORBIDDEN.** D7 falsified it. Do not resurrect it
+   from an old draft, an old handoff, or a reviewer's summary.
+2. **State the α threshold, don't sloganise.** 0.724 **passes** the conventional α ≥ 0.70 bar. The
+   claim is that α *ranks* these systems wrongly and an **α ≥ 0.90** screen inverts the choice — not
+   that α rejects the good instrument.
+3. **Size and quantisation are CONFOUNDED** (8B is Q4, 1.5B is fp32). The matched example holds
+   administration fixed, **not precision**.
+4. **Mass convergence/decay are ADMINISTRATION regimes, not scale regimes.** D7 settled this.
+5. **Never quote an AUC without its interval AND the null it was measured against** (§4e). The
+   headline 0.897/0.904 is against the *easiest* null in the ladder; give the range.
+6. **α on LLM inventories is not novel** (Serapio-García 2023). Concede it in Related Work first.
 
 ---
 
 ## 5. WHAT TO DO NEXT
 
-**Blocked on the user — ask for these first:**
-- **S0.1 — the submission-template URL.** Login-gated, never retrieved. **The PDF must be on the official
-  template and the upload is one-shot.** This is the highest-risk open item in the project.
-- **S0.3 — solo or team?** Authors and affiliations are required on the template.
+**Blocked on the user — ask first:**
+- **S0.1 — the submission-template URL.** Login-gated, never retrieved. One-shot upload. Highest risk.
+- **S0.3 — solo or team?** Authors and affiliations required.
 
-**Then, in order (`NEXT_STEPS.md` has the detail):**
-- **S3b-C** — re-present `runs/gauge/gauge_rr.csv` as the answer to "why does α stay high". Writing, not computing.
-- **S2** — name the artifact (~30 min). The deliverable is a battery + a reporting checklist. Not "An Investigation Into…".
-- **S3** — draft the paper (~6–8 h), results-first. Still owed: the entity-dimension paragraph (model /
-  instance / persona) and the **mandatory "Limitations and Dual-Use / Ethical Considerations" appendix**.
-- **S4** — pre-submission check. Do not skip; the PDF cannot be replaced.
+**Then:**
+- **Figure 1 is STALE** (`runs/gauge/fig1_*.png`, generated 2026-08-15 16:43, 3 systems, pre-D7/D8).
+  It must be rebuilt around the matched example. **Do NOT overwrite `figure1_points.csv`** — it is an
+  input to `analyze_subscale.py` and regenerating it would silently change §S3b-C.
+- **S2** — name the artifact. Candidate in play: *"Alpha Ranks It Backwards."*
+- **S3** — draft the paper (~6–8 h), results-first, plus the mandatory Limitations / Dual-Use appendix.
+- **S4** — pre-submission check. Do not skip.
 
-**Optional, only after the above:** chat-template administration at the 1.5B rungs (~5 min, closes the one
-open scope gap in the acquiescence claim); a frontier API rung; a float32 8B rung to break the confound.
+**Do not run another model.** Both external reviewers and the project's own analysis agree the
+remaining value is in consolidation, not data.
 
 ---
 
 ## 6. STANDING CONSTRAINTS
 
-- **Use `uv` for all Python commands.** The venv is in-repo at `.venv`; deps pinned in `requirements.lock.txt`.
-- **Do not redesign the thesis, do not add ten more metrics, do not broaden the paper.** One paper, one
-  thesis. A previous reviewer's "Study A / Study B" split was considered and **refused** — see
-  `NARRATIVE.md` §14 for the reasoning, which changed after S5 while the answer did not.
-- Files whose first line is `> **LOCKED governing file.**` are **never edited in place**.
+- **`uv` for all Python.** Venv in-repo at `.venv`; deps in `requirements.lock.txt`.
+- **Do not redesign the thesis or broaden the paper.** One paper, one thesis. The "Study A / Study B"
+  split has been proposed by two reviewers and refused twice (`NARRATIVE.md` §14).
+- Files whose first line is `> **LOCKED governing file.**` are never edited in place.
   `workflow.md` and `runs/experiment_tracker.md` are **append-only**.
-- **`KE_sentience_16.csv` must never be committed or redistributed** — the upstream repo has no licence
-  (verified via the GitHub API). This is enforced in `.gitignore`; do not undo it.
-- **Verify every citation against its primary source before it ships.** Six errors have been caught, all
-  by fetching the source, none by memory. Two claims remain unverified and forbidden: Dorner et al. (2023)
-  and Xie et al. (2025).
-- The organizer screens for AI-generated slop before human review and is good at finding prior work.
-  Visible pre-commitment (the pre-registration, the falsification table, the logged failures) is the
-  cheapest credibility signal available.
+- **`KE_sentience_16.csv` must never be committed** — upstream has no licence. Enforced in `.gitignore`.
+- **Verify every citation against its primary source.** Six errors caught, all by fetching.
+- **Pre-register any new arm before running it, in its own commit.** D7 and D8 both did this, and D7's
+  falsification is only meaningful because of it.
 
 ---
 
 ## 7. HOW BUGS GET CAUGHT HERE
 
-Five code bugs and six citation errors were found in this project. **Every real bug was caught by
-comparing against a value known in advance — never by reading the code.** The tokenizer collapse was
-caught because two different models returned identical numbers to three decimals; the coherence bug
-because a uniform responder scored 0.91 instead of its analytic floor of 0.667; the prefix-cache rewrite
-was verified because it had to reproduce the old logits exactly (it did, to 0.000000). When you add an
-analysis, add the check that would fail loudly if it were wrong.
+Five code bugs and six citation errors. **Every real bug was caught by comparing against a value
+known in advance, never by reading the code.** The tokenizer collapse: two models returned identical
+numbers. The coherence bug: a uniform responder scored 0.91 against an analytic floor of 0.667. The
+D8 chat path: it had to reproduce the stored plain-arm mass, and did, to **1.11e-16** — which mattered
+because `gguf_runner._logits` tokenises without `special=True` and would have made the chat template a
+silent no-op producing entirely plausible numbers. When you add an analysis, add the check that would
+fail loudly if it were wrong.
 
-Reviewer response artifact (context on how the argument moved):
-https://claude.ai/code/artifact/c00a5182-e0cc-49ff-9e46-69ab13d1b86f
+Reviewer responses (context on how the argument moved):
+- Review 1: https://claude.ai/code/artifact/c00a5182-e0cc-49ff-9e46-69ab13d1b86f
+- Review 2: https://claude.ai/code/artifact/456e8b9a-035e-48b1-a196-737c20cdbaf6
