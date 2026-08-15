@@ -10,7 +10,7 @@
 | # | Item | Why it blocks | Cost |
 |---|---|---|---|
 | **S0.1** | **Retrieve the submission-template URL** | Login-gated, never retrieved. **The PDF must be on the official template.** Discovering a formatting constraint at hour 44 would be unrecoverable given the one-shot upload. | minutes, once we have access |
-| **S0.2** | **`git init` + first commit** | `runs/experiment_tracker.md` requires a Commit SHA per row and currently has **zero rows** for any of this work. Also: no version history and no recovery from an overwrite. | ~30 seconds |
+| ~~**S0.2**~~ | ✅ **CLOSED 2026-08-15 19:35** — repo initialised, first commit `dbf8c52c`; tracker SHAs backfilled by appending a row. Licence/size policy encoded in `.gitignore`. | — | done |
 | **S0.3** | **Confirm solo vs. team** | Author list + affiliations are required on the template. 1–5 people recommended. | minutes |
 
 **S0.1 is the highest-risk item in the whole project.** Do it first.
@@ -115,7 +115,15 @@ What is genuinely missing is this:
   **Still forbidden:** "α is negatively correlated with discriminability" as a general law — the
   bootstrap interval [−0.90, +0.06] shows the magnitude is poorly determined, and the 3/3 pattern
   was noticed before it was tested. Report the interval and the post-hoc label every time.
-- **C. Re-present the Gauge R&R as the answer to "why does α stay high".** Writing, not computing.
+- ✅ **C. DONE 2026-08-15 20:10.** `analyze_variance_shares.py` → `runs/gauge/metrics_variance_shares.csv`
+  (no new data; re-presents `gauge_rr.csv`). **The answer: α and an AIAG gauge study differ in the unit
+  of analysis, so the variance α reports as reliability is the variance the gauge study prices as
+  error.** Part-to-part variance is **8.1% / 5.5% / 2.1%** at the three models and **exactly 0.000%**
+  for the keyed null that scores **α = 0.919** — and that null is a *construction proof*, since
+  `responders.py` gives it no item-specific parameter at all. Largest PV share and best ndc anywhere
+  belong to **N2, a mindless lexical lookup table** (44.2%, ndc 1.26, α = −0.606). Written to
+  `RESULTS.md` §S3b-D and `CLAIMS.md` §4c. **New prohibition:** the within-model α/PV rank reversal is
+  descriptive only — n = 3, post-hoc, exact-reversal probability 1/6, never with a p-value.
 
 **Refused from that review: splitting into "Study A / Study B" with administration-sensitivity as a
 co-equal second study.** At T−44h with zero words written, two framings, two related-work sections and
@@ -169,4 +177,5 @@ Do not start any of these while a blocker is open. They are upside, not requirem
 - Synced to Omen: all five documents, checksum-verified.
 - **Verification: DONE** (S1 closed 17:40). Bibliography verified in `CITATIONS.md`.
 - **Not started: the paper itself.**
-- Blockers remaining: **S0.1 template URL**, **S0.2 git init**, **S0.3 solo vs team**.
+- Blockers remaining: **S0.1 template URL**, **S0.3 solo vs team**. (S0.2 closed.)
+- **S3b is now fully complete (A, A2, B, C).** The next unblocked item is **S2 — name the artifact**, then **S3 — draft**.

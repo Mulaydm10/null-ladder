@@ -135,6 +135,43 @@ it costs nothing and nobody reports it.
 
 ---
 
+## 4c. WHY α STAYS HIGH — THE VARIANCE DECOMPOSITION (added 2026-08-15, S3b-D)
+
+Source: `RESULTS.md` §S3b-D, `runs/gauge/metrics_variance_shares.csv`. No new data — this is the
+AIAG decomposition already in `gauge_rr.csv`, expressed as shares of total variation.
+
+Part-to-part variance (the item-to-item differences the instrument exists to resolve) as a share of
+total: **8.1% at 8B, 5.5% and 2.1% at 1.5B, and exactly 0.000% for the keyed null that scores
+α = 0.919.** Repeatability (EV) is 78–99% everywhere.
+
+**Licensed claims:**
+> *Cronbach's α and an AIAG gauge study are computed on the same responses but differ in the unit of
+> analysis: α treats an administration as a subject, so between-administration variance is signal;
+> MSA treats an item as the part and an administration as a repeated measurement of it, so the same
+> variance is measurement error. The variance α reports as reliability is the variance the gauge
+> study prices as error.*
+
+> *Our keyed null draws a single scalar per administration and applies it to all 42 items through the
+> published keying. It contains no item-specific parameter, so its part-to-part variance is
+> identically zero by construction — and it scores α = 0.919. An α near 0.92 is therefore attainable
+> from a generator whose item-to-item true variance is exactly zero.*
+
+> *The rung with the largest part-to-part variance in our ladder (44.2%) and the best ndc anywhere
+> (1.26) is a mindless lexical lookup table, for which α = −0.606.*
+
+> *We therefore recommend reporting the part-to-part variance share alongside α, because α does not
+> contain it.*
+
+**Forbidden:** presenting the within-model α/PV rank reversal (α: instruct > base > 8B; PV: 8B >
+base > instruct) as a finding or attaching a p-value to it. **n = 3, post-hoc, and an exact reversal
+has probability 1/6 under random ordering.** It may be mentioned only as descriptive, explicitly
+labelled post-hoc, and only as pointing the same way as §4a — which is the analysis that carries the
+inference. Also forbidden: any claim that the gauge study and α *disagree* about the instrument.
+They do not disagree; they answer different questions, and saying otherwise invites the correct
+objection that we have mis-specified one of them.
+
+---
+
 ## 5. FORBIDDEN CLAIMS — do not write these
 
 | ✗ MUST NOT SAY | Why | ✓ SAY INSTEAD |

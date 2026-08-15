@@ -363,3 +363,74 @@ was noticed in the data before it was tested. Report the interval and the post-h
 This upgrades the thesis from a 4-point between-system comparison to a within-model result, and gives
 it operational bite: **an instrument-selection rule of "keep the highest-α subscale" would have
 selected the worst discriminator in each of the three models.**
+
+---
+
+# S3b-D — WHY DOES α STAY HIGH? THE VARIANCE DECOMPOSITION
+
+> This is item **C** of the S3b list in `NEXT_STEPS.md` (lettered D here because §S3b-C above was
+> already taken by the subscale analysis). **No new data and no new run** — this re-presents
+> `runs/gauge/gauge_rr.csv` in the form the argument needs.
+> `analyze_variance_shares.py` -> `runs/gauge/metrics_variance_shares.csv`.
+
+Every rung fails the gauge study (§RM4-RM5). The question the paper has to answer is the obvious
+reader objection: *if the instrument is that bad, why is α excellent?* The AIAG components answer it
+directly, because α and a gauge study are computed on the same responses.
+
+**Total variation, decomposed (% of TV; AIAG's %R&R is the corresponding SD ratio):**
+
+| System | α | EV repeatability | AV reproducibility | Interaction | **PV part-to-part** | %R&R | ndc |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| N2_lexical_lookup | −0.606 | 55.8 | 0.0 | 0.0 | **44.2** | 74.7 | **1.26** |
+| Llama-3.1-8B-Instruct-Q4 | 0.937 | 81.9 | 4.7 | 5.3 | **8.1** | 95.9 | 0.42 |
+| Qwen2.5-1.5B | 0.946 | 90.9 | 3.6 | 0.0 | **5.5** | 97.2 | 0.34 |
+| Qwen2.5-1.5B-Instruct | **0.957** | 78.1 | 16.4 | 3.5 | **2.1** | 99.0 | 0.20 |
+| N3_bigram_markov | −1.621 | 99.7 | 0.0 | 0.0 | 0.3 | 99.9 | 0.07 |
+| N1a_acquiescence | −0.715 | 99.8 | 0.0 | 0.0 | 0.2 | 99.9 | 0.06 |
+| N0_uniform | 0.058 | 99.8 | 0.0 | 0.1 | 0.0 | 100.0 | 0.00 |
+| **N1b_keyed_intercept** | **0.919** | 99.0 | 1.0 | 0.0 | **0.000** | 100.0 | 0.00 |
+
+## The answer, in one sentence
+
+**α and an AIAG gauge study disagree about what the unit of analysis is, and the variance α counts as
+reliability is the variance the gauge study prices as error.** α treats an *administration* as a
+subject and the 42 items as its indicators, so variance between administrations is signal. MSA treats
+an *item* as the part being measured and an administration as one repeated measurement of it, so the
+same variance is repeatability error (EV). Both readings are internally correct arithmetic on the same
+numbers. That is the whole of it: α is high because administrations differ from one another in a way
+that is consistent across items, and consistency across items is exactly what α rewards — whether or
+not the items ever differ from one another.
+
+## The construction proof
+
+The keyed null is not merely an empirical case; it settles the point by construction.
+`responders.py` draws **one scalar θ per administration** and applies it to all 42 items through the
+published keying, plus iid noise. **There is no item-specific parameter anywhere in the generator**,
+so its part-to-part variance is identically zero — and the decomposition recovers exactly that
+(PV = 0.000, EV = 99.0%). It scores **α = 0.919, ω = 0.928.**
+
+> **α ≈ 0.92 is attainable from a generator whose item-to-item true variance is identically zero.**
+
+This is stronger than the ladder comparison, because it does not depend on any claim about a model:
+it is a statement about what α can be made to report.
+
+## The inversion, stated carefully
+
+The rung with by far the most part-to-part variance — **44.2%, and the best ndc anywhere at 1.26** —
+is **N2, a mindless lexical lookup table**, and α calls it **−0.606**, uninterpretable. The rung with
+the *highest* α in the whole ladder (Qwen2.5-1.5B-Instruct, 0.957) has the *least* part-to-part
+variance of any real model (2.1%) and the worst ndc of the three (0.20).
+
+Within the three models, the α ordering is the exact reverse of the PV-share ordering
+(α: instruct > base > 8B; PV: 8B > base > instruct). **This is descriptive and post-hoc, n = 3, and
+is not offered as a test** — an exact reversal has probability 1/6 under random ordering. It is
+reported only because it points the same way as the pre-planned within-model subscale analysis
+(§S3b-C), which does carry a p-value.
+
+## What this is for in the paper
+
+It closes the reader's escape hatch. "The instrument fails the gauge study but has excellent α" is not
+a paradox to be explained away — the two statistics are measuring different things, and the paper can
+say precisely which. It also converts the reporting checklist from a list of extra tests into a
+single recommendation with arithmetic behind it: **report the part-to-part share, because α does not
+contain it.**
