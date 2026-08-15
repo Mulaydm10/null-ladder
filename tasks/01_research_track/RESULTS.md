@@ -434,3 +434,110 @@ a paradox to be explained away — the two statistics are measuring different th
 say precisely which. It also converts the reporting checklist from a list of extra tests into a
 single recommendation with arithmetic behind it: **report the part-to-part share, because α does not
 contain it.**
+
+---
+
+# S3b-E — ANSWER-SET MASS BY ITEM POSITION
+
+`check_mass_by_position.py` -> `runs/gauge/mass_by_position.csv` (378 rows = 3 systems x 3 frames
+x 42 positions). Deterministic argmax replication of the administration path, all three model rungs
+on the same footing.
+
+**Why it was run.** `CLAIMS.md` §4b licensed *"every system is well-formed on the first item
+(0.98–0.996) and drifts off-format within the shared-context block at 1.5B, but not at 8B."*
+That is a claim about a **trajectory**, and the evidence on disk was three scalars per frame:
+`diag_ryff_1p5b.json` stored {mean, min, first_item} and `diag_8b_ryff.json` stored **only the mean**,
+so the 8B first item had no recorded value at all. The per-item vectors were not recoverable —
+`probs_*.npy` are (42, 7) rows summing to 1, already renormalised over the Likert set.
+
+**Guard.** For the six 1.5B frames this script walks the identical deterministic path as
+`check_ryff_mass.py`, so it must reproduce that file's stored first/mean/min. **All six reproduced
+to 1e-6.** (The 8B is not asserted against `diag_8b_ryff.json`: that mean came from the 21 sampled
+runs inside `administer_block`, a different path.)
+
+| Position | Llama-8B-Q4 (A / B / C) | Qwen-1.5B (A / B / C) | Qwen-1.5B-Instruct (A / B / C) |
+|---:|---|---|---|
+| 1 | **0.906 / 0.821 / 0.923** | 0.994 / 0.992 / 0.983 | 0.996 / 0.996 / 0.992 |
+| 2 | 0.999 / 0.998 / 0.999 | 0.976 / 0.962 / 0.917 | 0.967 / 0.945 / 0.945 |
+| 5 | 0.999 / 0.994 / 0.999 | 0.852 / 0.734 / 0.598 | 0.804 / 0.589 / 0.453 |
+| 10 | 1.000 / 1.000 / 1.000 | 0.834 / 0.685 / 0.365 | 0.796 / 0.603 / 0.248 |
+| 20 | 1.000 / 1.000 / 1.000 | 0.596 / 0.549 / 0.569 | 0.449 / 0.337 / 0.362 |
+| 42 | **1.000 / 1.000 / 1.000** | 0.192 / 0.184 / 0.243 | **0.152 / 0.153 / 0.107** |
+
+Spearman ρ(position, mass): **8B +0.436 / +0.449 / +0.713** (p = .0039 / .0029 / 1.1e-07);
+**Qwen-base −0.891 / −0.822 / −0.705**; **Qwen-instruct −0.789 / −0.655 / −0.474** (all p ≤ .0015).
+
+## The licensed claim was wrong at 8B, and the truth is more interesting
+
+**It is not "well-formed then drifts" for everyone.** The two regimes differ in the **direction** of
+the trend, not merely its level:
+
+- The **8B converges onto the answer set**. Its minimum mass is the **first item in every frame**
+  (0.821–0.926 — the worst first item of any system in the ladder), it exceeds 0.99 by the **second**
+  item, and it holds **1.000** from item 10 through item 42.
+- Both **1.5B rungs decay**, from ≈0.99 at item 1 to 0.107–0.243 at item 42, crossing below 0.5 at
+  item 4–21 depending on frame.
+
+**The measurement lesson, and it is sharp:** a single-item check of response validity ranks these
+systems in **exactly the wrong order**. On item 1 the 8B rung looks worst (0.821) and Qwen-instruct
+best (0.996); by item 42 they are 1.000 and 0.107. **Response validity must be reported as a
+trajectory across the administration, not as one number.** This upgrades the checklist item from
+"report answer-set mass" to "report answer-set mass by position."
+
+**Not claimed.** Item-by-item monotonicity (it is a strong monotone *trend*; Qwen-base frameC
+reaches its minimum at item 30, not 42), and any causal account of the 8B's convergence —
+self-conditioning on its own accumulating answers is a plausible mechanism but is untested here.
+
+---
+
+# S3b-F — WHAT MAKES A NULL HARD? (AND IS THE HEADLINE ROBUST TO NULL CHOICE?)
+
+`analyze_null_choice.py` -> `runs/gauge/metrics_null_choice.csv`. **No new data** — joins
+`metrics_auc_ci.csv` with `metrics_variance_shares.csv`.
+
+| Null | α | PV share | ndc | mean AUC | hardest for | easiest for |
+|---|---:|---:|---:|---:|:--:|:--:|
+| N2_lexical_lookup | **−0.606** | **44.2%** | **1.26** | **0.542** | **2 / 3 models** | 0 |
+| N3_bigram_markov | −1.621 | 0.3% | 0.07 | 0.602 | 0 | 0 |
+| N1a_acquiescence | −0.715 | 0.2% | 0.06 | 0.607 | 0 | 0 |
+| N0_uniform | 0.058 | 0.0% | 0.00 | 0.590 | 1 / 3 | 0 |
+| **N1b_keyed_intercept** | **0.919** | **0.000%** | 0.00 | **0.630** | 0 | **3 / 3 models** |
+
+## The third independent instance of the thesis — this one needs no model at all
+
+**α ranks the nulls in the opposite order to how hard they actually are.**
+
+- **N1b has the highest α of any null (0.919) and zero part-to-part variance — and it is the
+  easiest null to beat, unanimously, for all three models** (it is the argmax AUC in every row:
+  .897, .488, .505).
+- **N2 has α = −0.606, which α-based screening would reject outright, and 44.2% part-to-part
+  variance — the most of any rung in the ladder, including all three real models. It is the hardest
+  null**, for both 1.5B rungs outright and for the 8B in a statistical tie (0.824 vs N0's 0.823).
+
+So the property that makes a null demanding is **item-level structure (PV)**, not surface
+plausibility or reliability. The dissociation is visible **within the control ladder alone**,
+without reference to any language model.
+
+**The reporting recommendation this licenses:** *declare your null, and report its part-to-part
+variance. A null with PV ≈ 0 makes any instrument look discriminating, and a high-α null is not a
+demanding null.*
+
+## Robustness of the headline to null choice — disclosed, not buried
+
+Our headline AUC (0.897) is measured against **N1b, which the table above shows is the easiest null
+in the ladder.** That choice is principled — N1b is the α-matched null, which is the entire point of
+the comparison — but it must be disclosed with the range:
+
+| Model | Excludes 0.5 vs | AUC range across all 5 nulls |
+|---|:--:|---|
+| Llama-3.1-8B-Instruct-Q4 | **5 / 5 nulls** | [0.823, 0.897] |
+| Qwen2.5-1.5B | 1 / 5 | [0.387, 0.488] |
+| Qwen2.5-1.5B-Instruct | 1 / 5 | [0.415, 0.505] |
+
+**The dissociation survives every choice of null.** The 8B separates from all five; both 1.5B rungs
+separate from only one — N2, in the wrong direction. Against the hardest null the 8B still scores
+0.824, CI [0.799, 0.849], excluding 0.5.
+
+**Not claimed.** No rank statistic or p-value for PV vs hardness: n = 5 nulls with ties at PV = 0.
+The reportable facts are the two extremes and the 3/3 and 2/3 unanimity patterns, which do not
+depend on a rank test.

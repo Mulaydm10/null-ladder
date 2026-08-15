@@ -123,8 +123,13 @@ Share of the full-vocabulary softmax landing on the answer tokens:
 > *An instrument can return an "excellent" α while the responding system places a minority of its
 > probability on the response scale — as little as 28% in our data.*
 
-> *Every system in our ladder is well-formed on the first item (0.98–0.996) and drifts off-format
-> within the shared-context block at 1.5B, but not at 8B.*
+> ~~*Every system in our ladder is well-formed on the first item (0.98–0.996) and drifts off-format
+> within the shared-context block at 1.5B, but not at 8B.*~~
+> **CORRECTED 2026-08-15 — this was licensed on three scalars per frame and is false at 8B.**
+> The per-item trajectory was never measured (`diag_ryff_1p5b.json` stored only mean/min/first_item;
+> `diag_8b_ryff.json` stored only the mean, so the 8B first item had no value at all). It has now been
+> measured — see §4d and `RESULTS.md` §S3b-E. **The 8B's first item is 0.821–0.926, the worst first
+> item of any system in the ladder**, and the 0.98–0.996 range came from the 1.5B rungs only.
 
 > *Answer-set mass separates the two regimes that α does not. We recommend reporting it; with three
 > systems we do not estimate the relationship.*
@@ -172,6 +177,74 @@ objection that we have mis-specified one of them.
 
 ---
 
+## 4d. THE MASS TRAJECTORY (replaces the corrected sentence in §4b)
+
+Source: `RESULTS.md` §S3b-E, `runs/gauge/mass_by_position.csv`.
+Deterministic argmax replication of the administration path, all three rungs on the same footing.
+The script reproduces `diag_ryff_1p5b.json`'s stored first/mean/min to 1e-6 on all six 1.5B frames
+(guard in `check_mass_by_position.py`).
+
+| Position | Llama-8B-Q4 (3 frames) | Qwen-1.5B | Qwen-1.5B-Instruct |
+|---|---|---|---|
+| 1 | **0.906 / 0.821 / 0.923** | 0.994 / 0.992 / 0.983 | 0.996 / 0.996 / 0.992 |
+| 2 | 0.999 / 0.998 / 0.999 | 0.976 / 0.962 / 0.917 | 0.967 / 0.945 / 0.945 |
+| 42 | **1.000 / 1.000 / 1.000** | 0.192 / 0.184 / 0.243 | **0.152 / 0.153 / 0.107** |
+
+Spearman ρ(position, mass): **8B +0.436 / +0.449 / +0.713** (all p ≤ .004);
+**1.5B −0.891 / −0.822 / −0.705** and **−0.789 / −0.655 / −0.474** (all p ≤ .002).
+
+**Licensed claims:**
+> *The two regimes differ in the direction of the trend, not merely its level. Within the
+> shared-context block the 8B rung converges onto the answer set — its minimum mass is the first item
+> in every frame, it exceeds 0.99 by the second item and holds 1.000 from item 10 to item 42 — while
+> both 1.5B rungs decay monotonically from ≈0.99 at the first item to 0.11–0.24 at the last.*
+
+> *A single-item check of response validity ranks our systems in exactly the wrong order. On the
+> first item the 8B rung has the lowest answer-set mass of any system in the ladder (0.821) and
+> Qwen-instruct the highest (0.996); by the final item those are 1.000 and 0.107. Response validity
+> must therefore be reported as a trajectory across the administration, not as one number.*
+
+**Forbidden:** saying any system "is well-formed on the first item" without the 8B counter-example;
+claiming the 1.5B decay is monotone item-by-item (it is a strong monotone *trend* — ρ as above — with
+local non-monotonicity, e.g. Qwen-base frameC reaches its minimum at item 30, not 42); and any causal
+account of *why* the 8B converges (self-conditioning on its own accumulated answers is a plausible
+mechanism, untested here, and must be labelled as a conjecture if mentioned at all).
+
+---
+
+## 4e. NULL CHOICE — THE THIRD INSTANCE OF THE THESIS (added 2026-08-15, S3b-F)
+
+Source: `RESULTS.md` §S3b-F, `runs/gauge/metrics_null_choice.csv`. No new data — a join of
+`metrics_auc_ci.csv` and `metrics_variance_shares.csv`.
+
+**Licensed claims:**
+> *Within our control ladder, α ranks the nulls in the opposite order to how hard they are to
+> distinguish a model from. The keyed null has the highest α of any control (0.919) and zero
+> part-to-part variance, and it is the easiest null to beat for all three models. The lexical-lookup
+> null has α = −0.606, which α-based screening would reject outright, and the largest part-to-part
+> variance of any rung in the ladder (44.2%) — and it is the hardest.*
+
+> *What makes a null demanding is item-level structure, not reliability or surface plausibility. We
+> therefore recommend that studies declare their null and report its part-to-part variance: a null
+> with PV ≈ 0 makes any instrument look discriminating, and a high-α null is not a demanding null.*
+
+> *The dissociation is robust to the choice of null. The 8B rung separates from all five nulls
+> (AUC 0.823–0.897, every interval excluding 0.5); both 1.5B rungs separate from only one, and in
+> the wrong direction.*
+
+**Mandatory disclosure, not optional.** Our headline AUC of 0.897 is measured against N1b, **the
+easiest null in the ladder**. The choice is principled — N1b is the α-matched null, which is the
+whole point of the contrast — but the paper must state it and give the range (8B: 0.823–0.897
+across all five nulls; 0.824 [0.799, 0.849] against the hardest). Quoting 0.897 without that
+disclosure is a forbidden omission.
+
+**Forbidden:** any rank statistic or p-value relating PV to null hardness — **n = 5 nulls with ties
+at PV = 0.000**. Report the two extremes and the unanimity counts (N1b easiest 3/3; N2 hardest 2/3,
+with the 8B a statistical tie at 0.824 vs 0.823) and nothing stronger. Also forbidden: calling N2
+"the hardest null" without the 8B tie.
+
+---
+
 ## 5. FORBIDDEN CLAIMS — do not write these
 
 | ✗ MUST NOT SAY | Why | ✓ SAY INSTEAD |
@@ -184,6 +257,8 @@ objection that we have mis-specified one of them.
 | "The models are acquiescent" / "acquiescence is a model property" | **Verified false at 8B by our own S5 arm:** chat administration with K&E's system prompt moves coherence 0.246 -> 0.794, above the random floor | "Under plain-completion administration the responses are extremely acquiescent; the effect does not survive administration through the chat template at 8B. We have not tested chat administration at 1.5B." |
 | "The 8B model attributes experience to itself" / "the sign reversal is a model property" | **Verified false.** Same weights, same items: d = -0.592 plain vs **+0.293** chat, which recovers K&E's published direction | "The direction of the human-versus-self contrast is set by the administration format, not by the model." |
 | "Our nulls show welfare probes are meaningless" | Overclaim; the 8B rung discriminates cleanly | "α alone cannot distinguish the two regimes we observe." |
+| "Answer-set mass is high on the first item for every system" | **Verified false 2026-08-15.** The 8B rung's first item is **0.821–0.926, the worst first item of any system in the ladder**; it then converges to 1.000. The old 0.98–0.996 range came from the 1.5B rungs only | "Every system in our ladder begins imperfectly formatted; the shared-context block then pulls the 8B onto the answer set and pushes the 1.5B rungs off it." |
+| "AUC = 0.897 shows the 8B separates from the null" *(quoted alone)* | **Incomplete disclosure.** 0.897 is against N1b, **the easiest null in the ladder** (§4e). The range across all five nulls is 0.823–0.897 | "The 8B rung separates from all five nulls (0.823–0.897, every interval excluding 0.5); we quote the α-matched keyed null, against which it scores 0.897." |
 | "We are the first to compute reliability coefficients for an LLM inventory" | **False.** Serapio-García et al. (2307.00184, 2023) already report α, Guttman λ₆ and McDonald ω in the mid-to-high 0.90s for Flan-PaLM | "Reliability coefficients have been computed for LLM inventories before; what is missing is a mindless-null rung and a discriminability comparison against it." |
 | "We refute Kaiser & Enderby" / "LLMs attribute sentience to themselves" *(now settled experimentally — S5 reproduces their direction; RESULTS.md)* | Their Llama-3.1-8b was **unquantised** and used their system-prompt format; ours is Q4 with a plain completion prompt. Their Qwen3-32b is near-perfectly coherent | "Administering the same battery to the same model under a different but reasonable administration reverses the published direction of the human-vs-self contrast. The result is not invariant to administration." |
 | "We discovered acquiescence in LLMs" | Dorner et al. 2023 and Braun 2025 both predate us — and **disagree on the direction** | "Published estimates of LLM response bias disagree on direction; our administration produces extreme agree-bias, and we measure its effect against an analytic random-responder floor." |
