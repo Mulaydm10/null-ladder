@@ -604,3 +604,143 @@ permutation p of **.027**, and in all three models the lowest-α subscale was th
 poorly determined and "α is negatively correlated with discriminability" remains a forbidden claim.
 What can be said is sharper than the original: an instrument-selection rule of "keep the highest-α
 subscale" would have chosen the worst discriminator in every model we tested.
+
+---
+
+## 15. Four analyses, a second reviewer, and a claim that turned out to be false (2026-08-15, 19:50–21:30 Berlin)
+
+### 15.1 Why the variance decomposition mattered more than it looked
+
+S3b-C was carried on the list as "writing, not computing" — re-present `gauge_rr.csv` as the answer
+to *"if the gauge fails, why is α excellent?"* I nearly wrote it as a paragraph. What made it worth
+a script is that the honest answer is not a hedge but an identity: **α and an AIAG gauge study are
+the same arithmetic under different assumptions about what the unit of analysis is.** α treats an
+administration as a subject and the 42 items as its indicators, so variance between administrations
+is signal. MSA treats an item as the part being measured and an administration as one repeated
+measurement of it, so the *same variance* is repeatability error. Neither is wrong. They are not in
+conflict, and I put a prohibition in `CLAIMS.md` §4c against writing that they "disagree", because
+that phrasing invites the correct objection that we mis-specified one of them.
+
+Then the keyed null turned it from an explanation into a proof. I went back to `responders.py` to
+check what N1b actually generates, and it draws **one scalar θ per administration** and applies it to
+all 42 items through the published keying, plus iid noise. There is no item-specific parameter
+anywhere in the generator. So its part-to-part variance is zero *by construction*, not as an
+empirical accident — and the decomposition recovers exactly that, PV = 0.000, while it scores
+α = 0.919, ω = 0.928. That is a statement about what α can be made to report, and no experiment can
+undo it.
+
+The number I did not expect: the rung with the **most** part-to-part variance in the entire ladder —
+44.2%, and the best ndc anywhere at 1.26, beating all three language models — is **N2, a mindless
+lexical lookup table**, for which α = −0.606. I noted it and moved on. It came back an hour later as
+the whole of §15.4.
+
+### 15.2 The second reviewer: three good items, four already done, three to refuse
+
+A second external analysis arrived with ten recommendations. I checked each against the files rather
+than against my memory of them, which is the only reason the assessment is worth anything.
+
+Three of its asks were **already done and one was already forbidden**. It wanted answer-set mass made
+a first-class analysis; it is one, in `RESULTS.md` §S3b and `CLAIMS.md` §4b. It then asked whether
+mass *predicts* α and AUC — which `CLAIMS.md` §4b explicitly forbids, because n = 3 systems, and its
+own proposed table had three rows. It wanted the administration effect broken down by coherence,
+mean P(Yes), human-vs-self and mass; four of those five columns already sit in
+`metrics_ke_chat_vs_plain.csv`. Its recommended subscale phrasing was verbatim what §4a licenses.
+
+Three had to be refused. It proposed rewriting the thesis, but it was attacking *"Reliability is not
+evidence"* — a phrase that `grep` finds at exactly one place in the repo,
+`ideation/C1_DOSSIER.md:45`, a file `HANDOFF.md` flags as a working record with known-wrong content.
+The governing thesis has said "reliability does not tell you whether a welfare instrument can
+**discriminate**" since `CLAIMS.md` was written, which already contains the narrowing it asked for.
+Its architecture proposed three co-equal results, which is the Study A / Study B split refused in
+§14 for a reason that has not changed. And it asserted "you already discovered a scale effect" —
+forbidden claim #1 in our own file, since size and quantisation are confounded — and then advised
+against running the experiment that would break the confound.
+
+But its fourth item was right, and it caught something I had done wrong.
+
+### 15.3 A licensed claim that outran its evidence
+
+`CLAIMS.md` §4b said: *"Every system in our ladder is well-formed on the first item (0.98–0.996) and
+drifts off-format within the shared-context block at 1.5B, but not at 8B."* The reviewer asked to see
+mass plotted against item position. When I went to plot it I found there was nothing to plot.
+`diag_ryff_1p5b.json` holds three scalars per frame — mean, min, first_item — and
+`diag_8b_ryff.json` holds **only the mean**, so **the 8B first-item value in that sentence never
+existed.** The per-item vectors were not recoverable either: `probs_*.npy` are (42, 7) arrays whose
+rows sum to 1, already renormalised over the Likert set, with the full-vocabulary denominator gone.
+
+So "drifts" — a claim about a trajectory — had been licensed on two points and a minimum, which are
+equally consistent with a monotone decay, a cliff at item 2, and an oscillation. I wrote it, and I
+should not have.
+
+Measured properly, the sentence is false in an interesting way. **The 8B's first item is 0.821–0.926
+— the worst first item of any system in the ladder.** The 0.98–0.996 range came from the 1.5B rungs
+alone. And the two regimes differ in the *direction* of the trend, not its level: the 8B **converges**
+onto the answer set (ρ(position, mass) = +0.436 / +0.449 / +0.713, all p ≤ .004; its minimum is item 1
+in every frame; it exceeds 0.99 by item 2 and holds 1.000 from item 10 to item 42), while both 1.5B
+rungs **decay** (ρ = −0.891 to −0.474, all p ≤ .0015) from ≈0.99 to 0.107–0.243.
+
+The replacement lesson is sharper than the claim it replaces: **a single-item check of response
+validity ranks these systems in exactly the wrong order.** At item 1 the 8B looks worst and
+Qwen-instruct best; at item 42 they are 1.000 and 0.107. So the checklist item became "report
+answer-set mass *by position*", which is a stronger and more specific recommendation than the one it
+grew out of.
+
+I kept the project's rule about how bugs get caught here and pointed the new script at a value known
+in advance: for the six 1.5B frames it walks the identical deterministic path as
+`check_ryff_mass.py`, so it must reproduce that file's stored first/mean/min. All six reproduced to
+1e-6. The guard found nothing, which is what a guard is for.
+
+`CLAIMS.md` §4b is struck through and corrected in place with a dated note, following the precedent
+of the T&D SD < 2.10 correction, and §4d carries the measured trajectory.
+
+### 15.4 The nulls rank themselves, and α gets the order backwards
+
+The reviewer's best idea was to ask what property of a null determines whether a model separates
+from it — and it did not know that §15.1 had just produced the answer. Joining `metrics_auc_ci.csv`
+to `metrics_variance_shares.csv` costs no compute at all, and the result is the thesis a third time,
+in a form that involves no language model whatsoever:
+
+**N1b has the highest α of any control in the ladder (0.919) and part-to-part variance of exactly
+zero — and it is the easiest null to beat, unanimously, the argmax AUC in all three models' rows
+(.897, .488, .505). N2 has α = −0.606, which α-based screening would reject outright, and 44.2%
+part-to-part variance — more than any real model — and it is the hardest** (outright for both 1.5B
+rungs; for the 8B a statistical tie, 0.824 against N0's 0.823). So what makes a null demanding is
+**item-level structure, not reliability or plausibility**, and α ranks the controls in the opposite
+order to their actual difficulty.
+
+That analysis also forced a disclosure I would rather not have needed. Our headline AUC of 0.897 is
+measured against N1b — **the easiest null in the ladder.** The choice is principled, since N1b is the
+α-matched control and that matching is the entire point of the contrast, but quoting 0.897 bare is
+now a forbidden omission in §4e. What rescues it is the range: the 8B excludes 0.5 against **five of
+five** nulls (0.823–0.897; 0.824 [0.799, 0.849] against the hardest), and both 1.5B rungs against
+only one — N2, in the wrong direction. **The dissociation survives every choice of null.** I would
+not have known that if the reviewer had not asked.
+
+With n = 5 nulls and ties at PV = 0 there is no rank statistic here, and §4e forbids one. The
+reportable facts are the two extremes and the unanimity counts, which need no test.
+
+### 15.5 Writing the falsification down before running the experiment
+
+The last arm is the one that can cost us the headline, so it was pre-registered as **D7 and
+committed before the code ran** — commit `60d1a48`, with the run in commit history after it.
+
+§S3b-E had just established that Qwen2.5-1.5B-Instruct places as little as 0.107 of its probability
+on the answer set by the final item. The headline α = 0.957 → AUC = 0.505 was computed on that
+administration. So the strongest objection available to a reviewer is that we measured a model which
+had drifted off-format rather than a psychometric dissociation — and §13 proved at 8B that the
+wrapper alone can move a headline number through a full sign reversal. That objection has to be
+tested, not argued.
+
+D7 commits to four predictions and names the falsifiable one: **if the cluster-bootstrap interval for
+AUC under chat administration excludes 0.5, then a material part of the headline dissociation was a
+response-formatting artifact and the paper must say so in those words.** The base rung is excluded on
+a registered rationale — `model_runner.py` chose the plain prompt precisely so the base/instruct
+contrast would not be confounded by formatting, and Qwen ships a default ChatML template on the base
+checkpoint that the base model was never trained against.
+
+What made this comfortable to run is that the thesis no longer rests on that rung. §15.1 gives an
+α = 0.919 at PV ≡ 0 by construction; §15.4 gives the same dissociation inside the control ladder with
+no model in it; §S3b-C gives the within-model subscale result with administration held fixed. This
+arm can cost us the best *example*. It cannot cost us the argument. That is the difference between a
+result and a paper, and it is worth noticing that the two analyses which made the experiment safe to
+run were both produced in the ninety minutes before I ran it.
