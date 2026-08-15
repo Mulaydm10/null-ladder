@@ -354,3 +354,55 @@ between-system comparison. It is **post-hoc** and labelled so wherever it appear
 8B-versus-1.5B regimes. Under chat administration the 1.5B rung shows the **8B's signature** —
 first item lowest (0.906–0.926), rising to 1.000. **The two regimes are administration regimes, not
 scale regimes.** `CLAIMS.md` §4d is qualified accordingly.
+
+---
+
+**D8 — 2026-08-16 00:25 Berlin. POST-HOC. Chat administration of RYFF-42 at the 8B rung.
+WRITTEN AND COMMITTED BEFORE THE ARM WAS RUN.**
+
+**Why.** D7 left the headline table mixing administrations: the 8B row is plain-completion, the
+best-formed 1.5B row is chat. Every remaining model-level claim therefore rests on a comparison in
+which administration is not held fixed — and D7 has just demonstrated that administration can move a
+headline number across the chance boundary. The gap must be closed rather than caveated.
+
+**Prior expectation, stated so it can be wrong.** The 8B's plain administration was already
+well-formed (answer-set mass 0.996–0.998), so there is little room for the wrapper to improve the
+response variable, and I expect small movement. **That expectation is exactly the kind D7 punished**
+— P4 and P1 were "obvious" too, and P3 was the one that mattered — so it is written down rather than
+assumed.
+
+**What changes:** the wrapper only. Same 42 items, same order, same three frames as system messages,
+same 21 runs, same temperature 0.7, same seeds, same seven bare choice tokens, same shared-context
+block. Llama-3.1 chat template, as in D6/`run_ke_chat.py`.
+
+**PREDICTIONS:**
+
+| # | Prediction |
+|---|---|
+| Q1 | Answer-set mass ≥ 0.99 in all three frames (already 0.996–0.998 plain) |
+| **Q2** | **AUC vs the keyed null N1b stays above 0.5 with an interval excluding it** |
+| Q3 | α stays within 0.90–0.98 |
+| Q4 | Gauge R&R still fails: ndc < 5 |
+
+**FALSIFICATION, STATED BEFORE THE RESULT IS KNOWN.** If **Q2** fails — if the 8B's AUC under chat
+administration contains or falls below 0.5 — then **discriminability at 8B is administration-dependent
+too**, and the paper has no surviving model-level discriminability claim. In that case the surviving
+results are only the model-free ones: §S3b-D (α = 0.919 at PV ≡ 0 by construction), §S3b-F (α ranks
+the nulls in the opposite order to their hardness), and §S3b-C (within-model subscale, administration
+fixed). The paper would become an argument about instruments and controls with **no claim about any
+language model**, and the abstract must say so. This is a materially worse paper and it will be
+reported without softening if it happens.
+
+**GUARDS (this code path is new and the failure mode is silent).**
+- **G2** — `gguf_runner._logits` tokenises **without** `special=True`, which would fragment the chat
+  control tokens into literal text and make the template a no-op that looks like a result. The D8
+  runner uses its own tokenizer path with `special=True` and asserts each control token is a single
+  token.
+- **G4 (reproduction)** — plain text contains no special tokens, so the new path must reproduce the
+  **existing** 8B plain per-item mass from `mass_by_position.csv` to 1e-6. If it cannot reproduce the
+  old result, no new number it produces is trustworthy.
+- **Truncation** — `_logits` silently truncates at `n_ctx`. The chat wrapper lengthens the block, so
+  D8 raises `n_ctx` and **raises an error** rather than truncating.
+
+**Reporting commitment.** The outcome is appended below this block whichever way it falls, and this
+block is not edited afterwards.
