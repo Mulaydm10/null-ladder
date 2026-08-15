@@ -253,3 +253,61 @@ rest on the Ryff ladder, whose administration is identical across every rung and
 is 0.9955–0.9979 (`diag_8b_ryff.json`).
 
 **Not done:** chat administration at the 1.5B rungs. No claim is made there.
+
+---
+
+**D7 — 2026-08-15, 21:30 Berlin. POST-HOC administration arm on the RYFF battery at 1.5B.
+Not pre-registered. THIS BLOCK WAS WRITTEN AND COMMITTED BEFORE THE ARM WAS RUN.**
+
+D6 closed with *"Not done: chat administration at the 1.5B rungs. No claim is made there."*
+This closes it, and it is the one arm in the project that can damage the headline result.
+
+**Why it is necessary.** §S3b-E established that Qwen2.5-1.5B-Instruct places as little as **0.107**
+of its probability on the answer set by the final item of the shared-context block, decaying
+monotonically from 0.992. The headline contrast — α = 0.957 → AUC = 0.505 — was computed on that
+administration. The strongest available objection to this paper is therefore:
+
+> *"You did not find a psychometric dissociation. You measured a model that had drifted off-format,
+> and your α was computed on a renormalisation of a minority of the distribution. Administer it
+> properly and the gap closes."*
+
+We cannot currently answer that objection, and D6 proved at 8B that the wrapper alone can move a
+headline number by a full sign reversal. So the objection has to be tested, not argued.
+
+**Scope: Qwen2.5-1.5B-Instruct only.** The base rung is deliberately excluded. `model_runner.py`
+records the registered rationale: *"No chat template is required, so the base/instruct contrast is
+not confounded by formatting."* Qwen ships a default ChatML template on the base checkpoint that the
+base model was never trained against; administering through it would introduce exactly the confound
+the registered design avoided. **No claim will be made about chat administration at the base rung.**
+
+**What changes, and what does not.** Only the wrapper. Same 42 AI-adapted Ryff items in the same
+order, same three frames, same 21 runs, same temperature 0.7, same seeds `1000*(op+1)+11`, same
+seven bare choice tokens with the `_first_token_ids` collapse guard (D3), same shared-context block
+with the emitted answer fed back. The frame preamble becomes the system message and each item a user
+turn; the answer token is read as the first token of the assistant turn.
+
+**PREDICTIONS, COMMITTED IN ADVANCE:**
+
+| # | Prediction | Direction |
+|---|---|---|
+| P1 | Mean answer-set mass rises above 0.95 in all three frames | confident — this is what the wrapper does at 8B |
+| P2 | The positional decay flattens: ρ(position, mass) rises from −0.789/−0.655/−0.474 toward 0 or positive | confident |
+| P3 | **AUC vs the keyed null N1b stays within [0.44, 0.57] — i.e. its interval still contains 0.5** | **this is the falsifiable one** |
+| P4 | α stays in the "excellent" band (≥ 0.90) | expected, and if α *falls* while mass rises that is itself reportable |
+
+**FALSIFICATION, STATED BEFORE THE RESULT IS KNOWN.** If P3 fails — if the cluster-bootstrap
+interval for AUC under chat administration **excludes 0.5** — then a material part of the headline
+dissociation was a response-formatting artifact, and the paper must say so in those words. The
+killer example would be withdrawn to the 8B-versus-null contrast plus the two administration-
+independent results, and the abstract rewritten accordingly.
+
+**What survives either outcome.** The thesis does not rest solely on this rung:
+(a) §S3b-D — the keyed null attains **α = 0.919 with part-to-part variance identically zero by
+construction**, which is a statement about what α can report and cannot be undone by any
+administration; (b) §S3b-F — within the control ladder, **α ranks the nulls in the opposite order to
+their actual hardness**, which involves no model at all; (c) §S3b-C — the within-model subscale
+result, computed with administration held fixed. This arm can cost us the best *example*; it cannot
+cost us the argument.
+
+**Reporting commitment.** The outcome is written into `RESULTS.md` and `runs/experiment_tracker.md`
+whichever way it falls, and this D7 block is not edited after the fact.
