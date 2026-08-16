@@ -789,3 +789,36 @@ rule at **α = 0.919 — the keyed null's own α**, which is the construction pr
 > (0.919), whose part-to-part variance is zero by construction. Administration format is encoded by
 > fill. Higher internal consistency does not correspond to better separation from a mindless
 > responder; the arm with the lowest subscale α values is the one that separates most cleanly.
+
+---
+
+# CORRECTIONS, 2026-08-16 03:40 — four defects found by an external readiness review
+
+All four verified against the files before being acted on. Recorded here because the project's rule
+is that corrections are logged, not silently applied.
+
+**1. The headline figure compared α values on two different item counts. FIXED.**
+`fig1_alpha_vs_discriminability.png` plots **per-subscale** α on the x-axis (30 points) but drew its
+null reference rule at **0.919 — the keyed null's TOTAL-scale α over 42 items.** α is monotone in
+item count, so that set a 42-item α against 7-item αs on one axis. The null's own **per-subscale** αs
+are **0.568, 0.622, 0.631, 0.633, 0.651, 0.717** (§RM1 per-subscale). The rule is replaced by a
+shaded band across that range, which is the like-for-like comparison — **and the corrected figure is
+the stronger one**: all six Llama-8B-chat subscales (α 0.217–0.557) now sit *left of the mindless
+null's own subscale reliability* while discriminating at AUC ≥ 0.853, and the entire Qwen-chat
+cluster sits *right of it* while scoring below chance.
+
+**2. §2 quoted a discriminability span that silently mixed nulls. FIXED.** It read
+"discriminability spans 0.247 → 0.904", where **0.247 is against N2** and 0.904 against N1b —
+violating §4e's own rule, inside the governing file. Now stated against N1b throughout: **0.333 →
+0.904.**
+
+**3. One statistic carried two intervals. STANDARDISED.** The chat-1.5B arm vs N1b appears as
+[0.277, 0.390] (§D7, `metrics_d7_chat.csv`) and [0.278, 0.391] (§D8, `metrics_d8_chat.csv`). Same
+point estimate (0.3331) — the difference is **bootstrap Monte-Carlo error at B = 4,000**, since the
+two runs consume different RNG streams, not a discrepancy. **Canonical value is the D8
+recomputation, [0.278, 0.391]**, which was computed over the complete response set. §D7's table
+retains its own figure with this note attached.
+
+**4. §4a overclaimed after D9. RETITLED.** It was headed "strongest form of the headline claim" while
+its CI spans zero [−0.900, +0.059], its 3/3 pattern is post-hoc and fails 0/2 on replication, and its
+robustness p is .363. Now "supporting, exploratory". The strongest forms are §2 and §4c.

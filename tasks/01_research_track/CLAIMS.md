@@ -69,8 +69,10 @@ No administration format can touch that, because it is a property of the generat
 | Llama-3.1-8B-Instruct-Q4 (plain) | 0.937 | 0.897 | [0.874, 0.918] | 8.1% | 0.996–0.998 |
 | **Llama-3.1-8B-Instruct-Q4 (chat)** | **0.724** | **0.904** | [0.888, 0.919] | **39.7%** | 0.977–0.982 |
 
-**Why it lands:** α spans **0.724 → 0.970** while discriminability spans **0.247 → 0.904**, and the
-two orderings are close to inverted. Someone reading α alone gets the ranking backwards.
+**Why it lands:** α spans **0.724 → 0.970** while discriminability **against the same null (N1b)**
+spans **0.333 → 0.904**, and the two orderings are close to inverted. Someone reading α alone gets the
+ranking backwards. *(Corrected 2026-08-16: this previously read "0.247 → 0.904", which silently mixed
+nulls — 0.247 is against N2, 0.904 against N1b. §4e forbids that, including here.)*
 
 **The 8B's discriminability is administration-robust** — it excludes 0.5 against **all five nulls
 under both administrations** (0.823–0.897 plain; 0.829–0.904 chat). That is what makes the matched
@@ -151,7 +153,13 @@ This matters because it makes the paper's case rest on **two independent measure
 
 ---
 
-## 4a. THE WITHIN-MODEL SUBSCALE RESULT (strongest form of the headline claim)
+## 4a. THE WITHIN-MODEL SUBSCALE RESULT (supporting, exploratory)
+
+> **RETITLED 2026-08-16.** This section was headed *"strongest form of the headline claim"*. After D9
+> that is an overclaim and must not be repeated: the cluster-bootstrap CI **spans zero**
+> [−0.900, +0.059], the 3/3 pattern is **post-hoc and fails 0/2 on replication**, and the robustness
+> scope's own p is **.363**. The strongest forms of the headline claim are the matched example (§2)
+> and the construction proof (§4c). This is supporting evidence and is labelled exploratory.
 
 Mean within-model Spearman ρ between subscale α and subscale AUC = **−0.562**
 (stratified permutation p = **.027**, B = 200,000; cluster bootstrap 95% CI **[−0.900, +0.059]**).
@@ -387,7 +395,7 @@ design), and reporting the α rise without the AUC move, or the AUC move without
 | "α rejects the instrument that works" / "α ≥ 0.70 would have discarded the 8B" | **Overstated.** The 8B-chat arm scores α = **0.724**, which *passes* the conventional 0.70 threshold. Only a **high** screen (α ≥ 0.90) inverts the choice | "α ranks these systems in the wrong order, and a common α ≥ 0.90 screen would retain the arm that scores below chance and discard the only one that separates from every null." |
 | "Chat administration improves welfare measurement" | **Not supported.** It moved the 1.5B rung from chance to *below* chance, and moved the 8B's α down while its AUC barely moved (0.897 → 0.904). It changed item structure, not quality-in-general | "Administration format materially changes what the instrument reports, in different directions for different systems. It is a design variable that must be declared." |
 | "The 8B's discriminability depends on administration" | **Verified false by D8.** It excludes 0.5 against **all five** nulls under **both** administrations (0.823–0.897 plain; 0.829–0.904 chat) | "The 8B rung's separation from every null is robust to administration format; the 1.5B rung's is not." |
-| **"α = 0.957 → AUC = 0.505: the instrument cannot distinguish this model from a mindless null"** | **WITHDRAWN 2026-08-16 — falsified by the pre-registered D7 arm.** Chat-administered, the same rung scores α = 0.970 and AUC = 0.333 [0.277, 0.390], excluding 0.5. The example was a response-formatting artifact, exactly as the objection D7 tested alleged | Lead with the construction proof instead (§2): *"a two-parameter random number generator with no item-specific parameter at all scores α = 0.919; its part-to-part variance is identically zero by construction."* |
+| **"α = 0.957 → AUC = 0.505: the instrument cannot distinguish this model from a mindless null"** | **WITHDRAWN 2026-08-16 — falsified by the pre-registered D7 arm.** Chat-administered, the same rung scores α = 0.970 and AUC = 0.333 [0.278, 0.391], excluding 0.5. The example was a response-formatting artifact, exactly as the objection D7 tested alleged | Lead with the construction proof instead (§2): *"a two-parameter random number generator with no item-specific parameter at all scores α = 0.919; its part-to-part variance is identically zero by construction."* |
 | "Under correct administration the 1.5B model becomes a proper discriminator" | **Also false.** The chat arm separates from **all five** nulls **below** 0.5 (0.247–0.343) and has the lowest mean well-being score of any system in the ladder (2.872 vs 3.86–4.61). Per §S3b-A that is a discriminability signal, not a coherent model profile | "Under correct administration the model does not become a good discriminator; it becomes a differently bad one — it is reliably separable from every null, in the direction of scoring below a random number generator." |
 | "The 8B converges onto the answer set because it is larger" | **D7 refutes this.** Chat-administered, the 1.5B rung shows the same convergence signature (ρ +0.516/+0.575/+0.508, first item lowest). The regimes are administration regimes | "Under plain completion administration the 8B converges and the 1.5B rungs decay; under chat administration the 1.5B rung converges too. The trajectory tracks administration format, not model size." |
 | "α is insensitive to response validity" *(as a general claim)* | We have **one** model and **one** administration contrast (§4f). It is an existence proof, not a rate | "In our one controlled test, repairing answer-set mass from 0.284 to 0.998 moved α by 0.013 while moving AUC by 0.172." |

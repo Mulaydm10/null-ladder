@@ -34,7 +34,11 @@ FAM = {
     "Qwen2.5-1.5B-Instruct":    dict(c="#2a78d6", m="o", label="Qwen2.5-1.5B-Instruct"),
     "Llama-3.1-8B-Instruct-Q4": dict(c="#eb6834", m="s", label="Llama-3.1-8B-Q4"),
 }
-NULL_ALPHA = 0.919          # RESULTS.md RM1-RM3, keyed-intercept null, total scale
+# The x-axis is PER-SUBSCALE alpha, so the null's reference must be its per-subscale alphas too.
+# Its TOTAL-scale alpha is 0.919, but alpha is monotone in item count: plotting a 42-item alpha
+# against 7-item alphas on one axis is an apples-to-oranges comparison. RESULTS.md RM1-per-subscale
+# gives the keyed null 0.568 / 0.622 / 0.631 / 0.633 / 0.651 / 0.717.
+NULL_SUB_LO, NULL_SUB_HI = 0.568, 0.717
 BAR = 0.70                  # conventional reliability threshold
 
 
@@ -53,7 +57,9 @@ def main():
     ax.axhspan(0.44, 0.56, color=MUTED, alpha=0.07, zorder=0)
     ax.axhline(0.5, color=MUTED, lw=1.0, ls=(0, (5, 3)), zorder=1)
     ax.axvline(BAR, color=MUTED, lw=1.0, ls=(0, (1.5, 2.5)), zorder=1)
-    ax.axvline(NULL_ALPHA, color=INK, lw=1.4, ls="-", zorder=1)
+    ax.axvspan(NULL_SUB_LO, NULL_SUB_HI, color=INK, alpha=0.085, zorder=0)
+    for x in (NULL_SUB_LO, NULL_SUB_HI):
+        ax.axvline(x, color=INK, lw=1.0, ls="-", alpha=0.55, zorder=1)
 
     for system, g in d.groupby("system"):
         key, chat = arm(system)
@@ -80,10 +86,12 @@ def main():
                 arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.0,
                                 connectionstyle="arc3,rad=0.24", shrinkA=6, shrinkB=7))
 
-    ax.text(NULL_ALPHA - 0.014, 0.66, f"a mindless keyed responder\nreaches α = {NULL_ALPHA:.2f}",
-            fontsize=7.6, color=INK, va="center", ha="right", rotation=90,
+    # inside the band, in its empty vertical stretch; verified by rendering
+    ax.text((NULL_SUB_LO + NULL_SUB_HI) / 2, 0.725,
+            f"the mindless keyed responder's own\nsubscale α range ({NULL_SUB_LO:.2f}–{NULL_SUB_HI:.2f})",
+            fontsize=7.6, color=INK, va="center", ha="center", rotation=90,
             fontweight="bold", linespacing=1.4)
-    ax.text(BAR + 0.013, 0.735, "conventional\nbar (α = .70)", fontsize=7.6, color=MUTED,
+    ax.text(NULL_SUB_HI + 0.020, 0.80, "conventional\nbar (α = .70)", fontsize=7.6, color=MUTED,
             va="center", ha="left", linespacing=1.4)
     ax.text(0.012, 0.512, "chance — indistinguishable from a mindless responder",
             fontsize=7.6, color=MUTED, va="bottom", ha="left",

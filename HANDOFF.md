@@ -3,7 +3,7 @@
 > Rewritten 2026-08-16 01:55 Berlin. **Supersedes the 2026-08-15 version, which is now WRONG** —
 > it headlined a claim that has since been falsified and forbidden. If you are reading a copy that
 > leads with "α = 0.957 → AUC = 0.505", discard it.
-> **Deadline: Mon 2026-08-17, 13:59 Berlin.** Working tree clean at `fcca99e`. Nothing is running.
+> **Deadline: Mon 2026-08-17, 13:59 Berlin.** Working tree clean at `afa7bd7`. Nothing is running.
 
 ---
 
@@ -15,8 +15,8 @@
 | **2** | `tasks/01_research_track/CITATIONS.md` | Governs every sentence about other people's work. Six citation errors caught so far |
 | **3** | `tasks/01_research_track/RESULTS.md` | All numbers. **§D8 and §D7 are the newest and most important**, then §S3b-D/E/F |
 | **4** | `tasks/01_research_track/NEXT_STEPS.md` | The ordered plan |
-| 5 | `NARRATIVE.md` | Why, not just what. **§15–§16 cover everything since the last handoff** |
-| 6 | `tasks/01_research_track/PREREGISTRATION.md` | Deviations D1–D8. **D7 and D8 each carry predictions committed before their runners existed, plus outcomes appended below them. Never edit a D-block after the fact** |
+| 5 | `NARRATIVE.md` | Why, not just what. **§15–§17 cover everything since the last handoff** |
+| 6 | `tasks/01_research_track/PREREGISTRATION.md` | Deviations D1–D9. **D7, D8 and D9 each carry predictions committed before their runners existed, plus outcomes appended below them. Never edit a D-block after the fact** |
 | 7 | `runs/experiment_tracker.md`, `workflow.md` | Every run, including failures |
 
 **Do not treat `tasks/01_research_track/ideation/` as a bibliography or as a source of the thesis.**
@@ -70,7 +70,7 @@ differentiate** — PV rose to 39.7%, the most of any model in the project.
 
 ---
 
-## 4. THE SIX THINGS MOST LIKELY TO GET WRITTEN WRONG
+## 4. THE SEVEN THINGS MOST LIKELY TO GET WRITTEN WRONG
 
 1. **"α = 0.957 → AUC = 0.505" is WITHDRAWN and FORBIDDEN.** D7 falsified it. Do not resurrect it
    from an old draft, an old handoff, or a reviewer's summary.
