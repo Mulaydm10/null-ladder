@@ -565,3 +565,59 @@ If A1 and A2 fail, the separation is structural and §2 stands as written.
 
 **Reporting commitment.** Outcome appended below, whichever way it falls. This block is not edited
 afterwards.
+
+**D10 — OUTCOME, 2026-08-16 21:10 Berlin. Appended, not edited into the block above.**
+
+| Prediction | Result | |
+|---|---|---|
+| **A1** mean-centred AUC for 8B arms < 0.60 | **0.513 and 0.522** (from 0.897 / 0.904) | **CONFIRMED** |
+| **A2** 8B AUC vs the keyed-offset null < 0.70 | **0.597 [0.544, 0.651]** and **0.607 [0.569, 0.645]** | **CONFIRMED** |
+| A3 that null attains α ≥ 0.85, PV ≈ 0 | **α = 0.961, PV = 0.11%, ndc = 0.05** | CONFIRMED |
+
+**A1 and A2 both fired. The pre-registered consequence applies: separation from our nulls is
+substantially a location contrast, and §2 may no longer claim the 8B "is the only arm that can
+discriminate."**
+
+**An error of mine, recorded because it nearly hid the result.** My first attempt (N4) set a constant
+`mu`. That cannot work: with reverse-scoring, non-reverse items score `mu` and reverse items score
+`8 − mu`, so *any* constant offset averages back to ≈ 4. N4 landed at a scored mean of 3.95 and the
+8B still "separated" from it at 0.886 — which would have licensed a false all-clear. The correct
+mindless adversary takes its **location from the published key**: agree with positively-worded items,
+disagree with negatively-worded ones. That is exactly what the 8B does (raw mean **1.52** on
+positively-worded items, **6.15** on the rest).
+
+**N5_keyed_extremity — two scalars plus the published reverse-key, zero forward passes, no mind:**
+
+| | vs N0 | vs N1a | vs N1b | vs N2 | vs N3 |
+|---|---:|---:|---:|---:|---:|
+| Llama-8B-Q4 | 0.823 | 0.874 | 0.897 | 0.824 | 0.830 |
+| **N5 (mindless)** | **0.786** | **0.851** | **0.880** | **0.784** | **0.796** |
+
+**A mindless generator reproduces the 8B's entire discriminability profile.** So the paper's
+recommendation as previously framed — *report discriminability against a declared null instead of α* —
+**fails its own test.** That must be said plainly.
+
+**What survives, and it is the strongest version of the argument yet.** The three checks are defeated
+by *different* generators, and one is not defeated at all:
+
+| Check | Defeated by | |
+|---|---|---|
+| Cronbach's α | N1b (α = 0.919) **and** N5 (α = 0.961) | ✗ defeated |
+| AUC vs a declared null | N5 (0.786–0.880, matching the 8B) | ✗ defeated |
+| **Part-to-part variance / ndc** | **nothing in the ladder** — N5 = 0.11%, N1b = 0.00%, models = 8.07–39.74% | **✓ survives** |
+
+**The revised contribution: no single-number check is sufficient, and the part-to-part variance from
+the gauge study is the only one of the three that no mindless generator in our ladder passes.** The
+8B still separates from N5 (0.597 / 0.607, both excluding 0.5), so it is not identical to a keyed
+extremity responder — but |AUC − 0.5| falls from 0.397 to 0.097, a **4× reduction**, and that must be
+reported wherever 0.897 appears.
+
+This is a better and less circular paper than the one D10 was run to check, and it elevates the AIAG
+gauge transfer from "second, independent argument" to **the load-bearing one**.
+
+**Check C, separately: α = 0.724 does not survive an interval.** Cluster bootstrap over the 63
+administrations: **0.724 [0.589, 0.803]**, and it falls **below 0.70 in 2 of the 3 administration
+frames** (0.614 / 0.783 / 0.394). By contrast α = 0.970 is [0.960, 0.976] (0/3 below) and the
+construction proof α = 0.919 is [0.873, 0.945] (0/3 below). **The §5 row that forbids saying "α ≥
+0.70 would have discarded the 8B" — on the grounds that 0.724 passes — rests on an unquantified 0.024
+margin and is not defensible as written.** Rewritten.
