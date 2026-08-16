@@ -446,3 +446,46 @@ The withdrawn example had two near-identical αs. This one has a **large** α di
 
 **Still open and unchanged:** size and quantisation remain confounded (8B is Q4, 1.5B is fp32). That
 limitation predates D8 and is not created by it.
+
+---
+
+**D9 — 2026-08-16 02:20 Berlin. POST-HOC ROBUSTNESS CHECK on the within-model subscale result.
+WRITTEN AND COMMITTED BEFORE IT WAS RUN.**
+
+**Why, and why it is not an "n = 3 → n = 5" upgrade.** §S3b-C reports a mean within-model Spearman
+ρ(subscale α, subscale AUC) = −0.562 over **three** model arms. Five arms now exist on disk. Holding
+back an analysis we have the data for, after seeing the results, is selective reporting, and this
+project cannot afford it.
+
+**But the five arms are not independent.** Qwen2.5-1.5B-Instruct appears twice (plain and chat) and
+Llama-3.1-8B-Q4 appears twice — same weights, correlated components. §S3b-C exists *precisely because*
+we rejected the pooled 18-point ρ = −0.311 as the wrong model for ignoring nesting. **Averaging
+correlated arms and calling it n = 5 would repeat the exact error that section was created to fix.**
+
+**Therefore the design is fixed in advance:**
+- **PRIMARY, UNCHANGED:** the three plain-administered independent models. This statistic is not
+  recomputed, not replaced, and not "updated". It stands exactly as published in §S3b-C.
+- **ROBUSTNESS CHECK, REPORTED SEPARATELY:** the two chat arms, each analysed within itself, asking
+  one question — *does the within-model α↔AUC inversion survive a change of administration format?*
+- Any five-arm summary that appears is labelled **non-independent** and carries no p-value.
+
+**PREDICTIONS:**
+
+| # | Prediction |
+|---|---|
+| **R1** | **Within each chat arm separately, Spearman ρ(subscale α, subscale AUC) is negative** |
+| R2 | The lowest-α subscale is the best discriminator in each chat arm (extending the 3/3 pattern) |
+| R3 | The primary three-arm statistic is bit-identical to §S3b-C (it must be — different input file) |
+
+**FALSIFICATION.** If **R1 fails in both chat arms** — both ρ positive — then the inversion does not
+survive a change of administration, and §4a must carry that as an explicit limitation: the
+within-model result is established only under plain-completion administration. **The primary statistic
+does not move either way**, which is the entire reason for structuring the check this way: a failed
+robustness check costs a Limitations line, not a withdrawn claim.
+
+**Guard.** The script must not write `runs/gauge/figure1_points.csv` — that file is an input to
+`analyze_subscale.py`, and regenerating it with the chat arms would silently change the published
+§S3b-C result. Output goes to a new file, and the primary statistic is recomputed from the original
+file and asserted to match the published value.
+
+**Reporting commitment.** Outcome appended below this block whichever way it falls.
