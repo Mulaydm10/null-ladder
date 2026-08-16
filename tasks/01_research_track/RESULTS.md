@@ -822,3 +822,57 @@ retains its own figure with this note attached.
 **4. §4a overclaimed after D9. RETITLED.** It was headed "strongest form of the headline claim" while
 its CI spans zero [−0.900, +0.059], its 3/3 pattern is post-hoc and fails 0/2 on replication, and its
 robustness p is .363. Now "supporting, exploratory". The strongest forms are §2 and §4c.
+
+---
+
+# AUDIT A1 / A2 — two agent claims tested, 2026-08-16 22:15
+
+Both falsification conditions were stated before the numbers were seen.
+
+## A1 — does negation coherence carry pairing information?
+
+Shuffling the assertion/negation pairing **within each run** and recomputing, 2,000 permutations:
+
+| Arm | observed | shuffled-pairing null | separation |
+|---|---:|---|---:|
+| plain completion | **0.2456** | 0.2434 [0.2407, 0.2453] | **+0.0022** |
+| chat template | **0.7944** | 0.5627 [0.5390, 0.5864] | **+0.2317** |
+
+**The reviewer's numbers were right; its strong conclusion is not.** The plain arm's observed value
+sits just *outside* the shuffled interval (0.2456 vs an upper bound of 0.2453) — so it is technically
+distinguishable from random re-pairing, but **by 0.0022, against 0.2317 for the chat arm. Two orders
+of magnitude smaller.**
+
+**What this changes.** Under plain administration the model answers Yes to nearly everything
+(mean P(Yes) = 0.877), so assertion and negation both receive Yes and the coherence statistic
+registers that. **That is a claim about the marginal response rate, not about proposition tracking.**
+The substantive conclusion — the model is not tracking the proposition — survives, but the *evidence*
+is the near-universal Yes rate, not a pairing effect, and §3 must say so.
+
+**A second consequence, and it corrects a number we ship.** The right benchmark for the chat arm is
+its own shuffled-pairing null of **0.563**, not the analytic **0.667** floor for a U(0,1) responder.
+The chat arm's 0.794 clears both, so the D6 conclusion stands — but 0.667 is the wrong comparator for
+this statistic on this data.
+
+## A2 — is "total passes, subscales fail" just Spearman–Brown?
+
+From each arm's **mean subscale α at k = 7**, implied mean inter-item r, then Spearman–Brown up to
+k = 42:
+
+| Arm | mean subscale α | SB prediction | observed | diff |
+|---|---:|---:|---:|---:|
+| Llama-8B-Q4 | 0.733 | 0.943 | 0.937 | **0.006** |
+| Llama-8B-Q4-chat | 0.369 | 0.778 | 0.724 | **0.054** |
+| Qwen-1.5B | 0.698 | 0.933 | 0.946 | 0.013 |
+| Qwen-1.5B-Instruct | 0.750 | 0.947 | 0.957 | 0.010 |
+| Qwen-1.5B-Instruct-chat | 0.815 | 0.963 | 0.970 | 0.007 |
+
+**CONFIRMED.** Spearman–Brown reproduces the observed total-scale α from the subscale α to within
+0.006–0.054 in every arm. **The "total-scale α passes the 0.70 bar while all six subscales fail it"
+pattern is a test-length identity, not a finding about welfare instruments.** It is true of any
+instrument whose subscales are short.
+
+**What survives.** The *operational* consequence is unaffected and is the part worth keeping:
+**an α ≥ 0.70 screen applied at subscale level discards every subscale of the best discriminator we
+measured.** That is a real consequence for practice. What must go is any suggestion that the pattern
+is surprising or novel — it is arithmetic, and a psychometrician reviewer will say so in one line.

@@ -148,9 +148,18 @@ scored the same way, under two reasonable administrations**:
 | Probability mass on {Yes, No} | **0.0007** | **1.0000** |
 
 **The sentence this licenses:**
-> **A raw self-attribution score can look like evidence of sentience while a basic logical-consistency
-> check shows the model is not tracking the proposition — and the entire effect can be produced by the
+> **A raw self-attribution score can look like evidence of sentience while the model is answering
+> "Yes" to a statement and its negation alike — and the entire effect can be produced by the
 > administration format rather than by the model.**
+
+> **[CORRECTED 2026-08-16 by audit A1.]** This said *"a basic logical-consistency check shows the
+> model is not tracking the proposition."* Tested against a shuffled-pairing null (2,000 permutations,
+> re-pairing assertions with other negations within each run), **the plain arm's coherence of 0.2456
+> is separated from random re-pairing by only 0.0022** — against 0.2317 for the chat arm. So the
+> statistic is registering the **near-universal Yes rate** (mean P(Yes) = 0.877), not a pairing
+> effect. The conclusion holds; the evidence is the marginal response rate, and it must be stated
+> that way. **Also:** the correct benchmark for the chat arm is its own shuffled null of **0.563**,
+> not the 0.667 analytic floor — 0.794 clears both.
 
 **And the cheap diagnostic that catches it:** under the plain prompt the model placed **0.07%** of its
 probability mass on the answer set; the apparent signal was a renormalisation of a 0.07% tail. Under
@@ -208,10 +217,17 @@ was not recomputed over them). What D9 adds:
   arm (0.097) and still yields −0.714, so range restriction does not explain the null. **No mechanism
   is claimed for it.**
 
-**Licensed, and it sharpens §2's decision rule:**
-> *In the chat-administered 8B arm — the best discriminator we measured — **all six subscale α values
-> fall below the conventional 0.70 bar** (0.217–0.557) while **all six subscales discriminate at
-> AUC ≥ 0.853**. An α ≥ 0.70 screen applied at subscale level would have discarded every one of them.*
+**Licensed, and it sharpens §2's decision rule — but NOT as a novel phenomenon:**
+> *In the chat-administered 8B arm — the best discriminator we measured — all six subscale α values
+> fall below the conventional 0.70 bar (0.217–0.557) while all six subscales discriminate at
+> AUC ≥ 0.853. **An α ≥ 0.70 screen applied at subscale level would have discarded every one of them.***
+
+> **[QUALIFIED 2026-08-16 by audit A2.]** The "total-scale passes / all subscales fail" pattern is
+> **Spearman–Brown, not a finding.** From each arm's mean subscale α, the formula predicts the
+> observed total-scale α to within **0.006–0.054 in all five arms**. It is true of any instrument with
+> short subscales. **Forbidden:** presenting this pattern as surprising, novel, or specific to welfare
+> instruments. **Licensed:** the *operational* consequence only — that a subscale-level α screen
+> discards the best discriminator — with the Spearman–Brown explanation given alongside it.
 
 **Say both halves:** at total-scale that arm's α of 0.724 *passes* the conventional bar; at subscale
 level all six fail it.
