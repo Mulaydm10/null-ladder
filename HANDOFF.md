@@ -1,6 +1,6 @@
 # HANDOFF — read this first
 
-> Rewritten 2026-08-16 23:00 Berlin. **Supersedes all earlier versions.**
+> Rewritten 2026-08-16 23:30 Berlin. **Supersedes all earlier versions.**
 > **DEADLINE: Mon 2026-08-17 13:59 Berlin. ~14.5 hours at writing. Judged on a PDF only.**
 > Working tree clean. Nothing running. **ALL RESEARCH IS CLOSED. The remaining work is writing.**
 
@@ -53,7 +53,8 @@ This makes the **AIAG Gauge R&R transfer the load-bearing argument**, not the se
 means *"report discriminability against a declared null instead of α"* **fails its own test** — say so.
 
 **Supporting, in order:** the matched example (α 0.970 → AUC 0.333 vs α 0.724 → AUC 0.904, wrapper
-held fixed); the construction proof (keyed null, α = 0.919, ω = 0.928, **PV ≡ 0 by construction**);
+held fixed); the construction proof (keyed null, **α ≈ 0.94 — 40 redraws: mean 0.941, range 0.918–0.954**;
+**PV ≡ 0 by construction**);
 the administration reversal (same weights, wrapper alone moves Cohen's d −0.592 → +0.293 and coherence
 0.246 → 0.794, recovering Kaiser & Enderby's published direction).
 
@@ -77,6 +78,11 @@ the administration reversal (same weights, wrapper alone moves Cohen's d −0.59
 9. **Size and quantisation are confounded** (8B is Q4, 1.5B fp32). The matched example holds
    administration fixed, **not precision**.
 10. **α on LLM inventories is not novel** (Serapio-García 2023). Concede it in the introduction.
+11. **The keyed null's α is a SIMULATION DRAW, not a measurement.** 0.919 is the **2nd percentile** of
+    40 redraws (mean **0.941**, range 0.918–0.954). Always give the range; quote 0.919 only as the
+    realised draw used in the ladder.
+12. **α is computed across POOLED administration frames**, which inflates it — by **+0.127** at the
+    8B-chat arm (0.724 pooled vs **0.597** within-frame). Disclose the pooling.
 
 ---
 
@@ -106,7 +112,11 @@ assertions about our code, NOT results from our pipeline. None has entered our d
   the "cannot discriminate" contradiction; the α = 0.724 threshold row.
 - **4 were tested:** the location/adversarial-null attack (**true — became D10**); Spearman–Brown
   (**true**); the coherence null (**substantively true**); the `SD < 2.8` stale citation (**true, fixed**).
-- **~15 remain UNTESTED.** Examples: `mcdonald_omega` uses PC1 not a factor solution; AV excludes the
+- **Three more tested 2026-08-16 23:20:** the null α single-draw problem (**A1, true — fixed**);
+  α inflated by frame pooling (**A2, true — disclosed**); and **"part is confounded with item order"
+  (B1, REFUTED** — no system shows a positional trend in item means, ρ −0.136 to +0.126, all p > 0.39,
+  so **D10's load-bearing claim survives**).
+- **~12 remain UNTESTED, all Group C (labelling and hygiene, no claim impact).** Examples: `mcdonald_omega` uses PC1 not a factor solution; AV excludes the
   interaction term contra AIAG; the gauge ANOVA omits the run factor so EV absorbs administration
   variance; `n_pairs` 587 vs 588; the cluster-bootstrap docstring states its justification backwards.
 
