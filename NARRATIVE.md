@@ -128,7 +128,7 @@ A verification pass then checked the **load-bearing premise** across five papers
   coefficient or variance decomposition. But it must be claimed as *"no formal reliability
   coefficient,"* **not** *"no reliability work at all"* — because:
 - **Tagliabue & Dung already tried.** Their consistency criterion is an ad-hoc *"standard deviation
-  below 2.8"* on 4 of 6 subscales, and they flag their own doubt in print: *"There is some
+  below 2.10"* *(corrected 2026-08-16: this file said 2.8, which misquotes the primary source; see `CITATIONS.md` §2.1)* on 4 of 6 subscales, and they flag their own doubt in print: *"There is some
   disagreement in the literature regarding whether applying standard deviation to Likert-type scales
   constitutes valid methodology."* They test perturbation robustness with Welch's t-tests and find
   **instability**: *"none of the models achieving consistency under these conditions."*

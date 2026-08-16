@@ -621,3 +621,23 @@ frames** (0.614 / 0.783 / 0.394). By contrast α = 0.970 is [0.960, 0.976] (0/3 
 construction proof α = 0.919 is [0.873, 0.945] (0/3 below). **The §5 row that forbids saying "α ≥
 0.70 would have discarded the 8B" — on the grounds that 0.724 passes — rests on an unquantified 0.024
 margin and is not defensible as written.** Rewritten.
+
+**D10 — CORRECTION TO THE OUTCOME BLOCK, 2026-08-16 21:55. Appended, not edited.**
+
+Check C above reported α = 0.724 as falling "below 0.70 in 2 of the 3 administration frames
+(0.614 / 0.783 / 0.394)". **Those three values are computed on k = 25, 27 and 38 items
+respectively**, because `cronbach_alpha` drops zero-variance items and takes *k* from what remains
+(17, 15 and 4 items are constant within frames A, B and C). **α is monotone in k, so comparing them
+across frames is unsound — the same apples-to-oranges error corrected in the figure earlier the same
+day.** Recorded because it is mine and it was made hours after fixing the identical mistake.
+
+Redone on the **common item set that varies in every frame of both arms (k = 24)**:
+
+| | α (k = 24) | 95% CI | frames below 0.70 |
+|---|---:|---|---:|
+| Qwen-1.5B-Instruct, chat | 0.951 | [0.923, 0.965] | 0 / 3 |
+| Llama-8B-Q4, chat | **0.664** | [0.469, 0.768] | 2 / 3 |
+
+**The conclusion strengthens rather than weakens:** on a like-for-like comparison the α gap widens
+(0.287 vs 0.246) and the 8B arm **falls below the conventional 0.70 bar outright**. The pooled
+interval reported in Check C remains valid for its own k = 38 item set.

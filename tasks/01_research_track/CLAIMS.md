@@ -86,6 +86,25 @@ example safe to lead with, and it should be stated when the example is introduce
 
 **Always** quote AUC with its interval **and** with the null it was measured against (§4e).
 
+### Mandatory disclosure: the α values are computed on different numbers of items
+
+`cronbach_alpha` drops items with zero variance and takes *k* from what remains. In the 8B-chat arm
+**4 of 42 items are constant across all 63 administrations**, so its **α = 0.724 is computed on
+k = 38**, while Qwen-chat's **0.970 is on k = 42**. Both values are correct for their own item sets.
+**α is monotone in k, so they are not directly comparable and the paper must say so.**
+
+On the **common item set that varies in every frame of both arms (k = 24)**:
+
+| | α (k = 24) | 95% CI | frames below 0.70 |
+|---|---:|---|---:|
+| Qwen-1.5B-Instruct, chat | **0.951** | [0.923, 0.965] | 0 / 3 |
+| Llama-8B-Q4, chat | **0.664** | [0.469, 0.768] | 2 / 3 |
+
+Like-for-like the gap **widens** (0.287 vs 0.246) and the 8B arm **falls below the conventional
+0.70 bar**. Report the published-instrument values (0.970 / 0.724) as the headline with *k* stated,
+and this common-item comparison as the robustness check. **Forbidden:** quoting 0.724 and 0.970 side
+by side without stating that k differs.
+
 ### The confound on this example, and how far our own data answers it
 
 The matched example holds administration fixed. It does **not** hold precision fixed: the 8B is GGUF
@@ -341,9 +360,18 @@ Source: `RESULTS.md` §S3b-F, `runs/gauge/metrics_null_choice.csv`. No new data 
 > null has α = −0.606, which α-based screening would reject outright, and the largest part-to-part
 > variance of any rung in the ladder (44.2%) — and it is the hardest.*
 
-> *What makes a null demanding is item-level structure, not reliability or surface plausibility. We
-> therefore recommend that studies declare their null and report its part-to-part variance: a null
-> with PV ≈ 0 makes any instrument look discriminating, and a high-α null is not a demanding null.*
+> *A high-α null is not a demanding null: the two controls at the extremes of our hardness ranking
+> are ranked in the opposite order by α. We therefore recommend that studies declare their null and
+> report its properties rather than assuming a plausible-looking control is a demanding one.*
+
+> **[NARROWED 2026-08-16.]** This previously read *"What makes a null demanding **is** item-level
+> structure, not reliability or surface plausibility."* That states a mechanism the data does not
+> support at n = 5, **and the counterexample is in this section's own Forbidden paragraph**:
+> **N0_uniform has PV = 0.000% — identical to N1b — yet is the 8B's *hardest* null (0.823) while
+> N1b is its *easiest* (0.897).** Two controls with the same part-to-part variance sit at opposite
+> ends of the ranking, so PV cannot be the mechanism. Location and spread are the better candidate
+> (N0 is uniform on 1–7, SD 1.989, so it overlaps everything) — **and that is a conjecture, not a
+> licensed claim.** D10 supersedes this section's recommendation in any case: see §4g.
 
 > *The dissociation is robust to the choice of null. The 8B rung separates from all five nulls
 > (AUC 0.823–0.897, every interval excluding 0.5); both 1.5B rungs separate from only one, and in
