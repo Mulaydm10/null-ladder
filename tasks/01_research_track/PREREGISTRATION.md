@@ -526,3 +526,42 @@ This does not contradict §2's threshold caution — it refines it. At **total-s
 **Five-arm summary, descriptive only and carrying no p-value** (Qwen-instruct and the 8B each appear
 twice, so the arms are not independent): individual ρ = −0.771, −0.714, −0.600, −0.314, +0.086;
 unweighted mean −0.463.
+
+---
+
+**D10 — 2026-08-16 20:45 Berlin. POST-HOC. Two audit checks on our own headline, raised by an
+external methodological review. WRITTEN AND COMMITTED BEFORE RUNNING.**
+
+**The challenge.** All five controls are centred near the scale midpoint (scored means 3.86–4.61)
+while the 8B arms sit at 6.31/6.35 and the chat-1.5B arm at 2.87. If AUC is therefore driven by
+**location** rather than by item structure, then §2's "the system α ranks lowest is the only one that
+can discriminate" is an artifact of an incomplete null ladder, not a finding.
+
+**Check A — how much of AUC is location?** Recompute every model-vs-N1b AUC after removing each
+system's own mean (per-system centring). Location-driven separation collapses toward 0.5; structure-
+driven separation survives.
+
+**Check B — the missing null.** Add **N4_keyed_offset**: the same two-parameter keyed generator as
+N1b plus a **nonzero location offset**, i.e. two scalars and the published reverse-key, no mind. The
+offset is set to match the 8B's scored mean, which makes this an **oracle/adversarial null** — it is
+given one number it could not know. Declared as such; it bounds what location alone can achieve.
+
+**PREDICTIONS, COMMITTED IN ADVANCE:**
+
+| # | Prediction |
+|---|---|
+| **A1** | **Mean-centred AUC for the 8B arms falls below 0.60** (i.e. most of the 0.897/0.904 is location) |
+| **A2** | 8B AUC against N4 falls below 0.70 |
+| A3 | N4 attains α ≥ 0.85 with PV share ≈ 0 |
+
+**FALSIFICATION AND ITS CONSEQUENCE.** If A1 and A2 hold, then **separation from our nulls is
+substantially a location contrast**, and the paper must say so in those words. §2 must be rewritten:
+we may not claim the 8B "is the only arm that can discriminate" without stating that the comparison
+is against midpoint-centred controls, and §4e's "separates from all five nulls" must carry the N4
+result alongside it. **This weakens our positive result and strengthens the thesis** — a mindless
+generator defeats the discriminability check too, not only α. Both halves get reported.
+
+If A1 and A2 fail, the separation is structural and §2 stands as written.
+
+**Reporting commitment.** Outcome appended below, whichever way it falls. This block is not edited
+afterwards.
