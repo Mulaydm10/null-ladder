@@ -724,3 +724,41 @@ established at the level of the whole battery.
 data collection. It is logged here rather than presented as foreseen. What was pre-registered is the
 falsification condition above, committed before the generator was run — the same discipline as D7 and
 D10, both of which also fired against us.
+
+**D12 — CORRECTION, 2026-08-17 01:20 Berlin. Appended, not edited into the outcome above.**
+
+**The D12 outcome table above overstates the result, and the falsification condition was mis-specified.**
+Caught by a hostile red-team review of the draft, verified against `metrics_variance_shares_all.csv`.
+
+Condition (b) was written as *"PV share exceeding **the 8B's 8.07%**"*. 8.07% is the 8B under **plain**
+administration. The **chat** arm — which §4.2 of the paper calls the best discriminator we measured, and
+§4.4 the best measurement behaviour of any model — carries **39.74%**. The condition was therefore
+pre-committed against the weaker of the two arms of the same model, and the outcome table's
+*"higher than every model"* is **false on all three checks**:
+
+| Statistic | N6 | best model arm | winner |
+|---|---:|---:|---|
+| α | 0.960 | **0.970** (Qwen-1.5B-Instruct chat) | model |
+| AUC vs N1b | 0.781 | **0.904** (Llama-8B-Q4 chat) | model |
+| PV share | 14.62% | **39.74%** (Llama-8B-Q4 chat) | model |
+
+**What is true, and is what the paper now says:**
+- **No model arm dominates N6 on all three simultaneously** (checked against all five arms).
+- **N6 strictly dominates two model arms on all three** — Qwen-1.5B base and Qwen-1.5B-Instruct plain.
+- N6 exceeds **4 of 5** model arms on α and **4 of 5** on part-to-part variance.
+- Therefore **no threshold rule over these three statistics separates N6 from a language model** —
+  which is sufficient to withdraw the battery recommendation, and is the claim being made.
+
+**Also corrected: the escalation is not monotone in performance.** N5 (2 parameters) separates at
+AUC 0.880; N6 (3 parameters) at 0.781. The extra per-item parameter buys part-to-part variance and
+*costs* discriminability. The escalation is in **what the adversary must know about the instrument**,
+not in a monotone improvement — the paper states it that way.
+
+**Note on parameter counting.** "Two" and "three" parameters count the *structural* scalars an adversary
+must choose (location anchors, per-administration offset scale, per-item difficulty spread) and exclude
+noise scales, which are nuisance parameters fitted to nothing. This is a convention and the paper should
+be read as claiming an ordering, not an exact count.
+
+**D12's falsification still fired** — N6 met all three pre-committed thresholds. The error is that
+threshold (b) was too lenient, so *meeting* it licensed a stronger sentence than the data support. The
+lesson is the same one D10 taught: a pre-registered condition is only as good as the comparison it names.

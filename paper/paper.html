@@ -65,9 +65,10 @@ last.</b> Cronbach's <span class="g">α</span> falls to a two-parameter random n
 <span class="g">α</span> ≈ 0.94 with exactly zero item-to-item true variance. Adding discriminability
 against a declared null forces the adversary to use the battery's published scoring key, and a
 keyed-extremity responder then reproduces our best model's separation from all five controls. Adding
-the gauge study's part-to-part variance share buys one further parameter: a three-scalar generator
-beats our best model on all three at once. We found no statistic a mindless generator could not reach.
-What these checks buy is not proof but price.
+the gauge study's part-to-part variance share buys one further parameter: a three-scalar generator then
+lands in the model range on all three at once, strictly dominating two of our five model arms, and no
+model arm dominates it. No threshold rule over these three statistics separates it from a language
+model. What such checks buy is not proof but price.
 </div>
 
 <h2>1. Introduction</h2>
@@ -337,17 +338,23 @@ They were right, and <b>Table 4 reports what happened when we did.</b></p>
 <tr><td>N1b keyed intercept</td><td>2</td><td>≈0.94</td><td>—</td><td>0.00%</td><td><span class="g">α</span></td></tr>
 <tr><td>N5 keyed extremity</td><td>2</td><td>0.961</td><td>0.880</td><td>0.11%</td><td><span class="g">α</span> + AUC</td></tr>
 <tr class="rule"><td><b>N6 composite</b></td><td><b>3</b></td><td><b>0.960</b></td><td><b>0.781</b></td><td><b>14.62%</b></td><td><b>all three</b></td></tr>
-<tr><td><i>Llama-3.1-8B-Q4 (best model)</i></td><td><i>8×10<sup>9</sup></i></td><td><i>0.937</i></td><td><i>0.897</i></td><td><i>8.07%</i></td><td><i>—</i></td></tr>
+<tr><td><i>Llama-8B-Q4, chat</i></td><td><i>8×10<sup>9</sup></i></td><td><i>0.724</i></td><td><i>0.904</i></td><td><i>39.74%</i></td><td><i>—</i></td></tr>
+<tr><td><i>Llama-8B-Q4, plain</i></td><td><i>8×10<sup>9</sup></i></td><td><i>0.937</i></td><td><i>0.897</i></td><td><i>8.07%</i></td><td><i>—</i></td></tr>
+<tr><td><i>Qwen-1.5B-Instruct, chat</i></td><td><i>1.5×10<sup>9</sup></i></td><td><i>0.970</i></td><td><i>0.333</i></td><td><i>6.42%</i></td><td><i>—</i></td></tr>
+<tr><td><i>Qwen-1.5B-Instruct, plain</i></td><td><i>1.5×10<sup>9</sup></i></td><td><i>0.957</i></td><td><i>0.505</i></td><td><i>2.05%</i></td><td><i>—</i></td></tr>
+<tr><td><i>Qwen-1.5B base, plain</i></td><td><i>1.5×10<sup>9</sup></i></td><td><i>0.946</i></td><td><i>0.488</i></td><td><i>5.51%</i></td><td><i>—</i></td></tr>
 </table>
-<p class="cap"><b>Table 4 — Each check costs the adversary one more parameter, and none is sufficient.</b>
-All three generators use the battery's published scoring key and perform zero forward passes.
-<b>N6 beats our best model on <span class="g">α</span> (0.960 vs 0.937) and on part-to-part variance
-(14.62% vs 8.07%) while separating from all five declared controls</b> (0.652–0.781; vs N1b
-0.781, cluster-bootstrap 95% CI [0.745, 0.815], excluding 0.5). Over 10 seeds N6 gives
-<span class="g">α</span> 0.940–0.982, PV 9.10–17.51%, AUC 0.749–0.806, so this is not a lucky draw.
-N6's only addition to N5 is a per-item difficulty offset drawn once: <span class="g">α</span> is
-near-invariant to adding a per-item <i>constant</i>, while part-to-part variance <i>is</i> the variance
-of item means, so the two can be dialled independently.</p>
+<p class="cap"><b>Table 4 — No threshold rule over these three statistics separates a three-scalar
+generator from a language model.</b> All three generators use the battery's published scoring key and
+perform zero forward passes; all five model arms are shown so the comparison cannot be cherry-picked.
+<b>N6 does not beat the best arm on any single check</b> — 0.970 (<span class="g">α</span>), 0.904 (AUC)
+and 39.74% (PV) each belong to a model. What it does is land inside the model range on all three at
+once: it <b>strictly dominates both 1.5B plain arms on all three</b>, exceeds four of five arms on
+<span class="g">α</span> and four of five on PV, and <b>no model arm dominates it</b>. Over 10 seeds:
+<span class="g">α</span> 0.940–0.982, PV 9.10–17.51%, AUC 0.749–0.806, so this is not a lucky draw
+(AUC vs N1b 0.781, cluster bootstrap 95% CI [0.745, 0.815], excluding 0.5). The escalation is in what
+the adversary must <i>know</i>, not in monotone performance — N6's extra per-item parameter buys
+part-to-part variance and <i>costs</i> discriminability relative to N5 (0.781 vs 0.880).</p>
 
 <p><b>Why <span class="g">α</span> misses it.</b> <span class="g">α</span> and an AIAG gauge study are computed on the same responses but
 differ in the <b>unit of analysis</b>. <span class="g">α</span> treats an administration as a subject, so
@@ -598,9 +605,9 @@ therefore not redistributed; we ship a parse script and a pointer. Our use is re
 <p class="small">Claude (Anthropic) was used throughout this project as a coding and drafting assistant:
 writing the runner and analysis scripts, drafting and editing this report, and acting as an adversarial
 reviewer of our own claims. It did not decide the research question, the pre-registration, or the
-interpretation of any result. Every number in this report was recomputed from the raw response tables in
-the repository, and several are asserted against their published values by guards inside the analysis
-code so that a drift fails loudly. The review process caught real errors in our own work — including a
+interpretation of any result. Every number in this report was recomputed from the raw response tables, and
+several are asserted against their published values by guards inside the analysis code so that a drift
+fails loudly. The review process caught real errors in our own work — including a
 figure that plotted a total-scale reference line on a per-subscale axis, a misquoted threshold from a
 cited paper, and an adversarial control of ours that was constructed wrongly and would have licensed a
 false all-clear — and each is recorded in the repository's correction log rather than silently fixed.</p>

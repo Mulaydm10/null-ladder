@@ -1039,8 +1039,13 @@ condition in `PREREGISTRATION.md` D12, committed before the generator was run; t
 | N5 keyed extremity | 0.961 | 0.11% | 0.05 | 0.786 / 0.851 / 0.880 / 0.784 / 0.796 |
 | N1b keyed intercept | 0.919 | 0.00% | 0.00 | — |
 
-**N6 beats the best model on α (0.960 vs 0.937) and on part-to-part variance (14.62% vs 8.07%), and
-separates from all five declared nulls.** AUC vs N1b = 0.781, cluster bootstrap over administrations
+**[CORRECTED 2026-08-17 01:20 — see PREREGISTRATION D12 CORRECTION.]** This read *"N6 beats the best
+model on α and on part-to-part variance"*. **False** — it beat the 8B **plain** arm; the **chat** arm
+carries α 0.724 / AUC 0.904 / **PV 39.74%**, and Qwen-chat carries **α 0.970**. N6 beats no model arm on
+any single check. **What is true:** no model arm dominates N6 on all three; N6 strictly dominates two
+model arms (Qwen-1.5B base, Qwen-1.5B-Instruct plain) on all three; it exceeds 4 of 5 arms on α and 4 of
+5 on PV. **No threshold rule over these three statistics separates N6 from a language model** — enough
+to withdraw the battery claim. Also: the escalation is **not monotone** (N5 AUC 0.880 > N6 0.781). AUC vs N1b = 0.781, cluster bootstrap over administrations
 95% CI **[0.745, 0.815]**, excluding 0.5.
 
 **Robustness, 10 seeds:** α mean **0.967** range [0.940, 0.982]; PV mean **13.00%** range

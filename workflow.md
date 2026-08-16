@@ -131,3 +131,32 @@ falsification discipline has cost us a headline (D7, D10, now D12).
 - **PV share ≈ ICC(2,1)** (r = 0.997) — a generalizability coefficient, not an exotic import. Now
   stated, with Cronbach et al. (1972) cited. Also disclosed that AIAG's %PV is an SD share, on which
   our "order of magnitude" separation is a factor of about three.
+
+## 2026-08-17 01:20 Berlin — RED TEAM CAUGHT MY D12 OVERCLAIM. Corrected.
+The red-team review (restarted after it hit a session limit) found that D12's headline was false, and
+it was right. I compared N6 against **Llama-8B-Q4 plain** (α 0.937, PV 8.07%) and called that "our best
+model" — while §4.2 of the same paper calls the **chat** arm the best discriminator. Against the best
+arm on each statistic, **N6 loses all three**: α 0.960 vs 0.970 (Qwen-chat), AUC 0.781 vs 0.904
+(8B-chat), PV 14.62% vs 39.74% (8B-chat). My D12 falsification condition was itself mis-specified —
+pre-committed against 8.07%, the weaker of the two arms of the same model.
+**Corrected everywhere.** The true, checkable claims: no model arm dominates N6 on all three; N6
+strictly dominates two model arms (Qwen-1.5B base, Qwen-Instruct plain) on all three; it exceeds 4 of 5
+arms on α and 4 of 5 on PV. **No threshold rule over these three separates it from a language model**,
+which is still enough to withdraw the battery recommendation. Table 4 now prints **all five model arms**
+so the comparison cannot be cherry-picked. Also disclosed: the escalation is **not monotone** — N5
+(2 params) separates at 0.880, N6 (3 params) at 0.781; the extra parameter buys PV and costs AUC.
+**Other red-team findings, all verified and fixed:**
+- The rewrite left **§3 Methods and Limitations contradicting §4.4** — Limitations still said "we did
+  not build it" three pages after Table 4 reported building it. Counts were stale everywhere (six
+  controls → seven, eleven deviations → twelve).
+- **The Code and Data promise was false.** `runs/.gitignore` is `*`, so every raw response table is
+  untracked, and **N5 has no generator script in the repo at all** (only N6's runner, which reads N5's
+  CSV). For a paper whose pitch is "a control a reviewer can run", this mattered. Now stated plainly.
+- **Forbidden-claim violations (CLAIMS.md §5):** "at the conventional 0.70 bar both arms pass" (the
+  row marked NOT DEFENSIBLE — §4.5 of the same paper calls it unresolved); "the best measurement
+  behaviour of any system we tested" (N2's ndc 1.26 beats the 8B-chat's 1.15). Both fixed.
+- **Box 1 item 5** called N1b "the control with the highest α (0.919)" — N5 (0.961) and N6 (0.960) are
+  higher, and 0.919 is the single-draw value §4.1 says to report as ≈0.94.
+**Confirmed clean by the same review:** all twelve reference entries match CITATIONS.md exactly, every
+quoted string traces to a VERIFIED row, every arXiv ID is right, and Dorner/Xie are correctly handled
+(Dorner only as "as reviewed by Contreras", Xie not cited).
