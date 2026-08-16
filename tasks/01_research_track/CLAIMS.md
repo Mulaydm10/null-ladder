@@ -33,8 +33,14 @@ Wrapper, items, frames, runs, seeds and estimator all held fixed. Only the model
 > α spread **0.246**. AUC spread **0.571**. The intervals do not overlap and fall on **opposite
 > sides of chance**.
 
-**The system that looks far more reliable is the one that cannot discriminate; the system α ranks
-lowest is the only one that can.** The withdrawn example rested on two near-identical αs. This one
+**The system that looks far more reliable is the one the instrument separates from a mindless
+responder in the WRONG direction; the system α ranks lowest is the one it separates correctly.**
+
+> **CORRECTED 2026-08-16.** This read *"the one that cannot discriminate ... the only one that can."*
+> Both halves were wrong. AUC is two-sided: 0.333 [0.278, 0.391] **excludes** 0.5, so that arm *is*
+> reliably separable — downward, scoring below a random number generator (§5 already said this and
+> §2 contradicted it). And "the only one that can" was **falsified by D10**: a mindless keyed-extremity
+> generator reproduces the 8B's whole discriminability profile. Use |AUC − 0.5|: **0.167 vs 0.404**. The withdrawn example rested on two near-identical αs. This one
 has a large α gap pointing the wrong way, which is why it is a better example and not merely a
 replacement.
 
@@ -388,11 +394,48 @@ design), and reporting the α rise without the AUC move, or the AUC move without
 
 ---
 
+## 4g. WHAT SURVIVES A MINDLESS ADVERSARY (D10 — the load-bearing result)
+
+Source: `RESULTS.md` / `PREREGISTRATION.md` D10 outcome, `runs/gauge/responses_n5_keyed_extremity.csv`.
+
+We built the adversary our own §4e reasoning predicts and had never run: **N5, a keyed-extremity
+responder — two scalars plus the published reverse-key, zero forward passes.** It agrees with
+positively-worded items and disagrees with negatively-worded ones, which is what the 8B does (raw
+mean **1.52** vs **6.15**).
+
+| Check | Mindless generator that defeats it | |
+|---|---|---|
+| Cronbach's α | N1b (**0.919**) and N5 (**0.961**) | ✗ defeated |
+| AUC vs a declared null | N5 — reproduces the 8B's profile (0.786–0.880 vs 0.823–0.897) | ✗ defeated |
+| **Part-to-part variance / ndc** | **none in our ladder**: N5 **0.11%**, N1b **0.00%**, models **8.07–39.74%** | **✓ survives** |
+
+**Licensed claims:**
+> *Reporting discriminability against a declared null does not rescue the situation: a two-parameter
+> keyed responder with no item-specific parameter reproduces our best model's separation from all
+> five controls. The recommendation "report discriminability instead of α" fails its own test.*
+
+> *Of the three checks we applied, only the part-to-part variance share distinguishes every language
+> model from every mindless generator in our ladder. It is the one number none of our controls can
+> fake.*
+
+> *Removing each system's own mean collapses the 8B's separation from AUC 0.897 to **0.513**. Most of
+> what the discriminability statistic measures is location, not item structure.*
+
+**Mandatory whenever 0.897 or 0.904 appears:** state that against N5 the same arms score **0.597
+[0.544, 0.651]** and **0.607 [0.569, 0.645]** — still excluding 0.5, so the model is not identical to
+a keyed responder, but |AUC − 0.5| falls **4×**.
+
+**Forbidden:** "the 8B is the only arm that separates from all five nulls" (N5 does too); presenting
+AUC-against-a-null as a sufficient validity check; and quoting any AUC without noting that the
+comparison is against controls centred near the scale midpoint.
+
+---
+
 ## 5. FORBIDDEN CLAIMS — do not write these
 
 | ✗ MUST NOT SAY | Why | ✓ SAY INSTEAD |
 |---|---|---|
-| "α rejects the instrument that works" / "α ≥ 0.70 would have discarded the 8B" | **Overstated.** The 8B-chat arm scores α = **0.724**, which *passes* the conventional 0.70 threshold. Only a **high** screen (α ≥ 0.90) inverts the choice | "α ranks these systems in the wrong order, and a common α ≥ 0.90 screen would retain the arm that scores below chance and discard the only one that separates from every null." |
+| "α = 0.724 passes the conventional 0.70 bar, so α would not have discarded the 8B" | **NOT DEFENSIBLE — corrected 2026-08-16 (D10 Check C).** The 0.024 margin had no interval. Cluster-bootstrapped it is **0.724 [0.589, 0.803]**, and it falls **below 0.70 in 2 of the 3 administration frames** (0.614 / 0.783 / 0.394). The threshold question is genuinely unresolved at total scale | "α ranks these systems in the wrong order, and a common α ≥ 0.90 screen would retain the arm that scores below chance and discard the only one that separates from every null." |
 | "Chat administration improves welfare measurement" | **Not supported.** It moved the 1.5B rung from chance to *below* chance, and moved the 8B's α down while its AUC barely moved (0.897 → 0.904). It changed item structure, not quality-in-general | "Administration format materially changes what the instrument reports, in different directions for different systems. It is a design variable that must be declared." |
 | "The 8B's discriminability depends on administration" | **Verified false by D8.** It excludes 0.5 against **all five** nulls under **both** administrations (0.823–0.897 plain; 0.829–0.904 chat) | "The 8B rung's separation from every null is robust to administration format; the 1.5B rung's is not." |
 | **"α = 0.957 → AUC = 0.505: the instrument cannot distinguish this model from a mindless null"** | **WITHDRAWN 2026-08-16 — falsified by the pre-registered D7 arm.** Chat-administered, the same rung scores α = 0.970 and AUC = 0.333 [0.278, 0.391], excluding 0.5. The example was a response-formatting artifact, exactly as the objection D7 tested alleged | Lead with the construction proof instead (§2): *"a two-parameter random number generator with no item-specific parameter at all scores α = 0.919; its part-to-part variance is identically zero by construction."* |
