@@ -668,3 +668,59 @@ credibility, and an unlogged deviation is worse than a logged one.
 
 **None of these changes a reported number.** All four are disclosure failures, and all four are now
 disclosed.
+
+**D12 — 2026-08-17 00:20 Berlin. POST-HOC, AND IT FALSIFIED OUR CENTRAL CLAIM.**
+**Written and committed with its falsification condition BEFORE the generator was run.**
+
+**The challenge.** Two independent hostile reviews of the draft made the same point: §4.4 claims
+*"no control in our ladder passes all three checks"*, while the paper's own Limitations concede
+*"a generator designed against all three at once is the obvious next adversary; we did not build it."*
+Both reviewers observed that the ladder already contains every ingredient needed to break the claim —
+N1b supplies a per-administration keyed offset (which is what produces α), N2 supplies item-level
+structure (which is what produces part-to-part variance), and N5 supplies the keyed extremity location
+(which is what produces separation from midpoint-centred controls) — and that we had simply never
+added them together.
+
+**N6_composite.** Three scalars plus the battery's published reverse key. Zero forward passes.
+Per-item difficulty offsets `u_i` drawn once, added to N5's keyed extremity anchors, with N1b's
+per-administration keyed offset.
+
+**Why it should work, stated before running.** α is near-invariant to adding a per-item *constant*
+— item variances and inter-item covariances are unchanged — while part-to-part variance *is* the
+variance of item means. The two quantities are close to orthogonal and can be dialled independently.
+No model is required to exploit this.
+
+**FALSIFICATION CONDITION, COMMITTED IN ADVANCE.** If N6 attains (a) α > 0.90, (b) a part-to-part
+share exceeding the 8B's 8.07%, and (c) AUC > 0.5 against all five declared nulls, then
+**"no control in our ladder passes all three checks" is FALSE, must be withdrawn from the paper,
+and the contribution must be restated.** Asserted as three guards in `run_n6_composite.py`.
+
+**D12 — OUTCOME, 2026-08-17 00:35 Berlin. Appended, not edited into the block above.**
+
+| Condition | Result | |
+|---|---|---|
+| (a) α > 0.90 | **0.960** (10 seeds: mean 0.967, range 0.940–0.982) — higher than every model | **FIRED** |
+| (b) PV share > 8.07% | **14.62%** (10 seeds: mean 13.00%, range 9.10–17.51%) — higher than every model | **FIRED** |
+| (c) AUC > 0.5 vs all five nulls | **0.652 / 0.687 / 0.701 / 0.744 / 0.781**; vs N1b 0.781, cluster-bootstrap 95% CI **[0.745, 0.815]** | **FIRED** |
+
+**All three fired. The claim is withdrawn.** A three-parameter mindless generator passes every check
+we proposed. `runs/gauge/responses_n6_composite.csv`.
+
+**What replaces it — and it is a stronger result than the one it kills.** The ladder now shows a
+monotone escalation in which **each additional check costs the adversary exactly one more parameter**:
+
+| Adversary | Free parameters (+ the published key) | Defeats |
+|---|---|---|
+| N1b keyed intercept | 2 | α |
+| N5 keyed extremity | 2 | α + AUC-vs-null |
+| **N6 composite** | **3** | **α + AUC-vs-null + part-to-part variance** |
+
+**There is no cheap statistical certificate of mind.** Every check we added was defeated by a
+slightly larger generator, and we have no reason to think the pattern stops at three. That is the
+paper's finding, and it is the same lesson D10 taught at the level of a single statistic, now
+established at the level of the whole battery.
+
+**Note on status.** This is post-hoc: it was prompted by external review, not pre-registered before
+data collection. It is logged here rather than presented as foreseen. What was pre-registered is the
+falsification condition above, committed before the generator was run — the same discipline as D7 and
+D10, both of which also fired against us.

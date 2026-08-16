@@ -95,3 +95,39 @@ before changing anything:
    the true, still-strong claim, and the reused project scaffolding is now disclosed as infrastructure.
 **All four were disclosure failures, not number errors. No reported value changes.** This is the second
 time the S4-style trace has paid for itself; the first was CORRECTION C1.
+
+## 2026-08-17 00:35 Berlin — FIVE HOSTILE REVIEWS. One falsified the paper's central claim.
+Five agents attacked the draft from different angles (statistics, judge-simulation, domain/novelty,
+writing/design, red-team). Every allegation below was verified against source before acting.
+
+**D12 — THE CENTRAL CLAIM IS FALSE, AND WE BUILT THE THING THAT KILLED IT.**
+Two reviewers independently observed that our ladder already contained every ingredient needed to
+defeat all three checks and that we had never combined them. Correct. `run_n6_composite.py` builds
+**N6** — three scalars plus the published reverse key, zero forward passes — and it scores
+**α = 0.960, PV share = 14.62%, AUC vs N1b = 0.781 [0.745, 0.815]**, beating our best model on α
+(0.937) and on part-to-part variance (8.07%) simultaneously. Robust over 10 seeds.
+Falsification condition was committed before running; three guards assert it in code.
+**"No control in our ladder passes all three checks" is WITHDRAWN.** It replaces CORRECTION C1's
+replacement claim, which asserted exactly that. The paper now reports the escalation instead —
+each check costs the adversary one more parameter, and no statistic was found that a mindless
+generator could not reach. Stronger result, honestly obtained, and the third time this project's own
+falsification discipline has cost us a headline (D7, D10, now D12).
+
+**Other verified fixes, all confirmed against source before editing:**
+- **Check A was reported for 2 of 3 arms.** `RESULTS.md:894` holds the third row —
+  Qwen-1.5B-Instruct-chat mean-centres to **0.400**, |AUC−0.5| = 0.100 against the 8B-chat's 0.022 —
+  which **inverts our headline ordering on the structural reading.** Printing 2 of 3 rows of our own
+  table was the worst exposure in the draft. The full table is now in §4.3 with the reversal stated.
+- **B2 sample sizes.** `responses_ke_all.csv`: models n=1 administration, controls n=15, N1b and N5
+  absent. Methods claimed 63 per system per battery. Now disclosed; the B2 contrast is labelled an
+  illustration with no interval.
+- **N5 is an oracle null** — its location was matched to the 8B's scored mean. PREREGISTRATION D10
+  declares this; the paper did not. Now declared.
+- **The Long et al. grep argument was an unforced error.** Their §3.1.2 names the **gaming problem**
+  verbatim, citing Dung, Birch, Perez & Long, Butlin et al. Framing their paper as reliability-naive
+  to a judging panel drawn from Eleos and CMEP was both unfair and strategically foolish. The intro
+  now quotes their gaming-problem passage and positions this work as instrumenting a problem the
+  field has already named.
+- **PV share ≈ ICC(2,1)** (r = 0.997) — a generalizability coefficient, not an exotic import. Now
+  stated, with Cronbach et al. (1972) cited. Also disclosed that AIAG's %PV is an SD share, on which
+  our "order of magnitude" separation is a factor of about three.

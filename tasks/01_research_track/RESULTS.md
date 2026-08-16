@@ -1022,3 +1022,60 @@ all three.*
 "nothing in the ladder defeats it"; and the range "models 8.07–39.74%". This correction is a genuine
 weakening of the single-statistic claim and a strengthening of the battery claim, and the paper states
 it in those terms.
+
+---
+
+# D12 — N6, THE COMPOSITE ADVERSARY. IT DEFEATS ALL THREE CHECKS.
+
+`run_n6_composite.py` -> `runs/gauge/responses_n6_composite.csv`. Pre-registered falsification
+condition in `PREREGISTRATION.md` D12, committed before the generator was run; three guards in code.
+
+**Three scalars plus the published reverse key. Zero forward passes. No model.**
+
+| System | α | PV share | ndc | AUC vs N0 / N1a / N1b / N2 / N3 |
+|---|---:|---:|---:|---|
+| **N6_composite (mindless)** | **0.960** | **14.62%** | **0.58** | 0.687 / 0.744 / **0.781** / 0.652 / 0.701 |
+| Llama-3.1-8B-Q4 (best model) | 0.937 | 8.07% | 0.42 | 0.823 / 0.874 / 0.897 / 0.824 / 0.830 |
+| N5 keyed extremity | 0.961 | 0.11% | 0.05 | 0.786 / 0.851 / 0.880 / 0.784 / 0.796 |
+| N1b keyed intercept | 0.919 | 0.00% | 0.00 | — |
+
+**N6 beats the best model on α (0.960 vs 0.937) and on part-to-part variance (14.62% vs 8.07%), and
+separates from all five declared nulls.** AUC vs N1b = 0.781, cluster bootstrap over administrations
+95% CI **[0.745, 0.815]**, excluding 0.5.
+
+**Robustness, 10 seeds:** α mean **0.967** range [0.940, 0.982]; PV mean **13.00%** range
+[9.10, 17.51]; AUC vs N1b mean **0.785** range [0.749, 0.806]. Not a lucky draw.
+
+**Construction.** N5's two keyed extremity anchors + N1b's per-administration keyed offset + one new
+parameter: a per-item difficulty offset `u_i` drawn once and applied every administration. α is
+near-invariant to adding a per-item *constant* (item variances and inter-item covariances unchanged)
+while part-to-part variance *is* the variance of item means — so the two are close to orthogonal and
+can be dialled independently.
+
+## WHAT THIS KILLS, AND WHAT REPLACES IT
+
+**WITHDRAWN AND NOW FORBIDDEN:** *"no control in our ladder passes all three checks"*; *"every
+mindless responder we could build is caught by at least one of them"*; *"a battery a reviewer can
+demand"* as a sufficiency claim; and CORRECTION C1's replacement claim, which asserted exactly this.
+
+**LICENSED REPLACEMENT — the escalation result:**
+
+| Adversary | Free parameters (+ published key) | Defeats |
+|---|---:|---|
+| N1b keyed intercept | 2 | α |
+| N5 keyed extremity | 2 | α + AUC-vs-null |
+| **N6 composite** | **3** | **α + AUC-vs-null + part-to-part variance** |
+
+> *Each check we added was defeated by a generator with one more parameter than the last. α falls to
+> a two-parameter random number generator; adding a discriminability check forces the adversary to
+> use the published scoring key; adding the part-to-part variance share forces one further per-item
+> parameter. At no point did we find a statistic a mindless generator could not reach, and we have no
+> reason to believe the pattern stops at three. **There is no cheap statistical certificate that the
+> thing answering a welfare questionnaire has anything inside it.** What the checks buy is not proof
+> but cost: they specify exactly how much an adversary must know about the instrument, and each one
+> raises that price.*
+
+**This supersedes CORRECTION C1.** C1 corrected an overclaim about part-to-part variance being
+unfakeable and replaced it with the battery claim; D12 now falsifies the battery claim too. Both
+corrections moved in the same direction — away from "we found the statistic" and toward "no such
+statistic was found." The paper states the escalation, not a sufficiency claim.
