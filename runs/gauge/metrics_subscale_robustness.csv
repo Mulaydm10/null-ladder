@@ -1,0 +1,4 @@
+scope,mean_rho,perm_p,independent
+primary_3_plain_arms,-0.561904761904762,0.027095,True
+robustness_2_chat_arms,-0.3142857142857143,0.362765,True
+five_arms_descriptive,-0.4628571428571429,,False

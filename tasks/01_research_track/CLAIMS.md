@@ -162,9 +162,32 @@ In **3 of 3** models the lowest-α subscale was the best discriminator (post-hoc
 > and an instrument-selection rule of "keep the highest-α subscale" would have selected the worst
 > discriminator in each of our three models.*
 
-**Forbidden:** "α is negatively correlated with discriminability" as a law. The interval is wide and
-the 3/3 pattern is post-hoc. **Always report the CI and the post-hoc label.** Also forbidden: quoting
-the pooled 18-point ρ = −0.311 as the result — that analysis ignores the nesting and is the wrong model.
+**[QUALIFIED 2026-08-16 by the D9 robustness check — `RESULTS.md` §D9.]** The statistic above is
+**unchanged** (asserted in code against the published value; the five arms are not independent, so it
+was not recomputed over them). What D9 adds:
+
+- **Partial replication across administrations.** The inversion replicates in the chat-administered
+  1.5B arm (**ρ = −0.714**, stronger than the primary) and is **absent** in the chat-administered 8B
+  arm (**ρ = +0.086**). D9's falsification required *both* chat arms to be positive; it did not fire.
+- **The 3/3 post-hoc pattern does NOT extend.** In neither chat arm was the lowest-α subscale the
+  best discriminator (0/2). **This must be reported whenever the 3/3 pattern is mentioned.**
+- **No ceiling-effect excuse.** The Qwen-chat arm has a *tighter* AUC range (0.030) than the 8B-chat
+  arm (0.097) and still yields −0.714, so range restriction does not explain the null. **No mechanism
+  is claimed for it.**
+
+**Licensed, and it sharpens §2's decision rule:**
+> *In the chat-administered 8B arm — the best discriminator we measured — **all six subscale α values
+> fall below the conventional 0.70 bar** (0.217–0.557) while **all six subscales discriminate at
+> AUC ≥ 0.853**. An α ≥ 0.70 screen applied at subscale level would have discarded every one of them.*
+
+**Say both halves:** at total-scale that arm's α of 0.724 *passes* the conventional bar; at subscale
+level all six fail it.
+
+**Forbidden:** "α is negatively correlated with discriminability" as a law. The interval is wide, the
+3/3 pattern is post-hoc **and does not generalise across administrations**. **Always report the CI,
+the post-hoc label, and the 0/2 non-replication.** Also forbidden: quoting the pooled 18-point
+ρ = −0.311 as the result — that analysis ignores the nesting and is the wrong model — and quoting any
+five-arm mean with a p-value, since Qwen-instruct and the 8B each appear twice.
 
 ---
 

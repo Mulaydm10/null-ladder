@@ -692,3 +692,59 @@ spot-check is not a validity check.
 H1, H2, H4 unaffected; gauge R&R still fails at every rung (best ndc anywhere is 1.145 against
 AIAG's ≥ 5). **Size and quantisation remain confounded** — the 8B is Q4 and the 1.5B is fp32. That
 limitation predates D8 and is not created by it.
+
+---
+
+# D9 — DOES THE WITHIN-MODEL SUBSCALE INVERSION SURVIVE A CHANGE OF ADMINISTRATION?
+
+`analyze_subscale_robustness.py` -> `runs/gauge/subscale_points_all.csv`,
+`runs/gauge/metrics_subscale_robustness.csv`. Pre-registered at `0fab283` before it ran.
+
+**This is a robustness check, not an n = 3 → n = 5 upgrade.** Five arms exist, but Qwen-instruct and
+the 8B each appear twice (plain and chat), so the arms are **not independent**. §S3b-C exists
+precisely because we rejected the pooled 18-point ρ for ignoring nesting; averaging correlated arms
+and calling it n = 5 would repeat that error. The primary statistic is therefore recomputed from the
+original `figure1_points.csv` and **asserted in code** against the published value.
+
+| Scope | Arms | Mean ρ | Permutation p |
+|---|---|---:|---:|
+| **PRIMARY — unchanged** | 3 plain, independent | **−0.562** | **.027** |
+| **Robustness** | 2 chat | −0.314 | .363 |
+| Five-arm, descriptive only | 5, **non-independent** | −0.463 | **no p-value permitted** |
+
+**Per-arm ρ(subscale α, subscale AUC):** Qwen-1.5B −0.771 · Qwen-1.5B-Instruct −0.600 ·
+**Qwen-1.5B-Instruct-chat −0.714** · Llama-8B-Q4 −0.314 · **Llama-8B-Q4-chat +0.086**
+
+## Partial replication, and the falsification did not fire
+
+D9 defined failure as *both* chat arms showing positive ρ. One is strongly negative (**−0.714**,
+stronger than the primary) and one is flat (**+0.086**). §S3b-C stands as published.
+
+**But the post-hoc 3/3 pattern does not extend, and that is a real weakening.** In neither chat arm
+was the lowest-α subscale the best discriminator (0/2). That pattern was always labelled post-hoc;
+it is now also known not to generalise across administration formats.
+
+**No ceiling-effect excuse is offered, because the data refuses it.** The obvious explanation for the
+8B-chat null is compressed AUC variance — but the **Qwen-chat arm has a *tighter* AUC range (0.030)
+than the 8B-chat arm (0.097) and still yields ρ = −0.714.** Range restriction does not account for
+it, and no mechanism is claimed.
+
+## The new fact, which sharpens the decision rule
+
+| Llama-8B-Q4, chat | α | AUC |
+|---|---:|---:|
+| Personal Growth | 0.217 | 0.940 |
+| Autonomy | 0.233 | 0.906 |
+| Positive Relations | 0.310 | 0.853 |
+| Environmental Mastery | 0.415 | 0.883 |
+| Self-Acceptance | 0.483 | 0.899 |
+| Purpose in Life | 0.557 | 0.951 |
+
+**All six subscale α values fall below the conventional 0.70 bar; all six discriminate at
+AUC ≥ 0.853.**
+
+> **An α ≥ 0.70 screen applied at subscale level would discard every subscale of the best
+> discriminator we measured.**
+
+This refines rather than contradicts §2: at **total-scale** the 8B-chat α of 0.724 *passes* the
+conventional bar, while at **subscale** level all six fail it. The paper must say both.

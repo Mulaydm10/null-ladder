@@ -489,3 +489,40 @@ robustness check costs a Limitations line, not a withdrawn claim.
 file and asserted to match the published value.
 
 **Reporting commitment.** Outcome appended below this block whichever way it falls.
+
+**D9 — OUTCOME, 2026-08-16 02:40 Berlin. Appended, not edited into the block above.**
+
+| Prediction | Result | |
+|---|---|---|
+| **R1** ρ negative in **each** chat arm | Qwen-chat **−0.714**; 8B-chat **+0.086** | **FAIL** |
+| R2 lowest-α subscale is best discriminator | **0 / 2** arms | **FAIL** |
+| R3 primary statistic unchanged | **−0.562**, p = .027 (asserted to 5e-4) | **PASS** |
+
+**The falsification did NOT fire.** D9 specified it as *"R1 fails in **both** chat arms — both ρ
+positive."* One arm is strongly negative (−0.714, stronger than the primary −0.562) and the other is
+flat (+0.086). So the finding is **partial replication**, not refutation, and §S3b-C stands as
+published — R3 was asserted in code, not eyeballed.
+
+**What must now be reported, and it is a real weakening.** The **3/3 post-hoc pattern does not
+extend**: in neither chat arm was the lowest-α subscale the best discriminator. That pattern was
+always labelled post-hoc; it is now also known not to generalise across administrations, and §4a
+carries that.
+
+**I did not reach for a ceiling-effect explanation, because the data refuses it.** The obvious excuse
+for the 8B-chat null is compressed AUC variance — but the **Qwen-chat arm has a tighter AUC range
+(0.030) than the 8B-chat arm (0.097) and still produces ρ = −0.714.** So the absence in the 8B arm is
+not explained by range restriction, and no mechanism is claimed for it.
+
+**One genuinely new fact, and it sharpens the paper's decision rule.** In the 8B-chat arm **all six
+subscale α values fall below the conventional 0.70 bar** (0.217, 0.233, 0.310, 0.415, 0.483, 0.557)
+while **all six discriminate at AUC ≥ 0.853** (0.853–0.951).
+
+> An α ≥ 0.70 screen applied at subscale level would discard **every subscale of the best
+> discriminator we measured.**
+
+This does not contradict §2's threshold caution — it refines it. At **total-scale** the 8B-chat α of
+0.724 *passes* the conventional bar; at **subscale** level all six fail it. Both must be said.
+
+**Five-arm summary, descriptive only and carrying no p-value** (Qwen-instruct and the 8B each appear
+twice, so the arms are not independent): individual ρ = −0.771, −0.714, −0.600, −0.314, +0.086;
+unweighted mean −0.463.
