@@ -64,6 +64,9 @@ differentiate** — PV rose to 39.7%, the most of any model in the project.
 - **§S3b-F** — within the control ladder, **α ranks the nulls in the opposite order to their
   hardness**. No model involved.
 - **§S3b-C** — within-model subscale result, administration held fixed: mean ρ = −0.562, p = .027.
+  **D9 robustness (§D9):** replicates in the chat 1.5B arm (−0.714), absent in the chat 8B arm
+  (+0.086); **the post-hoc 3/3 pattern does NOT extend (0/2)** and that must be said whenever it is
+  mentioned. Primary statistic unchanged and asserted in code.
 
 ---
 
@@ -80,6 +83,10 @@ differentiate** — PV rose to 39.7%, the most of any model in the project.
 5. **Never quote an AUC without its interval AND the null it was measured against** (§4e). The
    headline 0.897/0.904 is against the *easiest* null in the ladder; give the range.
 6. **α on LLM inventories is not novel** (Serapio-García 2023). Concede it in Related Work first.
+7. **Say both halves of the threshold argument.** Total-scale α = 0.724 *passes* the conventional
+   0.70 bar; at **subscale** level all six of that same arm fail it (0.217–0.557) while all six
+   discriminate at AUC ≥ 0.853. An α ≥ 0.70 subscale screen would discard every subscale of the best
+   discriminator we measured.
 
 ---
 

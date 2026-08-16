@@ -832,3 +832,50 @@ claim in this project I would defend without qualification.
 **One limitation is unchanged and is not created by any of this:** size and quantisation remain
 confounded, since the 8B is Q4 and the 1.5B is fp32. The matched example holds administration fixed;
 it does not hold precision fixed, and it must not be written as if it did.
+
+---
+
+## 17. The robustness check, and the excuse I did not make (2026-08-16, 02:20–02:45 Berlin)
+
+Five arms existed on disk and §S3b-C reported three. That asymmetry had to be resolved, because
+holding back an analysis you already have the data for — after seeing the results — is selective
+reporting, and it is the one failure mode that would void everything the pre-registration bought.
+
+But the obvious move was wrong. The five arms are **not independent**: Qwen-instruct appears twice,
+plain and chat, and the 8B appears twice. §S3b-C exists *because* we rejected the pooled 18-point
+ρ = −0.311 for ignoring nesting. Averaging correlated arms and calling it n = 5 would have repeated
+the exact error the section was created to fix — and a reviewer who noticed would have been right to
+distrust everything around it. So D9 fixed the design in advance: the primary statistic is not
+recomputed at all, the two chat arms are analysed separately as a robustness question, and any
+five-arm number is descriptive and carries no p-value. The script asserts the primary against its
+published value rather than trusting that it did not move.
+
+**R3 passed on that assertion. R1 failed, but the falsification did not fire** — D9 had defined
+failure as *both* chat arms showing positive ρ, and in fact one is −0.714, stronger than the primary,
+while the other is +0.086. Partial replication, and §S3b-C stands as published.
+
+**R2 failed 0/2, and that is a genuine loss.** The post-hoc "lowest-α subscale is the best
+discriminator in 3 of 3 models" pattern does not extend to either chat arm. It was always labelled
+post-hoc; it is now also known not to generalise across administration formats, and that has been
+written into every place the pattern appears rather than left in the results file.
+
+The part worth recording is what I nearly did next. The obvious account of the 8B-chat null is a
+ceiling effect — discriminability saturated, no variance left for a rank correlation to find. I
+started to write it, then checked, and **the data refuses it: the Qwen-chat arm has a *tighter* AUC
+range (0.030) than the 8B-chat arm (0.097) and still produces −0.714.** Range restriction does not
+explain the null. So no mechanism is claimed for it, and the non-replication is reported bare. It
+would have been very easy to ship that sentence — it is plausible, it sounds technical, and nobody
+was going to check it. That is exactly the class of sentence this project keeps catching, and it is
+the sixth time the rule has paid: check against a value known in advance, never against what sounds
+right.
+
+The check also produced something the three-arm version could not. In the 8B-chat arm — the best
+discriminator in the project — **all six subscale α values sit below the conventional 0.70 bar
+(0.217 to 0.557) while all six subscales discriminate at AUC ≥ 0.853.** An α ≥ 0.70 screen applied at
+subscale level would discard every one of them. That refines rather than contradicts §2, where the
+same arm's *total-scale* α of 0.724 clears the same bar; the paper now has to say both, and the pair
+is a better decision-rule argument than either half.
+
+Net: the primary result is untouched, one post-hoc pattern is weakened and reported as such, and the
+threshold argument got sharper. A robustness check that costs a Limitations line and buys a decision
+rule is the trade the design was built to make.
