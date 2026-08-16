@@ -61,3 +61,16 @@ disqualification; the Dual-Use appendix has named required contents including wh
 establishes a ground-truth or causal link rather than relying on conversation alone.
 Deadline independently confirmed on the sprint page: Sun 16 Aug 23:59 AoE = **Mon 17 Aug 13:59 Berlin**.
 S0.3 closed by the user: **solo — Dhruv Mulay, Independent Researcher.**
+
+## 2026-08-16 22:25 Berlin — S4 pre-submission check caught a claim error (CORRECTION C1).
+No new compute; two CSVs already on disk were re-read while tracing each sentence of the draft to a
+row in CLAIMS.md. Two errors in the **D10 summary row**, not in the data:
+(1) the model part-to-part range is **2.05–39.74%**, not 8.07–39.74% — 8.07% is the 8B plain arm, not
+the minimum; (2) far more seriously, **"nothing in the ladder" defeats part-to-part variance is false**:
+N2_lexical_lookup carries **44.204%**, more than any language model we ran. CLAIMS.md §4c already said
+this; the D10 row contradicted it, and the contradiction had reached the draft abstract.
+Corrected in RESULTS.md (CORRECTION C1), CLAIMS.md §4g, HANDOFF.md §2 and §3, and the paper.
+N5's own figures were re-derived from `responses_n5_keyed_extremity.csv` and confirm the published
+values exactly (α 0.9609, PV/TV 0.1126%, ndc 0.0473); the variance-vs-SD convention was also checked
+and matches on both sides. **The claim is now the battery claim — no control in our ladder passes all
+three checks — which is weaker as a single-statistic result and stronger as a deliverable.**

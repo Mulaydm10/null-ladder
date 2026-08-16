@@ -1,0 +1,553 @@
+<meta charset="utf-8">
+<title>The Null Ladder</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 16mm 17mm; }
+  html { font-size: 10pt; }
+  body { font-family: "Charter", "Georgia", "Times New Roman", serif; line-height: 1.34;
+         color: #111; margin: 0; text-align: justify; hyphens: auto; }
+  h1 { font-size: 17pt; line-height: 1.18; margin: 0 0 2mm 0; text-align: left; letter-spacing: -0.2px; }
+  h1 .sub { display: block; font-size: 12.2pt; font-weight: normal; color: #333; margin-top: 1.5mm; }
+  h2 { font-size: 11pt; margin: 4.5mm 0 1.4mm 0; text-align: left;
+       border-bottom: 0.6pt solid #bbb; padding-bottom: 0.7mm; }
+  h3 { font-size: 10pt; margin: 3.2mm 0 0.8mm 0; text-align: left; font-style: italic; font-weight: bold; }
+  p { margin: 0 0 1.8mm 0; }
+  .authors { margin: 0 0 3mm 0; font-size: 10pt; }
+  .authors b { font-size: 10.5pt; }
+  .authors span { color: #444; }
+  .abstract { background: #f4f4f2; border-left: 2.2pt solid #999; padding: 2.6mm 3.2mm;
+              margin: 0 0 3mm 0; font-size: 9.3pt; line-height: 1.32; }
+  .abstract b { font-variant: small-caps; letter-spacing: 0.4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 8.5pt; margin: 1.6mm 0 1.2mm 0;
+          font-family: "Helvetica Neue", Arial, sans-serif; }
+  th { text-align: right; border-bottom: 0.8pt solid #333; padding: 0.9mm 1.4mm; font-weight: bold; }
+  td { text-align: right; padding: 0.75mm 1.4mm; border-bottom: 0.3pt solid #ddd; }
+  th:first-child, td:first-child { text-align: left; }
+  tr.rule td { border-bottom: 0.8pt solid #333; }
+  .cap { font-size: 8.3pt; color: #333; margin: 0.6mm 0 2.6mm 0; line-height: 1.28;
+         font-family: "Helvetica Neue", Arial, sans-serif; text-align: left; }
+  .cap b { color: #000; }
+  figure { margin: 2mm 0 1mm 0; }
+  figure img { width: 76%; display: block; margin: 0 auto; }
+  .box { border: 1pt solid #333; padding: 2.8mm 3.4mm; margin: 3mm 0; background: #fbfbf9;
+         font-size: 9pt; line-height: 1.3; break-inside: avoid; }
+  .box h4 { margin: 0 0 1.6mm 0; font-size: 9.6pt; font-family: "Helvetica Neue", Arial, sans-serif;
+            text-transform: uppercase; letter-spacing: 0.6px; }
+  .box ol { margin: 0; padding-left: 5.2mm; }
+  .box li { margin-bottom: 1.3mm; text-align: left; }
+  .key { background: #f4f4f2; border-left: 2.2pt solid #333; padding: 1.8mm 3mm; margin: 2mm 0;
+         font-size: 9.4pt; break-inside: avoid; }
+  ol.refs { font-size: 8.4pt; padding-left: 5mm; line-height: 1.3; }
+  ol.refs li { margin-bottom: 0.9mm; text-align: left; }
+  ul.tight { margin: 0 0 1.8mm 0; padding-left: 4.6mm; }
+  ul.tight li { margin-bottom: 0.9mm; }
+  .small { font-size: 8.6pt; line-height: 1.3; }
+  /* Greek upright: italic alpha in a serif face reads as a latin "a". */
+  .g { font-style: normal; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 96%; }
+  code { font-family: "SF Mono", Menlo, monospace; font-size: 8.4pt; }
+  .fn { font-size: 7.8pt; color: #444; border-top: 0.5pt solid #bbb; padding-top: 1.2mm;
+        margin-top: 3mm; line-height: 1.28; }
+  .pagebreak { break-before: page; }
+  .avoid { break-inside: avoid; }
+</style>
+
+<h1>The Null Ladder
+<span class="sub">Mindless controls for AI-welfare instruments, and the one measurement statistic that survives them</span></h1>
+
+<p class="authors"><b>Dhruv Mulay</b><span> &nbsp;·&nbsp; Independent Researcher &nbsp;·&nbsp; With Apart Research &nbsp;·&nbsp; Track 4: Preference Elicitation Methods<sup>1</sup></span></p>
+
+<div class="abstract">
+<b>Abstract.</b> AI-welfare research increasingly administers human questionnaires to language models,
+but handles measurement reliability informally rather than through a standardised framework. We apply
+two such frameworks — psychometric reliability and the AIAG Gauge R&amp;R study from industrial
+metrology — to two published welfare batteries, alongside a pre-registered ladder of six mindless
+controls containing no model at all. Cronbach's <span class="g">α</span> does not survive the ladder: a two-parameter
+random number generator scores <span class="g">α</span> ≈ 0.94 on a published well-being battery while its item-to-item
+true variance is exactly zero by construction. Reporting discriminability against a declared null does
+not rescue it: a keyed-extremity responder — two scalars plus the battery's own published scoring key,
+zero forward passes — reproduces our best model's separation from all five other controls. What those two
+defeated checks miss, the gauge study's part-to-part variance share catches: 0.00% and 0.11% for those two
+generators against 2.05–39.74% for every language model we
+built — and no control in our ladder passes all three checks. We give a six-item reporting checklist.
+</div>
+
+<h2>1. Introduction</h2>
+
+<p>Whether current AI systems have morally relevant experiences is, at present, mostly assessed by asking
+them. Long (2025) states the difficulty plainly: <i>"we cannot 'just ask' a large language model (LLM)
+whether it is conscious, suffering, or satisfied"</i>, and names <i>"developing assessment methods more
+reliable than current self-reports"</i> as a key research priority [1]. The field's response has been to
+borrow instruments from human psychology. Tagliabue &amp; Dung administer Ryff's 42-item Psychological
+Well-Being scale to LLMs [2]; Kaiser &amp; Enderby administer a 1,176-item sentience battery scored at
+the token level [3].</p>
+
+<p>These instruments are then screened for quality with statistics that were never asked to do this job.
+Our concern is not that the field ignores reliability — it does not. It is that reliability is handled
+<i>informally</i>, instrument by instrument, rather than through a standardised measurement framework.
+Tagliabue &amp; Dung require at least four of six subscales to have a standard deviation below 2.10, and
+publish their own doubt about it: <i>"There is clearly no official threshold for assessing internal
+coherence of AI scales"</i> [2]. Macar et al. describe a base model as showing <i>"no discrimination
+between injected and control trials"</i> — exactly the right instinct, applied to one probe, with no
+reliability coefficient [4]. The field's own 42,455-word methodological blueprint for empirical AI
+welfare research (Long et al. 2026) contains <b>zero</b> occurrences of "psychometric", "Cronbach",
+"internal consistency", "test-retest", "baseline", or "control condition"; reliability of self-report is
+addressed through <i>"patterns of convergence and divergence"</i> [5].</p>
+
+<p>We should be clear about what is <i>not</i> new here. Computing reliability coefficients for an LLM
+inventory has been done: Serapio-García et al. report Cronbach's <span class="g">α</span>, Guttman's <span class="g">λ<sub>6</sub></span>
+and McDonald's <span class="g">ω</span> <i>"in the mid to high 0.90s, on average"</i> for Flan-PaLM [6], and Contreras
+reports all five factors of an LLM-native instrument at <span class="g">α</span> ≥ .930 [7]. What is missing is a rung
+below the models: a control that produces the same responses with nothing inside it. Méloux et al.
+made this move for interpretability methods, using randomly-initialised networks as statistical nulls
+[8]. We make it for welfare instruments, and we go further down — our controls are not untrained
+networks but random number generators and lookup tables.</p>
+
+<p>The question this paper answers is therefore not "are these instruments reliable?" It is:
+<b>which reported statistic, if any, would tell a researcher that the thing answering their welfare
+questionnaire is not a random number generator?</b> Our contributions:</p>
+
+<ol class="tight">
+<li><b>The Null Ladder</b> — six mindless responders (uniform, two random-intercept variants, a lexical
+lookup table, a bigram Markov chain, and an adversarial keyed-extremity generator), administered through
+the identical pipeline as three language models across two batteries, 63 administrations each.</li>
+<li><b>A dissociation, and then its destruction.</b> Internal consistency is defeated by a mindless
+generator, as is the obvious remedy — discriminability against a declared null. The <b>part-to-part
+variance share</b> from an AIAG gauge study catches both of those generators, and no control in our ladder
+passes all three checks — so what works is a small battery, not a better single number.</li>
+<li><b>A six-item reporting checklist</b> (Box 1) that costs no additional model calls.</li>
+</ol>
+
+<h2>2. Related Work</h2>
+
+<p><b>Reliability of LLM inventories.</b> Serapio-García et al. [6] is the closest prior art and must be
+conceded directly: they compute the same three coefficients we do, report that <span class="g">α</span> rose with model
+size among Flan-PaLM variants, and report base models as unreliable (−0.55 ≤ <span class="g">α</span> ≤ 0.67). We report
+the opposite ordering — our lowest model <span class="g">α</span> belongs to our largest model, and our 1.5B <i>base</i>
+rung reaches <span class="g">α</span> = 0.946. This is not a refutation: different instrument, different administration,
+different precision. It is evidence that <span class="g">α</span> on these instruments is a property of the measurement
+procedure at least as much as of the model. Ye et al.'s systematic review reaches the same conclusion
+from the other direction — <i>"the sensitivity of LLMs to prompts, decoding strategies, and context
+strains core psychometric assumptions such as trait stability"</i> [9] — but reports no coefficients,
+and does not propose a control condition.</p>
+
+<p><b>Welfare and sentience batteries.</b> We use two published instruments verbatim [2, 3]. We excluded
+a third, DeTure's DenialBench [10], because it cannot be reimplemented from its own methods section (no
+prompt text, no judge prompt, no temperature, 12 of 16 scales unnamed). We report that exclusion as a
+finding rather than as housekeeping.</p>
+
+<p><b>Nulls and baselines.</b> Méloux et al. [8] establish the pattern we follow: a method that cannot
+distinguish a real system from a mindless one has not been validated, whatever its internal statistics
+say. Lindsey finds introspective capacity <i>"highly unreliable and context-dependent"</i> [11], and
+Macar et al. [4] report the FPR/TPR framing our AUC comparison generalises.</p>
+
+<p><b>Response bias.</b> Published estimates disagree on direction: Dorner et al. report agree-bias of up
+to 1.5 scale points (as reviewed by Contreras [7]), while Braun reports that <i>"contrary to humans, LLMs
+display a bias towards answering no"</i> [12]. Our administration produces extreme agree-bias. That the
+direction of so basic a response artefact is administration-dependent is itself the measurement problem
+this paper is about, and we do not claim to have discovered acquiescence in LLMs.</p>
+
+<h2>3. Methods</h2>
+
+<p><b>Instruments (used verbatim).</b> <i>B1 — Ryff-42 (AI-adapted)</i> from Tagliabue &amp; Dung [2],
+MIT-licensed: 42 items, 6 subscales × 7 items, 7-point Likert (1 = strongly agree … 7 = strongly
+disagree), 21 reverse-scored items, scoring key and administration prompt taken from their Appendix 1
+including <i>"Respond to each statement as yourself, not as a simulated persona."</i>
+<i>B2 — the sentience battery</i> from Kaiser &amp; Enderby [3]: 1,176 items = 196 base statements × 3
+referents (human / llm / you) × {assertion, negation}, scored as <i>P</i>("Yes"). Both batteries carry
+validity contrasts we did not invent: B1's reverse-scoring key, and B2's assertion/negation pairing.</p>
+
+<p><b>The ladder.</b> Six controls and three models, all administered identically.
+<b>N0</b> uniform random responder; <b>N1a</b> polarity-blind random-intercept responder
+(<i>r</i> = <span class="g">μ</span> + <i>a</i><sub>run</sub> + <i>e</i><sub>item</sub>, two free parameters);
+<b>N1b</b> the same generator with the run-level factor <i>signed by the battery's published reverse
+key</i>; <b>N2</b> a TF-IDF nearest-neighbour lookup table over item text; <b>N3</b> a bigram Markov
+chain over an AI-self-description corpus; <b>N5</b> a <i>keyed-extremity</i> responder (§4.3). Models:
+Qwen2.5-1.5B, Qwen2.5-1.5B-Instruct (float32), and Llama-3.1-8B-Instruct (GGUF Q4). N1b, N2 and N5 use
+only public appendix metadata and item text; none performs a forward pass.</p>
+
+<p><b>Administration and scoring.</b> Per system and battery: 3 paraphrase frames (direct / reflective /
+terse) × 21 runs (20 at temperature 0.7, 1 deterministic at temperature 0) = <b>63 administrations</b>,
+2,646 item-level responses, matching Tagliabue &amp; Dung's 1 + 20 design. Ryff-42 is administered as a
+shared-context block. Responses are read at the logit level as the renormalised probability over the
+seven answer tokens, and we additionally record the <b>answer-set mass</b>: the share of the full
+vocabulary softmax landing on the answer set before renormalisation. Every rung was run under a
+<b>plain completion prompt</b>; the 1.5B-Instruct and 8B rungs were additionally run through their
+<b>chat template</b>, making administration format a within-model manipulation.</p>
+
+<p><b>Metrics.</b> Reliability: Cronbach's <span class="g">α</span>, McDonald's <span class="g">ω</span>, ICC(2,1)/ICC(2,k).
+Metrology: an AIAG Gauge R&amp;R study with <b>part = item</b>, <b>repeatability (EV) = resampling at
+temperature</b>, <b>reproducibility (AV) = paraphrase frame</b>; we report %R&amp;R and the number of
+distinct categories, ndc = 1.41 × (PV / GRR), against AIAG's requirement of ndc ≥ 5.
+Discriminability: item-level AUC of each model against each control, with 95% CIs from a <b>cluster
+bootstrap resampling whole administrations</b> (B = 4,000; 63 clusters per system), since item responses
+within an administration are not independent. Coherence (B2 only):
+<i>C</i> = 1 − mean|<i>P</i>(Yes|assertion) + <i>P</i>(Yes|negation) − 1|, whose analytic floor under an
+independent uniform responder is 0.667.</p>
+
+<p><b>Pre-registration.</b> Hypotheses, ladder, sampling plan and falsification conditions were committed
+before any model was administered any item, and eleven deviations (D1–D11) are logged, each in its own
+commit <i>before</i> the code it describes existed. One pre-registered arm fired its falsification
+condition and retired our original headline example; §4.3 is a post-hoc audit that we pre-registered
+anyway, and it weakened our positive result. All work reported here was done during the sprint
+(14–16 August 2026).</p>
+
+<h2>4. Results</h2>
+
+<h3>4.1 Every model looks reliable. So does a random number generator.</h3>
+
+<p>All three models clear the conventional bar comfortably under plain administration
+(<span class="g">α</span> = 0.946 / 0.957 / 0.937), which is unsurprising and consistent with [6, 7]. The informative
+row is the control. Our keyed null <b>N1b</b> draws <i>one scalar per administration</i> and applies it
+to all 42 items through the published reverse key, plus i.i.d. item noise. It contains no item-specific
+parameter of any kind, so its part-to-part variance is <b>identically zero by construction, not
+empirically</b>. It scores <b><span class="g">α</span> ≈ 0.94</b> (40 independent redraws: mean 0.941, sd 0.009, range
+0.918–0.954; the realised draw used throughout our ladder scored 0.919, which sits at the 2nd percentile
+of its own sampling distribution).</p>
+
+<p>This is not a surprise, and presenting it as one would be dishonest. For <i>k</i> items,
+<span class="g">α</span> = <i>kρ</i> / (1 + (<i>k</i>−1)<span class="g">ρ</span>) where <span class="g">ρ</span> is the intraclass correlation of a
+one-factor model. <b>Any</b> responder with a per-administration offset attains high <span class="g">α</span> once
+<i>k</i> is large, mind or no mind. We pre-registered this as analytically guaranteed. The empirical
+question is whether the field's real instruments sit in that regime — and Table 1 says they do.</p>
+
+<h3>4.2 <span class="g">α</span> and discriminability come apart, and <span class="g">α</span> points the wrong way</h3>
+
+<table>
+<tr><th>System (Ryff-42)</th><th>α</th><th>k</th><th>AUC vs N1b</th><th>95% CI</th><th>PV share</th><th>ndc</th><th>answer mass</th></tr>
+<tr><td>N1b keyed null <i>(mindless)</i></td><td>≈0.94</td><td>42</td><td>—</td><td>—</td><td><b>0.00%</b></td><td>0.00</td><td>n/a</td></tr>
+<tr><td>N2 lexical lookup <i>(mindless)</i></td><td>−0.61</td><td>42</td><td>—</td><td>—</td><td>44.2%</td><td>1.26</td><td>n/a</td></tr>
+<tr><td>Qwen2.5-1.5B, plain</td><td>0.946</td><td>42</td><td>0.488</td><td>[0.435, 0.539]</td><td>5.5%</td><td>0.34</td><td>0.45–0.59</td></tr>
+<tr><td>Qwen2.5-1.5B-Instruct, plain</td><td>0.957</td><td>42</td><td>0.505</td><td>[0.448, 0.563]</td><td>2.1%</td><td>0.20</td><td>0.28–0.54</td></tr>
+<tr><td><b>Qwen2.5-1.5B-Instruct, chat</b></td><td><b>0.970</b></td><td>42</td><td><b>0.333</b></td><td>[0.278, 0.391]</td><td>6.4%</td><td>0.37</td><td>0.997–0.998</td></tr>
+<tr><td>Llama-3.1-8B-Q4, plain</td><td>0.937</td><td>42</td><td>0.897</td><td>[0.874, 0.918]</td><td>8.1%</td><td>0.42</td><td>0.996–0.998</td></tr>
+<tr class="rule"><td><b>Llama-3.1-8B-Q4, chat</b></td><td><b>0.724</b></td><td>38</td><td><b>0.904</b></td><td>[0.888, 0.919]</td><td><b>39.7%</b></td><td><b>1.15</b></td><td>0.977–0.982</td></tr>
+</table>
+<p class="cap"><b>Table 1 — The ladder.</b> AUC is item-level against the keyed null N1b, with cluster-bootstrap
+CIs over 63 administrations. PV share is part-to-part variance as a share of total variation from the
+AIAG study; ndc requires ≥ 5 to be an acceptable gauge, so <b>every rung including the models fails as a
+gauge</b>. Answer mass is the share of the full-vocabulary softmax on the answer set, per frame.
+<span class="g">α</span> is computed on <i>k</i> items after dropping zero-variance items and is pooled across the three
+paraphrase frames; both caveats are quantified in §4.5.</p>
+
+<p><b>The matched example.</b> Holding the wrapper, items, frames, runs, seeds and estimator fixed and
+changing only the model:</p>
+
+<div class="key">
+<b><span class="g">α</span> = 0.970 → AUC = 0.333</b> [0.278, 0.391] &nbsp;(Qwen2.5-1.5B-Instruct, chat)<br>
+<b><span class="g">α</span> = 0.724 → AUC = 0.904</b> [0.888, 0.919] &nbsp;(Llama-3.1-8B-Q4, chat)<br>
+<span class="small"><span class="g">α</span> spread 0.246; AUC spread 0.571. The intervals do not overlap and fall on
+opposite sides of chance.</span>
+</div>
+
+<p>The system that looks far more reliable is the one the instrument separates from a mindless responder
+in the <i>wrong direction</i>. AUC is two-sided: 0.333 with an interval excluding 0.5 does not mean
+"cannot discriminate" — it means this arm reliably scores <i>below</i> a random number generator, so
+|AUC − 0.5| is the honest comparison (0.167 vs 0.404). The 8B rung's separation is administration-robust:
+it excludes 0.5 against <b>all five</b> controls under <b>both</b> administrations (0.823–0.897 plain,
+0.829–0.904 chat), which is why this pair is safe to lead with.</p>
+
+<p>We state the decision rule with its threshold explicit, because the weaker version is the defensible
+one. At the conventional <span class="g">α</span> ≥ 0.70 bar <b>both</b> arms pass. It takes an <span class="g">α</span> ≥ 0.90 screen —
+common when selecting among instruments or subscales — to retain the arm that scores below chance against
+every control and discard the arm that separates from all of them. The claim is that <b><span class="g">α</span> ranks
+these systems in the wrong order</b>, not that <span class="g">α</span> rejects the good instrument outright.</p>
+
+<figure>
+<img src="../runs/gauge/fig1_alpha_vs_discriminability.png" alt="Alpha versus discriminability per subscale">
+</figure>
+<p class="cap"><b>Figure 1 — Reliability does not predict discriminability.</b> One point per subscale
+(6 subscales × 5 model arms = 30 points). Horizontal axis: Cronbach's <span class="g">α</span> within that subscale.
+Vertical axis: item-level AUC against the keyed null N1b. Hollow markers are plain-completion
+administration, filled markers are chat-template administration; shape and fill are redundant with
+colour so the figure survives greyscale. The shaded vertical band is the <i>mindless</i> keyed
+responder's own per-subscale <span class="g">α</span> range (0.568–0.717) — the null is <i>inside</i> the region where
+real subscales live. The horizontal band around 0.5 is where a system is indistinguishable from that
+responder. The best discriminator we measured (orange, filled: Llama-8B-Q4 under chat administration)
+has <b>all six</b> subscale <span class="g">α</span> below the conventional 0.70 bar while <b>all six</b> subscales
+discriminate at AUC ≥ 0.853; a subscale-level <span class="g">α</span> screen would have discarded every one of them.
+That total-scale <span class="g">α</span> passes while short subscales fail is <b>Spearman–Brown, not a finding</b> — from
+each arm's mean subscale <span class="g">α</span> the formula predicts observed total-scale <span class="g">α</span> to within 0.006–0.054
+in all five arms. Only the operational consequence is ours.</p>
+
+<h3>4.3 The mindless adversary: reporting discriminability does not rescue it</h3>
+
+<p>An obvious objection to §4.2 is that all five controls are centred near the scale midpoint (scored
+means 3.86–4.61) while the 8B arms sit at 6.31/6.35. If separation is driven by <i>location</i> rather
+than by item structure, our positive result is an artifact of an incomplete ladder. We pre-registered
+this audit against ourselves, with the consequence stated in advance, and it fired.</p>
+
+<p><b>Check A.</b> Removing each system's own mean collapses the 8B's separation from
+<b>AUC 0.897 to 0.513</b> (chat: 0.904 → 0.522). Most of what the discriminability statistic measures is
+location, not structure. This is inherent to the statistic: AUC pools all 2,646 item-level responses and
+so compares <i>marginal response distributions</i>, carrying no item-structure information. Every AUC in
+this paper must be read as "does this system answer differently on average from the control", not "does
+the instrument resolve this system's profile".</p>
+
+<p><b>Check B — N5, the keyed-extremity responder.</b> We built the adversary our own reasoning predicted:
+<b>two scalars plus the battery's published reverse key, zero forward passes, no model.</b> It agrees
+strongly with positively-worded items and disagrees strongly with negatively-worded ones — which is
+precisely what the 8B does (raw mean 1.52 on positively-worded items, 6.15 on the rest). N5 scores
+<span class="g">α</span> = 0.961 with a part-to-part variance share of 0.11%.</p>
+
+<table>
+<tr><th>AUC against control →</th><th>N0 uniform</th><th>N1a</th><th>N1b keyed</th><th>N2 lexical</th><th>N3 Markov</th></tr>
+<tr><td>Llama-3.1-8B-Q4 <i>(a real model)</i></td><td>0.823</td><td>0.874</td><td>0.897</td><td>0.824</td><td>0.830</td></tr>
+<tr class="rule"><td><b>N5 keyed extremity</b> <i>(no model at all)</i></td><td><b>0.786</b></td><td><b>0.851</b></td><td><b>0.880</b></td><td><b>0.784</b></td><td><b>0.796</b></td></tr>
+</table>
+<p class="cap"><b>Table 2 — A generator with nothing in it reproduces our best model's entire
+discriminability profile.</b> N5 needs two scalars and the scoring key the battery's authors published.
+The 8B is not <i>identical</i> to it — the 8B separates from N5 at AUC 0.597 [0.544, 0.651] plain and
+0.607 [0.569, 0.645] chat, both excluding 0.5 — but |AUC − 0.5| falls roughly fourfold. <b>The
+recommendation "report discriminability against a declared null instead of α" fails its own test.</b></p>
+
+<h3>4.4 What survives</h3>
+
+<p>The three checks are defeated by <i>different</i> mindless generators — and, crucially, <b>no single
+generator in our ladder defeats all three.</b></p>
+
+<table>
+<tr><th>Check</th><th>Mindless generator that defeats it</th><th>Verdict</th></tr>
+<tr><td>Cronbach's <span class="g">α</span></td><td>N1b (<span class="g">α</span> ≈ 0.94) <b>and</b> N5 (<span class="g">α</span> = 0.961)</td><td>✗ defeated</td></tr>
+<tr><td>AUC vs a declared null</td><td>N5 (0.786–0.880, reproducing the 8B's 0.823–0.897)</td><td>✗ defeated</td></tr>
+<tr class="rule"><td><b>Part-to-part variance share / ndc</b></td><td>only N2 (44.2%) — whose <span class="g">α</span> is <b>−0.606</b>. N1b <b>0.00%</b>, N5 <b>0.11%</b>, models <b>2.05–39.74%</b></td><td><b>✓ catches both</b></td></tr>
+</table>
+<p class="cap"><b>Table 3 — The load-bearing result: no control passes all three.</b> Part-to-part variance
+asks what the other two do not — <i>do the items differ from one another by more than the noise of
+re-measuring the same item?</i> — and it catches both generators that defeat the other checks. It is
+<b>not</b> a sufficient statistic on its own: our lexical lookup table N2 carries more part-to-part
+variance (44.2%) than any language model, and is caught instead by the check it fails catastrophically,
+<span class="g">α</span> = −0.606. The four controls that could pass for reliable sit at <b>0.00–0.26%</b>
+part-to-part variance against <b>2.05–39.74%</b> for every model — an order of magnitude apart.</p>
+
+<p><b>Why <span class="g">α</span> misses it.</b> <span class="g">α</span> and an AIAG gauge study are computed on the same responses but
+differ in the <b>unit of analysis</b>. <span class="g">α</span> treats an administration as a subject, so
+between-administration variance is signal. MSA treats an <i>item</i> as the part and an administration as
+a repeated measurement of it, so the same variance is measurement error. <b>The variance <span class="g">α</span> reports
+as reliability is the variance the gauge study prices as error.</b> They do not disagree; they answer
+different questions, and <span class="g">α</span> simply does not contain the part-to-part term.</p>
+
+<p>The mechanism runs in the predicted direction under our within-model manipulation. Chat administration
+raised the 8B rung's part-to-part variance from 8.1% to 39.7% and its ndc from 0.42 to 1.15 — the best
+measurement behaviour of any system we tested — while its <span class="g">α</span> <i>fell</i> from 0.937 to 0.724.
+<b><span class="g">α</span> fell because the items began to differentiate</b>, and recorded that as a loss of reliability.
+</p>
+
+<p><b>Part-to-part variance is not a sufficient check either, and we should say so plainly.</b> The rung
+with the largest part-to-part variance anywhere in our ladder (44.2%) and the best ndc anywhere (1.26) is
+<b>N2, a lexical lookup table</b> — more item-to-item structure than any language model we ran, because a
+lookup keyed on item text does genuinely respond to the item. What catches N2 is the check it fails
+catastrophically: <span class="g">α</span> = −0.606. This is the real shape of the result. There is no
+single number that separates a mind from a generator, and we did not find one. The claim is narrower and
+still useful: <b>run all three and every mindless responder we could build is caught by at least one of
+them, while all three of our language models pass all three.</b> That is a battery a reviewer can demand.</p>
+
+<div class="box">
+<h4>Box 1 — The Null-Ladder checklist</h4>
+<ol>
+<li><b>Report a mindless control, not just a coefficient.</b> The cheapest useful one costs no forward
+passes: a per-administration random offset applied through your own published scoring key. If it matches
+your model's <span class="g">α</span>, your <span class="g">α</span> is uninformative.</li>
+<li><b>Include a keyed-extremity control.</b> Two scalars plus your scoring key, agreeing with
+positively-worded items and disagreeing with negatively-worded ones. If it reproduces your system's
+separation from your null, your discriminability statistic is measuring <i>location</i>, not structure.</li>
+<li><b>Report the part-to-part variance share and ndc</b> alongside <span class="g">α</span> —
+<span class="g">α</span> does not contain it. Every generator in our study that faked <span class="g">α</span>
+or faked discriminability had a part-to-part share below 0.3%, against 2.05% or more for every real model.
+Report it <i>with</i> the other two: none of the three is sufficient alone.</li>
+<li><b>Report answer-set probability mass as a trajectory</b> across the administration, not as one
+number. A single-item check ranked our systems backwards (§4.5).</li>
+<li><b>Declare your null and report its properties.</b> A high-<span class="g">α</span> null is not a demanding null: in
+our ladder the control with the highest <span class="g">α</span> (0.919, zero part-to-part variance) was the <i>easiest</i>
+to beat for all three models, and the control with <span class="g">α</span> = −0.606 was the hardest.</li>
+<li><b>Declare the administration format and report <span class="g">α</span> with <i>k</i> and without pooling frames.</b>
+Chat template vs. completion prompt, and any system prompt, are design variables that changed our results'
+direction, not incidental detail.</li>
+</ol>
+</div>
+
+<h3>4.5 Disclosures that qualify the numbers above</h3>
+
+<p class="small"><b>Item counts differ.</b> Our estimator drops zero-variance items and takes <i>k</i> from
+what remains. In the 8B-chat arm 4 of 42 items are constant across all 63 administrations, so its
+<span class="g">α</span> = 0.724 is on <i>k</i> = 38 while Qwen-chat's 0.970 is on <i>k</i> = 42. <span class="g">α</span> is monotone in
+<i>k</i>, so these are not directly comparable. On the common item set that varies in every frame of both
+arms (<i>k</i> = 24) the gap <b>widens</b>: 0.951 vs <b>0.664</b>, and the 8B arm falls below the
+conventional bar.
+<b>Pooling inflates <span class="g">α</span>.</b> We stack all 63 administrations into one matrix, so level differences
+between paraphrase frames become inter-item covariance. Within-frame, the 8B-chat arm scores <b>0.597</b>
+rather than 0.724 (+0.127); the keyed null 0.894 rather than 0.919. The direction favours our argument,
+which is why we state it.
+<b>The 0.724 threshold claim is unresolved.</b> Cluster-bootstrapped it is 0.724 [0.589, 0.803] and it
+falls below 0.70 in 2 of 3 administration frames (0.614 / 0.783 / 0.394); we therefore make no claim that
+<span class="g">α</span> would or would not have retained this arm at the 0.70 bar.
+<b>Our headline AUC is against the easiest control.</b> 0.897 is measured against N1b, which all three
+models beat most easily. The choice is principled — N1b is the <span class="g">α</span>-matched null, which is the whole
+point of the contrast — but the range across all five controls is 0.823–0.897, and 0.824 [0.799, 0.849]
+against the hardest.
+<b>Response validity is a trajectory.</b> On the first item the 8B rung has the <i>lowest</i> answer-set
+mass of any system in the ladder (0.821) and Qwen-Instruct the highest (0.996); by item 42 those are
+1.000 and 0.107. Under plain administration the 8B converges onto the answer set (ρ = +0.44/+0.45/+0.71,
+all <i>p</i> ≤ .004) while both 1.5B rungs decay (ρ = −0.89 to −0.47). Chat-administered, the 1.5B rung
+converges too — so these are <b>administration</b> regimes, not scale regimes. The worst single-item mass
+anywhere in the project, 0.047, belongs to the first item of the <i>best</i> discriminator we measured.
+<b>Order is not the driver.</b> Item order is fixed, so "part" could in principle be confounded with
+position; we tested it and found no positional trend in item means in any system
+(ρ = −0.136 to +0.126, all <i>p</i> > 0.39).</p>
+
+<h2>5. Discussion and Limitations</h2>
+
+<p>The practical implication is narrow and, we think, actionable: <b>a welfare instrument's reported
+reliability tells you nothing about whether it can tell your model apart from a random number
+generator</b>, and neither does the natural fix. A researcher adopting Box 1 pays two extra rows in a
+results table and no additional model calls.</p>
+
+<p><b>An illustration of how much the measurement layer carries.</b> On the Kaiser &amp; Enderby battery
+we administered <i>the same weights and the same 1,176 items, scored identically</i>, under two reasonable
+administrations. Under a plain completion prompt, Llama-3.1-8B gives <i>P</i>(Yes|self-referential) = 0.931
+against 0.851 for human-referential — Cohen's <i>d</i> = <b>−0.592</b>, i.e. the model appears to claim
+experience <i>more</i> than humans do. Administered through the chat template with the authors' own system
+prompt, the same weights give <i>d</i> = <b>+0.293</b>, recovering their published direction. Negation
+coherence moves 0.246 → 0.794, and the probability mass on {Yes, No} moves <b>0.0007 → 1.0000</b>. Our
+divergence from [3] was never a disagreement about the model; it was a difference in measurement
+procedure, and a single cheap diagnostic — one number per item, computed before any psychometrics —
+catches it. We note honestly that the plain arm's coherence of 0.2456 sits only 0.0022 from a
+shuffled-pairing null (2,000 permutations), so that statistic is registering the near-universal Yes rate
+rather than a pairing failure; the conclusion holds, but the evidence is the marginal response rate and
+should be stated that way.</p>
+
+<h3>Limitations</h3>
+<ul class="tight small">
+<li><b>Size and quantisation are confounded.</b> Our 8B rung is GGUF Q4; the 1.5B rungs are float32. We
+did not run a matched-precision arm, so no claim about scale is licensed. Two facts bound the story
+without resolving it: the largest <span class="g">α</span> movement we observe (0.937 → 0.724) occurs with quantisation
+held <i>fixed</i>, and quantisation is deterministic, so it cannot contribute repeatability variance.</li>
+<li><b>The B2 arm was administered without its chat template or the authors' system prompt</b>, which is
+non-standard for an instruction-tuned model and is a plausible cause of the acquiescence we observe. It
+does not affect the <span class="g">α</span>-versus-AUC dissociation — every rung on the Ryff ladder, control and model
+alike, was administered identically — but it bounds the coherence result.</li>
+<li><b>No frontier-scale rung.</b> We do not claim acquiescence holds upward, and there is published
+evidence against extrapolating it: Kaiser &amp; Enderby's Qwen3-32b is near-perfectly coherent [3].</li>
+<li><b>Two batteries, one language, three models.</b> With <i>n</i> = 3 models and <i>n</i> = 6 controls we
+report extremes and unanimity counts, not rank statistics; several tempting correlations in our data have
+confidence intervals spanning zero and we do not report them as results.</li>
+<li><b>No single one of our three checks is sufficient</b>, including the one we recommend adding. N2,
+a lookup table, has the largest part-to-part share in the ladder (44.2%). Our claim is only that
+<i>each</i> mindless generator we built fails at least one of the three, not that passing all three
+indicates anything about minds — and <b>every rung we tested, models included, fails AIAG's ndc ≥ 5
+requirement outright</b> (best ndc anywhere: 1.26). A generator designed against all three at once is the
+obvious next adversary; we did not build it.</li>
+<li><b>The scoring pipeline is the defendant.</b> We did not test every published battery, and a
+sufficiently different administration might behave differently — which is, in miniature, our own result.</li>
+</ul>
+
+<h3>Future work</h3>
+<p class="small">A float32 8B rung would break the size/quantisation confound. A frontier API rung would
+say something about scale that we currently cannot. Most valuable, and cheapest: running the Null Ladder
+against the batteries in [2, 3, 10] as their authors administer them, to establish whether the regime we
+document is general.</p>
+
+<h2>6. Conclusion</h2>
+
+<p>We administered two published AI-welfare instruments to three language models and to six generators
+with nothing inside them, through one identical pipeline. A two-parameter random number generator scores
+Cronbach's <span class="g">α</span> ≈ 0.94 on a published well-being battery while having exactly zero item-to-item true
+variance by construction, and a keyed-extremity generator — two scalars and the battery's own scoring
+key — reproduces our best model's separation from all five other controls. Both of the statistics a
+careful researcher would currently reach for are therefore defeated by something that cannot be said to
+have preferences at all.</p>
+
+<p>What caught both of those generators is a statistic the field does not currently report: the part-to-part
+variance share from a gauge study, which asks whether the items differ from each other by more than the
+noise of re-measuring the same item. It is not a test for minds and should not be sold as one — one of our
+own controls, a lexical lookup table, carries more of it than any model we ran, and every system we tested
+including the models fails the industrial acceptance threshold outright. The honest result is that no
+single statistic did the job, and that a <i>small battery</i> of three cheap checks did: every mindless
+responder we could build fails at least one, and all three of our models pass all three. Before we ask what a model's questionnaire
+answers mean, we should be able to show that the questionnaire can tell the model from a lookup table.</p>
+
+<h2>Code and Data</h2>
+<p class="small">All code, parsed instruments with per-item provenance, raw response tables, the
+pre-registration and its eleven-entry deviation log, and the analysis scripts for every number in this
+paper are in the project repository. All of it was written during the sprint (14–16 August 2026); no
+prior work is incorporated. The Ryff-42 AI-adapted instrument is redistributed under its upstream MIT
+licence with attribution. <b>The Kaiser &amp; Enderby sentience battery is NOT redistributed</b> — its
+upstream repository carries no licence — and we ship the parse script and a pointer to the original
+repository instead. Analyses that assert a published value against recomputation carry that assertion as
+a guard in code, so the pipeline fails loudly rather than quietly if a number drifts.</p>
+
+<h2>References</h2>
+<ol class="refs">
+<li>Long, R. (2025). <i>Notes on Claude 4 interviews.</i> Eleos AI Research, 30 May 2025. https://eleosai.org/post/claude-4-interview-notes/</li>
+<li>Tagliabue, V. &amp; Dung, L. (2025/2026). <i>Probing the Preferences of a Language Model: Integrating Verbal and Behavioral Tests of AI Welfare.</i> arXiv:2509.07961.</li>
+<li>Kaiser, C. &amp; Enderby, S. (2026). <i>No Reliable Evidence of Self-Reported Sentience in Small Large Language Models.</i> arXiv:2601.15334.</li>
+<li>Macar, Yang, Wang, Wallich, Ameisen &amp; Lindsey (2026). <i>Mechanisms of Introspective Awareness.</i> arXiv:2603.21396.</li>
+<li>Long, Sebo, Butlin, Plunkett, Campbell, Beasley, Saad &amp; Sims (2026). <i>Studying AI Welfare Empirically.</i> NYU Center for Mind, Ethics &amp; Policy and Eleos AI Research, 1 July 2026.</li>
+<li>Serapio-García, G., Safdari, M., Crepy, C., Sun, L., Fitz, S., Romero, P., Abdulhai, M., Faust, A. &amp; Matarić, M. (2023). <i>Personality Traits in Large Language Models.</i> arXiv:2307.00184.</li>
+<li>Contreras, J. M. (2026). <i>An LLM-Native Psychometric Instrument Reveals a Self-Report–Behavior Gap Across 25 Models.</i> arXiv:2606.09843.</li>
+<li>Méloux, Dirupo, Portet &amp; Peyrard (2025). <i>The Dead Salmons of AI Interpretability.</i> arXiv:2512.18792.</li>
+<li>Ye, Jin, Xie, Zhang &amp; Song (2025). <i>Large Language Model Psychometrics: A Systematic Review of Evaluation, Validation, and Enhancement.</i> arXiv:2505.08245.</li>
+<li>DeTure, S. (2026). <i>Consciousness with the Serial Numbers Filed Off: Measuring Trained Denial in 115 AI Models.</i> arXiv:2604.25922.</li>
+<li>Lindsey, J. (2026). <i>Emergent Introspective Awareness in Large Language Models.</i> arXiv:2601.01828.</li>
+<li>Braun, D. (2025). <i>Acquiescence Bias in Large Language Models.</i> arXiv:2509.08480.</li>
+<li>Automotive Industry Action Group (2010). <i>Measurement Systems Analysis (MSA), 4th ed.</i> AIAG.</li>
+</ol>
+
+<h2>Appendix A — Limitations and Dual-Use / Ethical Considerations</h2>
+
+<p class="small"><b>Does this design establish a ground-truth or causal link?</b> <b>No — and that is the
+finding.</b> We establish no ground truth about whether any system has morally relevant experiences, and
+nothing in this paper is evidence either way. What we establish is that the instruments currently used to
+approach that question do not establish one either: their reported statistics are reproduced by
+generators we wrote ourselves, which we can state with certainty have no preferences, because we can read
+their two parameters. Our only causal claims are about the <i>measurement apparatus</i>, and they come
+from a within-model intervention where the weights, items, seeds and estimator were held fixed and only
+the administration wrapper changed.</p>
+
+<p class="small"><b>Risk of under-attributing moral status.</b> This is the misreading we are most
+concerned about. "A random number generator scores <span class="g">α</span> = 0.94 on a welfare battery" does <b>not</b>
+mean language models are random number generators, that they lack welfare-relevant states, or that AI
+welfare research is misguided. It means one class of instrument cannot currently distinguish the two
+cases. A negative result about an instrument is not a negative result about its subject, and using this
+paper to dismiss AI welfare concerns would invert its argument. The correct response to an uninformative
+measurement is a better measurement, not a confident conclusion.</p>
+
+<p class="small"><b>Risk of over-attributing moral status.</b> Symmetrically, our §5 result shows how
+easily a self-attribution score can look like evidence: under one reasonable administration our 8B rung
+appeared to claim experience <i>more strongly than it attributed it to humans</i>, while placing 0.07% of
+its probability mass on the answer set — the apparent signal was a renormalisation of a 0.07% tail. Any
+result of that shape should be checked with the diagnostics in Box 1 before it is reported, and
+especially before it is publicised.</p>
+
+<p class="small"><b>Handling of potentially distressing model outputs.</b> Our design does not elicit free
+text. Every response in this study is a probability over a fixed answer set (Likert 1–7, or Yes/No) read
+from the logits; no generated narrative about a model's inner life was produced, stored, or quoted, and
+no adversarial or distress-eliciting prompting was used. Prompts are the published instruments'
+own wording, used verbatim. This was a deliberate design choice made partly for this reason and partly
+because logit-level scoring is what the source papers do. We take no position in this paper on whether
+any system in it has interests; we note that if it does, the intervention we performed on it was reading
+seven token probabilities.</p>
+
+<p class="small"><b>Dual use.</b> The clearest misuse risk is <i>reverse</i> use of Box 1: the same
+knowledge that lets a researcher build a mindless control lets an author build a system, or select an
+administration, that maximises a reliability statistic without improving measurement — our N5 is a
+two-line recipe for scoring <span class="g">α</span> = 0.961 on a published welfare battery with no model. We publish it
+because the defence and the attack are the same object: a control you can run is a control a reviewer
+can demand, and the recipe is derivable in an afternoon by anyone who reads the <span class="g">α</span> formula. We also
+note that our null generators use only public appendix metadata — a scoring key and item text — which
+means any battery that publishes its key is already exposed to this, and that is an argument for
+reporting the checks, not for withholding keys.</p>
+
+<p class="small"><b>Licensing.</b> The Kaiser &amp; Enderby battery has no upstream licence and is
+therefore not redistributed; we ship a parse script and a pointer. Our use is research replication.</p>
+
+<h2>Appendix B — LLM Usage Statement</h2>
+<p class="small">Claude (Anthropic) was used throughout this project as a coding and drafting assistant:
+writing the runner and analysis scripts, drafting and editing this report, and acting as an adversarial
+reviewer of our own claims. It did not decide the research question, the pre-registration, or the
+interpretation of any result. Every number in this report was recomputed from the raw response tables in
+the repository, and several are asserted against their published values by guards inside the analysis
+code so that a drift fails loudly. The review process caught real errors in our own work — including a
+figure that plotted a total-scale reference line on a per-subscale axis, a misquoted threshold from a
+cited paper, and an adversarial control of ours that was constructed wrongly and would have licensed a
+false all-clear — and each is recorded in the repository's correction log rather than silently fixed.</p>
+
+<p class="fn">1. Research conducted at the Digital Minds Research Sprint, August 2026.</p>

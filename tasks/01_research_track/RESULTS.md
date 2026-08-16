@@ -977,3 +977,48 @@ Spearman(item position, item mean scored):
 principle and remains a stated limitation — but it does not express itself in the quantity the gauge
 study partitions. **D10's load-bearing claim — that part-to-part variance is the check no mindless
 generator fakes — survives this test.**
+
+---
+
+# CORRECTION C1 — 2026-08-16 22:25 Berlin. Found during the S4 pre-submission check.
+
+**The D10 summary row overstated what part-to-part variance does, in two ways.** It read:
+
+> | **Part-to-part variance / ndc** | **nothing in the ladder** — N5 0.11%, N1b 0.00%, models 8.07–39.74% | **✓** |
+
+**Error 1 — the model range is wrong.** Recomputed from `metrics_variance_shares_all.csv`, the five
+model arms are **39.737 / 8.070 / 6.417 / 5.512 / 2.050%**. The range is **2.05–39.74%**, not
+8.07–39.74%. 8.07% is the 8B *plain* arm, not the minimum. The claim survives — 2.05% is still ~19×
+N5's 0.11% and infinitely above N1b's 0.00% — but the printed number was not the range it claimed.
+
+**Error 2, and the material one — "nothing in the ladder" is false.** `N2_lexical_lookup` has
+**pv_share = 44.204%**, *more than any language model we ran*, and it is a mindless generator. So
+part-to-part variance is **not** a statistic that "no mindless generator passes."
+
+**Verified, not assumed.** N5's α recomputed from `responses_n5_keyed_extremity.csv` = **0.9609**;
+`M.gauge_rr` on the same file returns **PV_part/TV = 0.1126%**, **ndc = 0.0473**. Both match the
+published 0.961 / 0.11% / 0.05. The convention was also checked: `gauge_rr.csv` stores EV/AV/GRR/PV/TV
+as **variances** (`pct_RR = 100·√(GRR/TV)`), and both `analyze_variance_shares.py` and
+`analyze_d10.py` line 73 compute the share as `100·PV/TV`. **Same convention on both sides — there is
+no unit mismatch here.**
+
+**The corrected structure of the result, which is what the paper now says:**
+
+| Group | pv_share | α |
+|---|---:|---:|
+| Controls that could pass for reliable — N1b, N0, N1a, N3 | **0.00 – 0.26%** | 0.919 / 0.058 / −0.715 / −1.621 |
+| N5 keyed extremity (defeats α *and* AUC) | **0.11%** | 0.961 |
+| **Every language model** | **2.05 – 39.74%** | 0.724 – 0.970 |
+| N2 lexical lookup (the exception) | **44.20%** | **−0.606** |
+
+**Licensed replacement claim:** *No single one of the three checks is sufficient, and no control in our
+ladder passes all three. The two generators that defeat α (N1b) and AUC (N5) sit at 0.00% and 0.11%
+part-to-part variance against 2.05–39.74% for every model — an order of magnitude apart. The one control
+that does carry large part-to-part variance, N2, is caught by the check it fails catastrophically
+(α = −0.606). Every mindless responder we built fails at least one of the three; all three models pass
+all three.*
+
+**Forbidden from now on:** "part-to-part variance is the one number no mindless generator can fake";
+"nothing in the ladder defeats it"; and the range "models 8.07–39.74%". This correction is a genuine
+weakening of the single-statistic claim and a strengthening of the battery claim, and the paper states
+it in those terms.

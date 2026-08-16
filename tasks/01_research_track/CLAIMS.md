@@ -459,16 +459,31 @@ mean **1.52** vs **6.15**).
 |---|---|---|
 | Cronbach's α | N1b (**0.919**) and N5 (**0.961**) | ✗ defeated |
 | AUC vs a declared null | N5 — reproduces the 8B's profile (0.786–0.880 vs 0.823–0.897) | ✗ defeated |
-| **Part-to-part variance / ndc** | **none in our ladder**: N5 **0.11%**, N1b **0.00%**, models **8.07–39.74%** | **✓ survives** |
+| **Part-to-part variance / ndc** | only **N2** (44.2%) — but its α is **−0.606**. N1b **0.00%**, N5 **0.11%**, models **2.05–39.74%** | **✓ catches both** |
+
+> **[CORRECTED 2026-08-16 22:25 by the S4 pre-submission check — `RESULTS.md` CORRECTION C1.]**
+> This row read *"**none in our ladder**: N5 0.11%, N1b 0.00%, models 8.07–39.74%"*. **Both halves were
+> wrong.** The model range is **2.05–39.74%** (8.07% is the 8B *plain* arm, not the minimum), and
+> **N2_lexical_lookup carries 44.204% part-to-part variance — more than any language model we ran** —
+> so part-to-part variance is emphatically *not* a statistic no mindless generator passes. §4c of this
+> file already said so; this row contradicted it. **The claim is now the battery claim: no control in
+> our ladder passes all three checks.**
 
 **Licensed claims:**
 > *Reporting discriminability against a declared null does not rescue the situation: a two-parameter
 > keyed responder with no item-specific parameter reproduces our best model's separation from all
 > five controls. The recommendation "report discriminability instead of α" fails its own test.*
 
-> *Of the three checks we applied, only the part-to-part variance share distinguishes every language
+> **[REPLACED 2026-08-16 by CORRECTION C1 — the sentence below is FORBIDDEN.]**
+> ~~*Of the three checks we applied, only the part-to-part variance share distinguishes every language
 > model from every mindless generator in our ladder. It is the one number none of our controls can
-> fake.*
+> fake.*~~ **N2 falsifies it (44.2%, above every model).** Licensed replacement:
+
+> *No single one of the three checks is sufficient, and no control in our ladder passes all three. The
+> two generators that defeat α (N1b) and AUC (N5) sit at 0.00% and 0.11% part-to-part variance against
+> 2.05–39.74% for every model — an order of magnitude apart. The one control that does carry large
+> part-to-part variance, N2, is caught by the check it fails catastrophically (α = −0.606). Every
+> mindless responder we built fails at least one of the three; all three models pass all three.*
 
 > *Removing each system's own mean collapses the 8B's separation from AUC 0.897 to **0.513**. Most of
 > what the discriminability statistic measures is location, not item structure.*

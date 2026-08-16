@@ -47,10 +47,14 @@ positively-worded items and disagrees with negatively-worded ones, which is what
 |---|---|---|
 | Cronbach's α | N1b (**0.919**) **and** N5 (**0.961**) | ✗ |
 | AUC vs a declared null | N5 — reproduces the 8B's profile (0.786–0.880 vs 0.823–0.897) | ✗ |
-| **Part-to-part variance / ndc** | **nothing in the ladder** — N5 **0.11%**, N1b **0.00%**, models **8.07–39.74%** | **✓** |
+| **Part-to-part variance / ndc** | only **N2** (44.2%) — whose α is **−0.606**. N1b **0.00%**, N5 **0.11%**, models **2.05–39.74%** | **✓ catches both** |
 
-> **No single-number check is sufficient. The part-to-part variance from the gauge study is the only
-> one of the three that no mindless generator in our ladder passes.**
+> **[CORRECTED 2026-08-16 22:25 — S4 check, `RESULTS.md` CORRECTION C1.]** This read *"the part-to-part
+> variance is the only one of the three that no mindless generator in our ladder passes."* **False —
+> N2_lexical_lookup has 44.2%, more than any model.** The corrected, stronger claim:
+> **No single check is sufficient, and NO CONTROL IN OUR LADDER PASSES ALL THREE.** Every mindless
+> responder we built fails at least one; all three models pass all three. Also corrected: the model
+> range is **2.05–39.74%**, not 8.07–39.74%.
 
 This makes the **AIAG Gauge R&R transfer the load-bearing argument**, not the second one. It also
 means *"report discriminability against a declared null instead of α"* **fails its own test** — say so.
@@ -84,6 +88,8 @@ the administration reversal (same weights, wrapper alone moves Cohen's d −0.59
 11. **The keyed null's α is a SIMULATION DRAW, not a measurement.** 0.919 is the **2nd percentile** of
     40 redraws (mean **0.941**, range 0.918–0.954). Always give the range; quote 0.919 only as the
     realised draw used in the ladder.
+13. **"Part-to-part variance is the one number no mindless generator can fake" is FORBIDDEN**, as is
+    "models 8.07–39.74%". N2 has 44.2%. Say: no control passes all three checks (CORRECTION C1).
 12. **α is computed across POOLED administration frames**, which inflates it — by **+0.127** at the
     8B-chat arm (0.724 pooled vs **0.597** within-frame). Disclose the pooling.
 
