@@ -110,3 +110,4 @@ tasks/01_research_track/reference/_primary/
 # Bulk raw responses (regenerable from src/); metrics CSVs are force-added instead.
 runs/gauge/responses_*.csv
 runs/gauge/probs_*.npy
+.playwright-mcp/

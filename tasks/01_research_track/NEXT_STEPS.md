@@ -1,21 +1,27 @@
 # NEXT STEPS
-> Written 2026-08-15 16:58 Berlin. **45h to deadline (Mon 17 Aug 13:59 Berlin).**
+> Written 2026-08-15 16:58 Berlin. Updated 2026-08-16 21:50 (S0 closed).
+> **Deadline Mon 17 Aug 13:59 Berlin — confirmed against the sprint page (Sun 23:59 AoE).**
 > Experiments are DONE. Everything below is writing, verification, or logistics.
 > Tick items off by appending a dated line to `workflow.md`. Update this file as items close.
 
 ---
 
-## S0 — BLOCKERS (need the user; nothing downstream is safe until these clear)
+## S0 — BLOCKERS — ✅ **ALL CLOSED 2026-08-16 21:50 Berlin.**
+Record: `reference/_submission/SUBMISSION_SPEC.md` (+ verbatim `official_template.txt`).
 
-| # | Item | Why it blocks | Cost |
-|---|---|---|---|
-| **S0.1** | **Retrieve the submission-template URL** | Login-gated, never retrieved. **The PDF must be on the official template.** Discovering a formatting constraint at hour 44 would be unrecoverable given the one-shot upload. | minutes, once we have access |
-| ~~**S0.2**~~ | ✅ **CLOSED 2026-08-15 19:35** — repo initialised, first commit `dbf8c52c`; tracker SHAs backfilled by appending a row. Licence/size policy encoded in `.gitignore`. | — | done |
-| **S0.3** | **Confirm solo vs. team** | Author list + affiliations are required on the template. 1–5 people recommended. | minutes |
-
-**S0.1 is the highest-risk item in the whole project.** Do it first.
-
----
+- **S0.1 ✅ CLOSED.** Template retrieved by Playwright from the Guidelines tab. It was never
+  login-gated — it is a public Google-Docs `/copy` link. **Three of our assumptions were wrong:**
+  1. **Resubmission IS allowed** ("your new files replace the old ones"). The "one-shot upload"
+     premise that shaped the whole endgame is false. **Submit a complete safety version early.**
+  2. **4 pages of body**, not six (refs + appendix excluded). Template budget: Intro+RW 1p,
+     Methods+Results 2.5p, Discussion 0.5p. Excessive length is scored down in Dimension 3.
+  3. **Abstract: guidelines say ≤150 w, template says 150–250 w.** Write ~150 to satisfy both.
+  Also newly known: an **LLM Usage Statement** is required of us; undisclosed prior work is a
+  disqualification risk (say the work was built 14–16 Aug); the Dual-Use appendix has *named*
+  contents, one of which is our thesis (ground-truth/causal link vs conversation alone).
+- ~~**S0.2**~~ ✅ **CLOSED 2026-08-15 19:35** — repo initialised, first commit `dbf8c52c`; tracker
+  SHAs backfilled by appending a row. Licence/size policy encoded in `.gitignore`.
+- **S0.3 ✅ CLOSED.** **Solo. Author block: Dhruv Mulay, Independent Researcher.**
 
 ## S1 — VERIFICATION — ✅ **COMPLETE 2026-08-15 17:40.** Record: `CITATIONS.md`
 
@@ -157,14 +163,17 @@ plus a limitation. One paper, one thesis. Track 4 gets full credit for it there.
 
 ---
 
-## S4 — PRE-SUBMISSION CHECK (~1h). Do NOT skip; the PDF cannot be replaced.
+## S4 — PRE-SUBMISSION CHECK (~1h). Do NOT skip. (Resubmission IS allowed — but check anyway.)
 
 - Every empirical sentence traced to a row in `CLAIMS.md`
 - No forbidden claim present (`CLAIMS.md` §5 — **10 rows**)
 - Every citation traced to a **VERIFIED** row in `CITATIONS.md`; no sentence about another
   paper without one. Dorner (2023) and Xie (2025) are still unverified — drop or fetch
 - `KE_sentience_16.csv` excluded from any public repo (no upstream licence)
-- Abstract ≤ 150 words; authors + affiliations present
+- Abstract ~150 words (≤150 per Guidelines, 150–250 per template — ~150 satisfies both); author block present
+- **LLM Usage Statement present** (mandatory for us); prior-work disclosure present (all work built 14–16 Aug)
+- Body ≤ 4 pages excluding references and appendix
+- Every template guidance paragraph and the "How to use this template" info box DELETED
 - Mandatory Limitations/Dual-Use appendix present
 - Methods replicable: models, prompts, sampling, metrics all stated
 - Track filed as **Track 4**; cross-track relevance in the abstract, not as the anchor

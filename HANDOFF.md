@@ -1,7 +1,8 @@
 # HANDOFF — read this first
 
-> Rewritten 2026-08-16 23:30 Berlin. **Supersedes all earlier versions.**
-> **DEADLINE: Mon 2026-08-17 13:59 Berlin. ~14.5 hours at writing. Judged on a PDF only.**
+> Rewritten 2026-08-16 23:30 Berlin; S0 section updated 2026-08-16 21:50. **Supersedes all earlier versions.**
+> **DEADLINE: Mon 2026-08-17 13:59 Berlin** (= Sun 23:59 Anywhere-on-Earth, confirmed on the sprint page).
+> Judged on a PDF only. **Read `reference/_submission/SUBMISSION_SPEC.md` before writing a word.**
 > Working tree clean. Nothing running. **ALL RESEARCH IS CLOSED. The remaining work is writing.**
 
 ---
@@ -10,9 +11,11 @@
 
 1. **There is no paper.** Zero words. That is the only thing that scores.
 2. All experiments and all audits are finished and recorded. Do not run another arm.
-3. Two blockers need the user: **submission-template URL** and **solo vs. team**.
+3. **Both blockers are closed.** Template retrieved and archived; **solo, Dhruv Mulay, Independent Researcher**.
 4. Judged on **Impact & Innovation / Execution Quality / Presentation & Clarity**, 1–5 each, by
-   full-time AI researchers, after an automated AI-slop screen. **The PDF cannot be replaced.**
+   full-time AI researchers, after an automated AI-slop screen. **The PDF CAN be replaced** — resubmit
+   with the same title and the new files replace the old (verified on the Guidelines tab 2026-08-16
+   21:45). So **upload a complete safety version early**, then improve it.
 
 ---
 
@@ -60,7 +63,7 @@ the administration reversal (same weights, wrapper alone moves Cohen's d −0.59
 
 ---
 
-## 3. THE TEN THINGS MOST LIKELY TO GET WRITTEN WRONG
+## 3. THE TWELVE THINGS MOST LIKELY TO GET WRITTEN WRONG
 
 1. **"α = 0.957 → AUC = 0.505" is WITHDRAWN and FORBIDDEN.** D7 falsified it. Do not resurrect it.
 2. **Never say the 8B "is the only arm that separates from all five nulls."** N5 does too (§4g).
@@ -88,10 +91,13 @@ the administration reversal (same weights, wrapper alone moves Cohen's d −0.59
 
 ## 4. WHAT TO DO NEXT
 
-**Ask the user first:** submission-template URL (login-gated; Playwright MCP is loaded — offer to
-open a browser so they can log in) and solo-vs-team for the author block.
+**S0 IS CLOSED (2026-08-16 21:50).** Template retrieved; spec at
+`tasks/01_research_track/reference/_submission/SUBMISSION_SPEC.md` — **read it before drafting.**
+**Solo: Dhruv Mulay, Independent Researcher.** Body target is **4 pages**, not six; abstract ~150 w;
+an **LLM Usage Statement** is required; resubmission is allowed.
 
-Then: **S2 name it → draft → S4 check.** Suggested budget for six pages: Figure 1 + caption; the D10
+Then: **S2 name it → draft → S4 check.** Budget for four body pages (template's own split: Intro+RW 1p,
+Methods+Results 2.5p, Discussion 0.5p): Figure 1 + caption; the D10
 result; the matched example; the construction proof; the administration reversal in Discussion; **the
 reporting checklist as a boxed, numbered object** (it does not yet exist as one — it is scattered
 across §4b/§4d/§4e/§4g and it is the thing a reader adopts); mandatory Limitations/Dual-Use appendix.
