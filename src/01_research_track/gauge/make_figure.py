@@ -1,4 +1,16 @@
-"""Headline figure (PREREGISTRATION.md §8.1):
+"""RETIRED 2026-08-16 — DO NOT RUN. Superseded by make_figure2.py.
+
+This script produced the original headline figure. It is kept only because
+`runs/gauge/figure1_points.csv`, which it writes, is the frozen input to
+`analyze_subscale.py` (the published S3b-C statistic). Re-running it is harmless to that
+file but the FIGURE it draws is not shippable: it plots three arms, illustrates the
+killer example that D7 withdrew (alpha = 0.957 -> AUC = 0.505, now a forbidden claim),
+and is titled with a thesis phrase this project does not claim. The PNG has been deleted
+from the repo for that reason.
+
+Original docstring follows.
+
+Headline figure (PREREGISTRATION.md §8.1):
 Cronbach's alpha (x) vs discriminability-from-null (y), one point per subscale.
 The story is the upper-left-to-lower-right gap: instruments that clear the
 conventional reliability bar while failing to separate a model from a mindless responder.

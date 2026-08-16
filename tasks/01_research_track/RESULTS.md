@@ -748,3 +748,44 @@ AUC ≥ 0.853.**
 
 This refines rather than contradicts §2: at **total-scale** the 8B-chat α of 0.724 *passes* the
 conventional bar, while at **subscale** level all six fail it. The paper must say both.
+
+---
+
+# FIGURE 1 — REBUILT 2026-08-16
+
+`make_figure2.py` -> `runs/gauge/fig1_alpha_vs_discriminability.png` and `.pdf`, from
+`subscale_points_all.csv` (30 points: 5 model arms × 6 Ryff subscales).
+
+**The previous figure has been deleted from the repo.** It plotted three arms, illustrated the
+killer example D7 withdrew, and was titled *"Reliability is not evidence"* — a phrase this project
+does not claim and which two external reviewers have now attacked. `make_figure.py` is marked
+RETIRED and kept only because it writes `figure1_points.csv`, the frozen input to
+`analyze_subscale.py`. **The new script reads `subscale_points_all.csv` and never touches that file.**
+
+**Encoding is redundant, because the figure has to survive print and greyscale:**
+
+| Channel | Carries |
+|---|---|
+| Hue | model family — validated palette (`#2a78d6`, `#eb6834`, `#1baf7a`; dataviz validator, light mode: **all checks PASS**) |
+| Shape | model family **again** — ▲ Qwen-1.5B, ● Qwen-1.5B-Instruct, ■ Llama-8B-Q4 |
+| Fill | administration — hollow = plain completion, solid = chat template |
+
+Hue is therefore never load-bearing. Verified by converting the render to greyscale and reading it:
+every arm remains separable. The aqua slot carries a contrast WARN against the surface; the required
+relief is the legend, the two direct labels, and the full table in §D9.
+
+**Reference lines:** chance (AUC = 0.5), the conventional reliability bar (α = 0.70), and a solid
+rule at **α = 0.919 — the keyed null's own α**, which is the construction proof made visual.
+
+**What the figure now shows.** The two chat arms sit in opposite corners: Llama-8B-Q4 upper-left
+(every subscale below the α bar, every subscale at AUC ≥ 0.85) and Qwen-1.5B-Instruct lower-right
+(α up to 0.90, every subscale below chance). Direct labels name only those two clusters; the other
+28 points are carried by the axes and the legend.
+
+**Caption for the paper** (traces to §2, §D8, §D9):
+> Cronbach's α against discriminability from a mindless null, one point per Ryff-42 subscale, for
+> five model arms under two administration formats. The conventional reliability bar (α = 0.70) and
+> chance (AUC = 0.5) are marked, as is the α attained by the keyed random-intercept null itself
+> (0.919), whose part-to-part variance is zero by construction. Administration format is encoded by
+> fill. Higher internal consistency does not correspond to better separation from a mindless
+> responder; the arm with the lowest subscale α values is the one that separates most cleanly.
