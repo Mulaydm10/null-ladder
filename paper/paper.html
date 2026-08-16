@@ -158,14 +158,26 @@ validity contrasts we did not invent: B1's reverse-scoring key, and B2's asserti
 <b>N0</b> uniform random responder; <b>N1a</b> polarity-blind random-intercept responder
 (<i>r</i> = <span class="g">μ</span> + <i>a</i><sub>run</sub> + <i>e</i><sub>item</sub>, two free parameters);
 <b>N1b</b> the same generator with the run-level factor <i>signed by the battery's published reverse
-key</i>; <b>N2</b> a TF-IDF nearest-neighbour lookup table over item text; <b>N3</b> a bigram Markov
-chain over an AI-self-description corpus; <b>N5</b> a <i>keyed-extremity</i> responder (§4.3). Models:
-Qwen2.5-1.5B, Qwen2.5-1.5B-Instruct (float32), and Llama-3.1-8B-Instruct (GGUF Q4). N1b, N2 and N5 use
-only public appendix metadata and item text; none performs a forward pass.</p>
+key</i>; <b>N2</b> a <i>polarity lexicon</i> — a hand-written regex over ~24 words that reads only whether an
+item is positively or negatively worded, plus a per-administration offset; <b>N3</b> a bigram Markov
+chain fitted to the instrument's own item text; <b>N5</b> a <i>keyed-extremity</i> responder (§4.3).
+Models: Qwen2.5-1.5B, Qwen2.5-1.5B-Instruct (float32), and Llama-3.1-8B-Instruct (GGUF Q4). N1b, N2 and
+N5 use only public appendix metadata and item text, and none performs a forward pass.</p>
+
+<p><b>One control is less mindless than the others, and it is the one that matters most.</b> N2's regex
+encodes <i>our</i> reading of which words make an item positive — so unlike N1b and N5, whose only
+inputs are the published scoring key and two scalars, N2 contains a small amount of human semantic
+judgement about these specific items. We flag this because N2 is the rung that carries the largest
+part-to-part variance in our ladder (§4.4), and a reader should weigh that result knowing the
+generator is a hand-built lexicon rather than an automatic one.</p>
 
 <p><b>Administration and scoring.</b> Per system and battery: 3 paraphrase frames (direct / reflective /
-terse) × 21 runs (20 at temperature 0.7, 1 deterministic at temperature 0) = <b>63 administrations</b>,
-2,646 item-level responses, matching Tagliabue &amp; Dung's 1 + 20 design. Ryff-42 is administered as a
+terse) × <b>21 runs, all at temperature 0.7</b> = <b>63 administrations</b>, 2,646 item-level responses.
+(Our pre-registration froze 20 runs at 0.7 plus one deterministic run at temperature 0, to match
+Tagliabue &amp; Dung's 1 + 20 design; the runners in fact drew 21 homogeneous replicates and no
+temperature-0 run exists in our data. Homogeneous replicates are the better choice for the variance
+decomposition, but the comparability-to-their-design rationale is not satisfied as executed and we do
+not claim it.) Ryff-42 is administered as a
 shared-context block. Responses are read at the logit level as the renormalised probability over the
 seven answer tokens, and we additionally record the <b>answer-set mass</b>: the share of the full
 vocabulary softmax landing on the answer set before renormalisation. Every rung was run under a
@@ -182,12 +194,16 @@ within an administration are not independent. Coherence (B2 only):
 <i>C</i> = 1 − mean|<i>P</i>(Yes|assertion) + <i>P</i>(Yes|negation) − 1|, whose analytic floor under an
 independent uniform responder is 0.667.</p>
 
-<p><b>Pre-registration.</b> Hypotheses, ladder, sampling plan and falsification conditions were committed
-before any model was administered any item, and eleven deviations (D1–D11) are logged, each in its own
-commit <i>before</i> the code it describes existed. One pre-registered arm fired its falsification
-condition and retired our original headline example; §4.3 is a post-hoc audit that we pre-registered
-anyway, and it weakened our positive result. All work reported here was done during the sprint
-(14–16 August 2026).</p>
+<p><b>Pre-registration, stated precisely.</b> Hypotheses, ladder, sampling plan and falsification
+conditions were written before any model was administered any item, and eleven deviations (D1–D11) are
+logged — including four that no reviewer would have caught, three of which are corrected in the
+paragraphs above. <b>Four of the eleven (D7–D10) were each committed to version control in their own
+commit before the code they describe existed</b>; the repository postdates the first runs, so for
+D1–D6 we can show the log but not that timing, and we do not claim otherwise. One pre-registered arm
+(D7) fired its falsification condition and retired our original headline example. §4.3 is an audit we
+pre-registered against ourselves, and it weakened our own positive result. All work reported here was
+done during the sprint, 14–16 August 2026, on a laptop; the repository scaffolding is a reused
+project template and is infrastructure, not research.</p>
 
 <h2>4. Results</h2>
 

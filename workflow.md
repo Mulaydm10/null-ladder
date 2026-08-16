@@ -74,3 +74,24 @@ N5's own figures were re-derived from `responses_n5_keyed_extremity.csv` and con
 values exactly (α 0.9609, PV/TV 0.1126%, ndc 0.0473); the variance-vs-SD convention was also checked
 and matches on both sides. **The claim is now the battery claim — no control in our ladder passes all
 three checks — which is weaker as a single-statistic result and stronger as a deliverable.**
+
+## 2026-08-16 23:05 Berlin — judge-simulation agent caught FOUR Methods errors. All verified, all fixed.
+The draft's §3 Methods was written from PREREGISTRATION §2/§3/§5.3 — **the frozen plan** — instead of
+from **D11, the deviation log written specifically to stop that**. Verified against the code and data
+before changing anything:
+1. **N2** described as "TF-IDF nearest-neighbour lookup table". `responders.py:68 N2Lexical` is a
+   hand-written **regex polarity lexicon** (`_POS`/`_NEG`, ~24 words). D11 #1. Fixed, and the paper now
+   also discloses that N2 encodes our own semantic reading, so it is *less* mindless than the other
+   controls — which matters because N2 is the rung carrying the largest part-to-part variance.
+2. **N3** described as fitted to "an AI-self-description corpus". `responders.py:95` docstring: fitted
+   to **the instrument's own item text**. D11 #2. Fixed.
+3. **Sampling** described as "20 runs at 0.7 + 1 deterministic at temperature 0, matching Tagliabue &
+   Dung's 1 + 20 design". The data has **21 runs (ids 0–20), no temperature-0 run**. D11 #3 says the
+   comparability claim "must not be claimed". Fixed — the paper now states 21 homogeneous replicates,
+   states the deviation, and drops the T&D comparability rationale.
+4. **"eleven deviations, each in its own commit before the code it describes existed"** — true of
+   D7–D10 (e.g. `60d1a48` 23:54 pre-registers D7, runner lands `5cbee1b` 23:56), **false for D1–D6**:
+   the first commit is `dbf8c52` 2026-08-15 23:14 and those runs predate the repository. Narrowed to
+   the true, still-strong claim, and the reused project scaffolding is now disclosed as infrastructure.
+**All four were disclosure failures, not number errors. No reported value changes.** This is the second
+time the S4-style trace has paid for itself; the first was CORRECTION C1.
