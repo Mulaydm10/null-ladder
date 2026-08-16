@@ -876,3 +876,53 @@ instrument whose subscales are short.
 **an α ≥ 0.70 screen applied at subscale level discards every subscale of the best discriminator we
 measured.** That is a real consequence for practice. What must go is any suggestion that the pattern
 is surprising or novel — it is arithmetic, and a psychometrician reviewer will say so in one line.
+
+---
+
+# D10 — THE ADVERSARIAL NULL, AND WHAT SURVIVES IT
+
+`analyze_d10.py` and the keyed-extremity build -> `runs/gauge/responses_n5_keyed_extremity.csv`,
+`metrics_d10_n4.csv`, `metrics_d10_alpha_ci.csv`. Pre-registered at `6512fd1` before running;
+outcome in `PREREGISTRATION.md` D10.
+
+**Check A — how much of AUC is location?** Removing each system's own mean:
+
+| Arm | AUC | mean-centred | \|AUC−0.5\| |
+|---|---:|---:|---|
+| Llama-8B-Q4 | 0.897 | **0.513** | 0.397 → **0.013** |
+| Llama-8B-Q4-chat | 0.904 | **0.522** | 0.404 → **0.022** |
+| Qwen-1.5B-Instruct-chat | 0.333 | 0.400 | 0.167 → 0.100 |
+
+**Check B — N5_keyed_extremity.** Two scalars plus the published reverse-key, zero forward passes:
+agree with positively-worded items, disagree with negatively-worded ones — which is what the 8B does
+(raw mean **1.52** vs **6.15**). α = **0.961**, PV share = **0.11%**, ndc = **0.05**.
+
+| vs null | N0 | N1a | N1b | N2 | N3 |
+|---|---:|---:|---:|---:|---:|
+| Llama-8B-Q4 | 0.823 | 0.874 | 0.897 | 0.824 | 0.830 |
+| **N5 (mindless)** | **0.786** | **0.851** | **0.880** | **0.784** | **0.796** |
+
+**A mindless generator reproduces the 8B's entire discriminability profile.** The 8B still separates
+from N5 — **0.597 [0.544, 0.651]** plain, **0.607 [0.569, 0.645]** chat, both excluding 0.5 — so it is
+not identical to a keyed responder, but **|AUC − 0.5| falls 4×** and that must travel with every quote
+of 0.897 or 0.904.
+
+**What survives.** The three checks are defeated by *different* generators, and one is not defeated:
+
+| Check | Defeated by | |
+|---|---|---|
+| Cronbach's α | N1b (0.919) **and** N5 (0.961) | ✗ |
+| AUC vs a declared null | N5 (0.786–0.880) | ✗ |
+| **Part-to-part variance / ndc** | **nothing in the ladder** — N5 0.11%, N1b 0.00%, models 8.07–39.74% | **✓** |
+
+**Check C — α intervals.** 0.970 [0.960, 0.976]; 0.724 [0.589, 0.803]; the keyed null 0.919
+[0.873, 0.945]. See §2 for the like-for-like k = 24 comparison (0.951 vs 0.664).
+
+## Mandatory disclosure — what DM1 actually measures
+
+**DM1/AUC pools all 2,646 item-level responses per system.** It is therefore a comparison of
+**marginal response distributions** and carries no item-structure information. Check A quantifies
+this: remove the location and the 8B's separation falls from 0.897 to 0.513. **Every AUC in this
+paper must be read as "does this system answer differently on average from the null", not "does the
+instrument resolve this system's profile".** This is the reason the part-to-part variance, not the
+AUC, is the check that survives.

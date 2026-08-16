@@ -641,3 +641,30 @@ Redone on the **common item set that varies in every frame of both arms (k = 24)
 **The conclusion strengthens rather than weakens:** on a like-for-like comparison the α gap widens
 (0.287 vs 0.246) and the 8B arm **falls below the conventional 0.70 bar outright**. The pooled
 interval reported in Check C remains valid for its own k = 38 item set.
+
+---
+
+**D11 — 2026-08-16 22:35. FOUR DEVIATIONS FROM THE FROZEN PLAN, FOUND BY EXTERNAL AUDIT AND NOT
+PREVIOUSLY LOGGED.** Recorded because this project's deviation log is load-bearing for its
+credibility, and an unlogged deviation is worse than a logged one.
+
+1. **N2 is not what was registered.** §3 specifies a *"TF-IDF nearest-neighbour lookup table over
+   item text"*. `responders.py` implements a **hand-written regex polarity lexicon** over ~24
+   author-chosen words. Different mechanism. This matters because §4e's argument rests on N2, and
+   because the regex encodes the author's own semantic reading of these specific items — so N2 is
+   *less* mindless than "zero forward passes" implies. **State this wherever N2 appears.**
+2. **N3 is not what was registered.** §3 specifies a bigram Markov chain over *"an AI-self-description
+   corpus"*. It is fitted to **the instrument's own item text**.
+3. **The sampling plan was not followed.** §5.3 freezes *"20 runs at temperature 0.7; 1 deterministic
+   run at temperature 0"*, explicitly to match Tagliabue & Dung's 1 + 20 design. Every runner uses
+   **21 runs at 0.7** and there is no temperature-0 run in the data. Statistically the better choice
+   (homogeneous replicates), but **the comparability-to-T&D rationale in §2 is therefore not
+   satisfied as executed** and must not be claimed.
+4. **`PREREGISTRATION.md` §5.2 and `metrics.py:143` state the wrong chance floor** for negation
+   coherence (0.5). The correct analytic floor for continuous probabilities is **0.667**, which
+   `CLAIMS.md` and `RESULTS.md` use — so no shipped claim is wrong, but the frozen document is.
+   Audit A1 further shows the *empirical* benchmark for the chat arm is its shuffled-pairing null of
+   **0.563**, not 0.667.
+
+**None of these changes a reported number.** All four are disclosure failures, and all four are now
+disclosed.
