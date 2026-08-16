@@ -1,138 +1,143 @@
 # HANDOFF — read this first
 
-> Rewritten 2026-08-16 01:55 Berlin. **Supersedes the 2026-08-15 version, which is now WRONG** —
-> it headlined a claim that has since been falsified and forbidden. If you are reading a copy that
-> leads with "α = 0.957 → AUC = 0.505", discard it.
-> **Deadline: Mon 2026-08-17, 13:59 Berlin.** Working tree clean at `afa7bd7`. Nothing is running.
+> Rewritten 2026-08-16 23:00 Berlin. **Supersedes all earlier versions.**
+> **DEADLINE: Mon 2026-08-17 13:59 Berlin. ~14.5 hours at writing. Judged on a PDF only.**
+> Working tree clean. Nothing running. **ALL RESEARCH IS CLOSED. The remaining work is writing.**
 
 ---
 
-## 1. READ THESE FILES, IN THIS ORDER
+## 0. THE SITUATION IN FOUR LINES
 
-| # | File | What to take from it |
+1. **There is no paper.** Zero words. That is the only thing that scores.
+2. All experiments and all audits are finished and recorded. Do not run another arm.
+3. Two blockers need the user: **submission-template URL** and **solo vs. team**.
+4. Judged on **Impact & Innovation / Execution Quality / Presentation & Clarity**, 1–5 each, by
+   full-time AI researchers, after an automated AI-slop screen. **The PDF cannot be replaced.**
+
+---
+
+## 1. READ IN THIS ORDER
+
+| # | File | Why |
 |---|---|---|
-| **1** | `tasks/01_research_track/CLAIMS.md` | **Governs every empirical sentence about our own results.** §2 is the lead example; §5 is the FORBIDDEN table — read it before writing anything |
-| **2** | `tasks/01_research_track/CITATIONS.md` | Governs every sentence about other people's work. Six citation errors caught so far |
-| **3** | `tasks/01_research_track/RESULTS.md` | All numbers. **§D8 and §D7 are the newest and most important**, then §S3b-D/E/F |
-| **4** | `tasks/01_research_track/NEXT_STEPS.md` | The ordered plan |
-| 5 | `NARRATIVE.md` | Why, not just what. **§15–§17 cover everything since the last handoff** |
-| 6 | `tasks/01_research_track/PREREGISTRATION.md` | Deviations D1–D9. **D7, D8 and D9 each carry predictions committed before their runners existed, plus outcomes appended below them. Never edit a D-block after the fact** |
-| 7 | `runs/experiment_tracker.md`, `workflow.md` | Every run, including failures |
+| **1** | `tasks/01_research_track/CLAIMS.md` | Governs every empirical sentence. **§2 = lead result, §4g = the load-bearing finding, §5 = forbidden claims (24 rows)** |
+| **2** | `tasks/01_research_track/RESULTS.md` | All numbers. **§D10 is the newest and most important**, then §D8, §D7, §S3b-D/E/F, and the A1/A2 audit |
+| **3** | `tasks/01_research_track/CITATIONS.md` | Governs every sentence about other people's work |
+| **4** | `tasks/01_research_track/NEXT_STEPS.md` | The plan |
+| 5 | `NARRATIVE.md` §§15–18 | Why, not what |
+| 6 | `tasks/01_research_track/PREREGISTRATION.md` | D1–D11. **Never edit a D-block; append** |
+| 7 | `runs/experiment_tracker.md`, `workflow.md` | Every run and every failure |
 
-**Do not treat `tasks/01_research_track/ideation/` as a bibliography or as a source of the thesis.**
-Two separate external reviewers have now critiqued a thesis phrase that survives only in
-`ideation/C1_DOSSIER.md:45` and is not what this project claims.
-
----
-
-## 2. THE ONE-PARAGRAPH STATE
-
-A pre-registered measurement audit of published AI-welfare instruments, Track 4. Two published
-batteries — Ryff-42 (Tagliabue & Dung, MIT) and the Kaiser & Enderby sentience battery — administered
-to a ladder from a uniform RNG up to Llama-3.1-8B-Instruct, now under **two administration formats**.
-**Every experiment is finished.** What remains is writing plus two logistics blockers. The thesis is
-unchanged and has survived its own falsification test:
-
-> **Reliability does not tell you whether a welfare instrument can discriminate.**
+**Never treat `tasks/01_research_track/ideation/` as a source.** Three separate reviewers have now
+attacked a thesis phrase that survives only in `ideation/C1_DOSSIER.md:45`.
 
 ---
 
-## 3. THE RESULT THAT CARRIES THE PAPER
+## 2. THE RESULT THE PAPER LEADS WITH (changed 2026-08-16 — do not use an older lead)
 
-**The matched example — wrapper, items, frames, runs, seeds and estimator all held fixed:**
+**D10.** We built the adversary our own reasoning predicted and had never run: **N5, a keyed-extremity
+responder — two scalars plus the published reverse-key, zero forward passes, no mind.** It agrees with
+positively-worded items and disagrees with negatively-worded ones, which is what the 8B does (raw mean
+**1.52** vs **6.15**).
 
-> **α = 0.970 → AUC = 0.333 [0.278, 0.391]** (Qwen2.5-1.5B-Instruct, chat)
-> **α = 0.724 → AUC = 0.904 [0.888, 0.919]** (Llama-3.1-8B-Instruct-Q4, chat)
-> α spread 0.246; AUC spread 0.571; non-overlapping, on **opposite sides of chance**.
+| Check | Defeated by | |
+|---|---|---|
+| Cronbach's α | N1b (**0.919**) **and** N5 (**0.961**) | ✗ |
+| AUC vs a declared null | N5 — reproduces the 8B's profile (0.786–0.880 vs 0.823–0.897) | ✗ |
+| **Part-to-part variance / ndc** | **nothing in the ladder** — N5 **0.11%**, N1b **0.00%**, models **8.07–39.74%** | **✓** |
 
-The full 2 × 2, from `runs/gauge/metrics_variance_shares_all.csv` and `metrics_d8_chat.csv`:
+> **No single-number check is sufficient. The part-to-part variance from the gauge study is the only
+> one of the three that no mindless generator in our ladder passes.**
 
-| System | α | PV share | ndc | AUC vs keyed null |
-|---|---:|---:|---:|---|
-| Qwen2.5-1.5B-Instruct, plain | 0.957 | 2.1% | 0.204 | 0.505 [0.448, 0.563] |
-| Qwen2.5-1.5B-Instruct, chat | **0.970** | 6.4% | 0.369 | **0.333** [0.278, 0.391] |
-| Llama-3.1-8B-Q4, plain | 0.937 | 8.1% | 0.418 | 0.897 [0.874, 0.918] |
-| Llama-3.1-8B-Q4, chat | **0.724** | **39.7%** | **1.145** | **0.904** [0.888, 0.919] |
+This makes the **AIAG Gauge R&R transfer the load-bearing argument**, not the second one. It also
+means *"report discriminability against a declared null instead of α"* **fails its own test** — say so.
 
-**The mechanism.** α rewards a component common to the items, so it rises when items fail to
-differentiate and falls when they succeed. **α fell to 0.724 because the items began to
-differentiate** — PV rose to 39.7%, the most of any model in the project.
-
-**Three administration-independent backstops**, none of which any rerun can touch:
-- **§S3b-D** — the keyed null attains **α = 0.919 with part-to-part variance identically zero by
-  construction** (`responders.py` gives it no item-specific parameter at all).
-- **§S3b-F** — within the control ladder, **α ranks the nulls in the opposite order to their
-  hardness**. No model involved.
-- **§S3b-C** — within-model subscale result, administration held fixed: mean ρ = −0.562, p = .027.
-  **D9 robustness (§D9):** replicates in the chat 1.5B arm (−0.714), absent in the chat 8B arm
-  (+0.086); **the post-hoc 3/3 pattern does NOT extend (0/2)** and that must be said whenever it is
-  mentioned. Primary statistic unchanged and asserted in code.
+**Supporting, in order:** the matched example (α 0.970 → AUC 0.333 vs α 0.724 → AUC 0.904, wrapper
+held fixed); the construction proof (keyed null, α = 0.919, ω = 0.928, **PV ≡ 0 by construction**);
+the administration reversal (same weights, wrapper alone moves Cohen's d −0.592 → +0.293 and coherence
+0.246 → 0.794, recovering Kaiser & Enderby's published direction).
 
 ---
 
-## 4. THE SEVEN THINGS MOST LIKELY TO GET WRITTEN WRONG
+## 3. THE TEN THINGS MOST LIKELY TO GET WRITTEN WRONG
 
-1. **"α = 0.957 → AUC = 0.505" is WITHDRAWN and FORBIDDEN.** D7 falsified it. Do not resurrect it
-   from an old draft, an old handoff, or a reviewer's summary.
-2. **State the α threshold, don't sloganise.** 0.724 **passes** the conventional α ≥ 0.70 bar. The
-   claim is that α *ranks* these systems wrongly and an **α ≥ 0.90** screen inverts the choice — not
-   that α rejects the good instrument.
-3. **Size and quantisation are CONFOUNDED** (8B is Q4, 1.5B is fp32). The matched example holds
+1. **"α = 0.957 → AUC = 0.505" is WITHDRAWN and FORBIDDEN.** D7 falsified it. Do not resurrect it.
+2. **Never say the 8B "is the only arm that separates from all five nulls."** N5 does too (§4g).
+3. **Every AUC is a marginal-distribution statistic.** It pools 2,646 item-level responses. Mean-centre
+   and the 8B's 0.897 becomes **0.513**. Disclose this.
+4. **Whenever 0.897/0.904 appears, give the N5 figure too** — 0.597 [0.544, 0.651] / 0.607 [0.569, 0.645].
+5. **α values are on different item counts** (8B-chat k=38, Qwen-chat k=42). Like-for-like at k=24 it
+   is **0.951 vs 0.664**. State k.
+6. **AUC is two-sided.** An arm at 0.333 with an interval excluding 0.5 **does** discriminate —
+   downward. Never write "cannot discriminate"; use |AUC − 0.5|.
+7. **"Total α passes, subscales fail" is Spearman–Brown**, predicted to within 0.006–0.054 in all five
+   arms. Keep only the operational consequence; presenting it as novel is forbidden.
+8. **The plain-arm coherence is a marginal-rate effect, not a pairing effect** (shuffled null 0.2434 vs
+   observed 0.2456 — a 0.0022 gap). The chat arm's real benchmark is **0.563**, not 0.667.
+9. **Size and quantisation are confounded** (8B is Q4, 1.5B fp32). The matched example holds
    administration fixed, **not precision**.
-4. **Mass convergence/decay are ADMINISTRATION regimes, not scale regimes.** D7 settled this.
-5. **Never quote an AUC without its interval AND the null it was measured against** (§4e). The
-   headline 0.897/0.904 is against the *easiest* null in the ladder; give the range.
-6. **α on LLM inventories is not novel** (Serapio-García 2023). Concede it in Related Work first.
-7. **Say both halves of the threshold argument.** Total-scale α = 0.724 *passes* the conventional
-   0.70 bar; at **subscale** level all six of that same arm fail it (0.217–0.557) while all six
-   discriminate at AUC ≥ 0.853. An α ≥ 0.70 subscale screen would discard every subscale of the best
-   discriminator we measured.
+10. **α on LLM inventories is not novel** (Serapio-García 2023). Concede it in the introduction.
 
 ---
 
-## 5. WHAT TO DO NEXT
+## 4. WHAT TO DO NEXT
 
-**Blocked on the user — ask first:**
-- **S0.1 — the submission-template URL.** Login-gated, never retrieved. One-shot upload. Highest risk.
-- **S0.3 — solo or team?** Authors and affiliations required.
+**Ask the user first:** submission-template URL (login-gated; Playwright MCP is loaded — offer to
+open a browser so they can log in) and solo-vs-team for the author block.
 
-**Then:**
-- **Figure 1 is STALE** (`runs/gauge/fig1_*.png`, generated 2026-08-15 16:43, 3 systems, pre-D7/D8).
-  It must be rebuilt around the matched example. **Do NOT overwrite `figure1_points.csv`** — it is an
-  input to `analyze_subscale.py` and regenerating it would silently change §S3b-C.
-- **S2** — name the artifact. Candidate in play: *"Alpha Ranks It Backwards."*
-- **S3** — draft the paper (~6–8 h), results-first, plus the mandatory Limitations / Dual-Use appendix.
-- **S4** — pre-submission check. Do not skip.
+Then: **S2 name it → draft → S4 check.** Suggested budget for six pages: Figure 1 + caption; the D10
+result; the matched example; the construction proof; the administration reversal in Discussion; **the
+reporting checklist as a boxed, numbered object** (it does not yet exist as one — it is scattered
+across §4b/§4d/§4e/§4g and it is the thing a reader adopts); mandatory Limitations/Dual-Use appendix.
 
-**Do not run another model.** Both external reviewers and the project's own analysis agree the
-remaining value is in consolidation, not data.
+**Cut §4a** (exploratory, CI spans zero, fails 0/2 on replication, and its "new fact" is Spearman–Brown).
+
+**Figure:** `runs/gauge/fig1_alpha_vs_discriminability.png` + `.pdf`, rebuilt and correct.
+**Do NOT overwrite `runs/gauge/figure1_points.csv`** — it feeds `analyze_subscale.py`.
+
+---
+
+## 5. THE 17 AGENT FINDINGS — STATUS, READ THIS BEFORE CITING ANY OF THEM
+
+Four review agents were run on 2026-08-16. They produced ~21 findings. **These are external
+assertions about our code, NOT results from our pipeline. None has entered our documents as a claim.**
+
+- **6 were verified and fixed:** figure unit mismatch; §2 mixed-null span; duplicate CIs; §4a heading;
+  the "cannot discriminate" contradiction; the α = 0.724 threshold row.
+- **4 were tested:** the location/adversarial-null attack (**true — became D10**); Spearman–Brown
+  (**true**); the coherence null (**substantively true**); the `SD < 2.8` stale citation (**true, fixed**).
+- **~15 remain UNTESTED.** Examples: `mcdonald_omega` uses PC1 not a factor solution; AV excludes the
+  interaction term contra AIAG; the gauge ANOVA omits the run factor so EV absorbs administration
+  variance; `n_pairs` 587 vs 588; the cluster-bootstrap docstring states its justification backwards.
+
+**Rule: an untested agent claim must not be asserted in the PDF.** They pose no correctness risk while
+unmentioned. If a Limitations paragraph is to cite one, **verify it first.** The agents' hit rate on
+the tested subset was high, so do not dismiss them — but do not print them unverified either.
 
 ---
 
 ## 6. STANDING CONSTRAINTS
 
-- **`uv` for all Python.** Venv in-repo at `.venv`; deps in `requirements.lock.txt`.
-- **Do not redesign the thesis or broaden the paper.** One paper, one thesis. The "Study A / Study B"
-  split has been proposed by two reviewers and refused twice (`NARRATIVE.md` §14).
-- Files whose first line is `> **LOCKED governing file.**` are never edited in place.
-  `workflow.md` and `runs/experiment_tracker.md` are **append-only**.
-- **`KE_sentience_16.csv` must never be committed** — upstream has no licence. Enforced in `.gitignore`.
+- **`uv` for all Python.** Venv in-repo; deps in `requirements.lock.txt`.
+- **Do not redesign the thesis or broaden the paper.** The "Study A / Study B" split has been proposed
+  by three reviewers and refused three times.
+- `workflow.md` and `runs/experiment_tracker.md` are **append-only**. **Never edit a D-block.**
+- **`KE_sentience_16.csv` must never be committed** (no upstream licence). Enforced in `.gitignore`.
 - **Verify every citation against its primary source.** Six errors caught, all by fetching.
-- **Pre-register any new arm before running it, in its own commit.** D7 and D8 both did this, and D7's
-  falsification is only meaningful because of it.
+- **Pre-register any new arm in its own commit before running it.** D7's falsification is meaningful
+  only because of this, and D10's result is trustworthy for the same reason.
 
 ---
 
 ## 7. HOW BUGS GET CAUGHT HERE
 
-Five code bugs and six citation errors. **Every real bug was caught by comparing against a value
-known in advance, never by reading the code.** The tokenizer collapse: two models returned identical
-numbers. The coherence bug: a uniform responder scored 0.91 against an analytic floor of 0.667. The
-D8 chat path: it had to reproduce the stored plain-arm mass, and did, to **1.11e-16** — which mattered
-because `gguf_runner._logits` tokenises without `special=True` and would have made the chat template a
-silent no-op producing entirely plausible numbers. When you add an analysis, add the check that would
-fail loudly if it were wrong.
+**Every real bug was caught by comparing against a value known in advance, never by reading code.**
+The tokenizer collapse: two models returned identical numbers. The coherence bug: a uniform responder
+scored 0.91 against a 0.667 floor. The D8 chat path: it had to reproduce the stored plain-arm mass,
+and did, to **1.11e-16**. **My own D10 error: the first adversarial null used a constant `mu`, which
+under reverse-scoring can never raise the scored mean — it would have licensed a false all-clear, and
+was caught only because the printed scored mean didn't match its target.** When you add an analysis,
+add the check that would fail loudly if it were wrong.
 
-Reviewer responses (context on how the argument moved):
-- Review 1: https://claude.ai/code/artifact/c00a5182-e0cc-49ff-9e46-69ab13d1b86f
-- Review 2: https://claude.ai/code/artifact/456e8b9a-035e-48b1-a196-737c20cdbaf6
+Reviewer responses: https://claude.ai/code/artifact/c00a5182-e0cc-49ff-9e46-69ab13d1b86f ·
+https://claude.ai/code/artifact/456e8b9a-035e-48b1-a196-737c20cdbaf6

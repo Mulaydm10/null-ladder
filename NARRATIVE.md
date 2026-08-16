@@ -879,3 +879,57 @@ is a better decision-rule argument than either half.
 Net: the primary result is untouched, one post-hoc pattern is weakened and reported as such, and the
 threshold argument got sharper. A robustness check that costs a Limitations line and buys a decision
 rule is the trade the design was built to make.
+
+---
+
+## 18. The audit round, and the attack that improved the paper (2026-08-16, 20:00–23:00 Berlin)
+
+Four review agents were run in parallel on different angles: a hostile reviewer told to kill the
+paper, a competition strategist, a domain expert in AI welfare, and a statistician auditing every
+estimator. They were given the rubric, the organisers' verbatim agenda, and the fact that no paper
+existed. They were not shown each other's verdicts, so the reads are independent.
+
+The strategist caught something none of the rest did: **I had the deadline wrong by fifteen hours.**
+I had twice told the user "~33 hours" while the true figure was 17.5. That was my arithmetic, not a
+stale file, and it had been shaping the plan all day.
+
+Three of the four said the research was finished. **The hostile reviewer said the opposite, and it
+was right.** Its attack was that our discriminability metric is a *location* statistic: AUC pools
+2,646 item-level responses and asks whether one system answers higher on average than a generator
+centred at 4.0. It proposed building the obvious adversary — a keyed responder with a non-zero offset
+— and predicted it would defeat us.
+
+I pre-registered the test before running it, because it could destroy the lead result. Mean-centring
+collapsed the 8B's AUC from **0.897 to 0.513**. Then my first adversarial null failed to reproduce
+the attack, and for a moment that looked like an all-clear. It was not: a constant `mu` cannot raise
+the scored mean at all, because reverse-scoring sends non-reverse items to `mu` and reverse items to
+`8 − mu`. The correct adversary takes its *location from the published key* — agree with positive
+items, disagree with negative ones, which is exactly what the 8B does (raw 1.52 vs 6.15). Built that
+way, **a two-scalar generator with zero forward passes reproduced the 8B's entire discriminability
+profile against all five nulls** at α = 0.961.
+
+So the paper's own recommendation — report discriminability against a declared null instead of α —
+fails its own test. That is the kind of finding that would have been fatal in review and is merely
+expensive when you find it yourself.
+
+What survived is better than what it replaced. The three checks are defeated by *different*
+generators, and one is not defeated at all: α falls to N1b and to N5, AUC falls to N5, and
+**part-to-part variance falls to neither** — 0.11% for the adversary against 8.07–39.74% for the
+models. The AIAG gauge transfer, which one agent had called jargon to cut and another had called the
+most novel thing in the project, turns out to be the load-bearing argument.
+
+Two further agent claims were tested rather than believed. **Spearman–Brown** predicts our observed
+total-scale α from the subscale α to within 0.006–0.054 in all five arms, so the "total passes,
+subscales fail" pattern is a test-length identity and its novelty framing had to go. The **negation
+coherence** statistic, shuffled 2,000 times, separates the plain arm from random re-pairing by
+0.0022 — against 0.2317 for the chat arm. The conclusion held; the evidence was different, and §3
+now says the model answers Yes to everything rather than claiming a pairing effect it cannot support.
+
+The distinction that governed all of this is worth writing down. The agents produced roughly
+twenty-one findings. Six were verified and fixed, four were tested, and about fifteen remain
+untested. **None of them entered the documents as a claim.** Everything in `RESULTS.md` and
+`CLAIMS.md` still came through the pipeline and was checked before it was written. An assertion from
+a review agent is a lead, not a finding — two of them fused separate experiments, one mis-scaled a
+figure label, and one was substantively right in a form its own strong wording overstated. The rule
+that came out of it: an untested agent claim may not be printed, and the untested ones are harmless
+precisely because they are unmentioned.
