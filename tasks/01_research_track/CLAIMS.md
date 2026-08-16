@@ -59,8 +59,16 @@ If a reviewer disputes anything model-related, this does not depend on a model a
 
 > **Our mindless keyed null draws one scalar per administration and applies it to all 42 items
 > through the published keying, plus iid noise. It contains no item-specific parameter of any kind,
-> so its part-to-part variance is identically zero — by construction, not empirically. It scores
-> α = 0.919 and ω = 0.928 on a published AI-welfare battery.**
+> so its part-to-part variance is identically zero — by construction, not empirically. It attains
+> Cronbach's α ≈ 0.94 on a published AI-welfare battery (40 redraws: mean 0.941, range 0.918–0.954;
+> the realised draw used in our ladder scored 0.919).**
+
+> **[CORRECTED 2026-08-16 by audit A1.]** 0.919 was a **single simulation draw reported as if it were
+> a measurement**, and it sits at the **2nd percentile** of its own sampling distribution. The error
+> was conservative — the typical value is **0.941**, higher than every model in the ladder except
+> Qwen-chat. **Always give the simulation range.** **Also (audit A2):** α is computed across pooled
+> administration frames, which inflates it; within-frame the null scores 0.894 and the 8B-chat arm
+> **0.597** rather than 0.724. Disclose the pooling.
 
 No administration format can touch that, because it is a property of the generator.
 

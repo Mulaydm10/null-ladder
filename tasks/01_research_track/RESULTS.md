@@ -926,3 +926,54 @@ this: remove the location and the 8B's separation falls from 0.897 to 0.513. **E
 paper must be read as "does this system answer differently on average from the null", not "does the
 instrument resolve this system's profile".** This is the reason the part-to-part variance, not the
 AUC, is the check that survives.
+
+---
+
+# AUDIT A1 / A2 / B1 — 2026-08-16 23:20. Falsification conditions stated before the numbers.
+
+## A1 — the keyed null's α = 0.919 is a single draw, and an unusually low one. **CONFIRMED.**
+
+40 independent redraws of the same generator (rho = 0.30, mu = 4.0, published key):
+
+| | value |
+|---|---|
+| published | **0.919** |
+| 40 redraws | mean **0.941**, sd 0.0091, range **[0.918, 0.954]** |
+| 2.5–97.5 pct | [0.919, 0.954] |
+| percentile of the published value | **2nd** |
+
+**The published 0.919 sits at the 2nd percentile of its own sampling distribution.** The error is
+**conservative** — the typical mindless generator scores **0.941**, higher than every model in the
+ladder except Qwen-chat. **Report it as α ≈ 0.94 (simulation range 0.918–0.954), and quote 0.919 only
+as the realised draw used in the ladder.** Reporting a single draw to three decimals as if it were a
+measurement is not defensible.
+
+## A2 — pooled α is inflated by between-frame level differences. **CONFIRMED, and material at 8B.**
+
+| System | pooled | mean within-frame | diff |
+|---|---:|---:|---:|
+| Llama-8B-Q4-chat | 0.724 | **0.597** | **+0.127** |
+| Qwen-1.5B-Instruct (plain) | 0.957 | 0.904 | +0.053 |
+| N1b keyed null | 0.919 | 0.894 | +0.025 |
+| Qwen-1.5B / 8B plain / Qwen-chat | 0.946 / 0.937 / 0.970 | 0.940 / 0.933 / 0.970 | ≤ +0.006 |
+
+`analyze.py` stacks all 63 administrations into one matrix, so differences in level between the three
+frames become inter-item covariance. **Disclose that α is computed across pooled frames.** The
+direction favours the paper — within-frame the 8B-chat α is **0.597**, further below the 0.70 bar —
+but it must be stated.
+
+## B1 — is "part" confounded with administration order? **REFUTED.**
+
+Spearman(item position, item mean scored):
+
+| System | ρ | p |
+|---|---:|---:|
+| N1b keyed null | −0.136 | .392 |
+| Llama-8B-Q4 | +0.104 | .511 |
+| Llama-8B-Q4-chat | +0.126 | .425 |
+| Qwen-1.5B-Instruct-chat | +0.018 | .908 |
+
+**No system shows a positional trend in item means.** Item order is fixed, so the confound is real in
+principle and remains a stated limitation — but it does not express itself in the quantity the gauge
+study partitions. **D10's load-bearing claim — that part-to-part variance is the check no mindless
+generator fakes — survives this test.**
