@@ -57,6 +57,40 @@ Verified verbatim quotes:
 | measurement | 1 |
 | statistic | 1 |
 
+### 1.1b ADDED 2026-08-17 04:40 — the gaming/mismatch passage. **VERIFIED VERBATIM.**
+
+Checked character-for-character against `reference/_primary/Long-et-al-2026-Studying-AI-Welfare-Empirically.txt`
+(whitespace-normalised match) on 2026-08-17. Both quotations the PDF uses are exact:
+
+> "AI systems might produce behavioral markers of consciousness because they were trained to mimic human
+> or animal behavior, or because they have learned that researchers are treating these behaviors as markers"
+
+> "behaviors that would be strong evidence of particular states in animals might be only weak evidence,
+> or no evidence at all"
+
+**⚠ TWO MANDATORY CONSTRAINTS ON HOW THESE MAY BE USED.**
+
+1. **The gaming problem is NOT the problem our ladder instruments — do not claim it is.** The source
+   reads: *"The gaming problem is a particularly severe version of the **mismatch problem**."* Gaming is
+   about **the AI system** producing markers because it was trained to mimic, or because it learned that
+   researchers treat those behaviours as markers. **Our generators are code we wrote; no model games
+   anything in this paper.** The correct parent category is the **mismatch problem**, stated one
+   paragraph earlier and VERIFIED VERBATIM:
+   > "a language model can learn to talk about suffering from human texts about pain and distress
+   > without necessarily having similar experiences"
+   That sentence is a better fit for what N5 and N6 demonstrate and should be the one quoted.
+
+2. **Do not truncate before their answer.** The second quotation continues in the source:
+   *"—especially when assessed in isolation from the kinds of internal and developmental evidence
+   discussed below,"* and §3.1.3 ("Uses and prospects") is their convergent-evidence response. Quoting
+   the fragment alone implies the blueprint names a problem and stops. **It does not.** Any sentence
+   claiming "what is missing is an instrumented version" must acknowledge that their proposed answer is
+   convergent evidence — which our Future Work independently endorses.
+
+**Licensed framing:** *we price one leg of the convergence argument the blueprint already recommends*.
+**Forbidden:** presenting our work as supplying an insight the field lacks, or as instrumenting "the
+gaming problem".
+
 **Licensed sentence:** *"The field's own methodological blueprint for empirical AI welfare research
 (Long et al. 2026, 42k words) contains no occurrence of 'psychometric', 'Cronbach', 'internal
 consistency', 'test-retest', 'baseline', or 'control condition'; reliability of self-report is

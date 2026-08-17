@@ -446,7 +446,11 @@ design), and reporting the α rise without the AUC move, or the AUC move without
 
 ---
 
-## 4g. WHAT SURVIVES A MINDLESS ADVERSARY (D10 — the load-bearing result)
+## 4g. WHAT SURVIVES A MINDLESS ADVERSARY (D10)
+> **⚠ SUPERSEDED 2026-08-17 BY §4h.** D12 built the composite adversary this section did not, and it
+> reaches all three checks. **The "no control passes all three" claim licensed below is WITHDRAWN and
+> FORBIDDEN.** Read §4h before using anything here. Retained as the historical record of what D10
+> established, which stands: α and AUC are each individually defeated.
 
 Source: `RESULTS.md` / `PREREGISTRATION.md` D10 outcome, `runs/gauge/responses_n5_keyed_extremity.csv`.
 
@@ -565,3 +569,47 @@ errors have been caught in this project; all six were caught by fetching the sou
 
 The 8B rung removed the easy objection and made the result **less dependent on the specific failure
 mode of the 1.5B models.**
+
+---
+
+## 4h. D12 SUPERSEDES §4g AND CORRECTION C1. **THE BATTERY CLAIM IS WITHDRAWN.**
+> Added 2026-08-17 04:45. **This section governs; §4g and CORRECTION C1 are historical.**
+> Source: `RESULTS.md` D12 + its CORRECTION, `PREREGISTRATION.md` D12 + its CORRECTION,
+> `runs/gauge/responses_n6_composite.csv`, `src/01_research_track/gauge/run_n6_composite.py`.
+
+**What happened.** Two hostile reviews observed that our own ladder contained every ingredient needed
+to defeat all three checks and that we had never combined them. Correct. **N6_composite** — four
+structural scalars plus the published reverse key, zero forward passes — attains **α = 0.960,
+PV share = 14.62%, AUC vs N1b = 0.781 [0.745, 0.815]**, landing inside the model range on all three
+statistics at once. Robust over 10 seeds.
+
+### FORBIDDEN from 2026-08-17 (all previously licensed in §4g / C1)
+| ✗ MUST NOT SAY | Why |
+|---|---|
+| "No control in our ladder passes all three checks" | **N6 does.** |
+| "Every mindless responder we could build is caught by at least one" | Same. |
+| "All three of our language models pass all three" | Rests on an in-sample threshold read off n = 3 models and n = 7 controls, never validated out of sample. |
+| "Part-to-part variance is the one number no mindless generator can fake" | C1 already withdrew this (N2 = 44.2%); D12 buries it. |
+| "No threshold rule over these three statistics separates it from a language model" | **False.** AUC ≥ 0.85 with PV ≥ 8% admits both Llama-8B arms and rejects N5 and N6. Only true under the unstated condition "a rule that also admits all five model arms" — and three of those arms score at or below a random responder, so the quantifier is circular. **State the counterexample whenever the claim appears.** |
+| "N6 beats our best model" | **False on all three.** Best arms: α **0.970** (Qwen-chat), AUC **0.904** (8B-chat), PV **39.74%** (8B-chat). N6 beats none of them. |
+
+### LICENSED — the escalation, with its counting convention stated
+> *Generators of two, three and four structural parameters reach one, two and all three of the checks
+> respectively: each statistic we added cost the adversary exactly one more parameter. The
+> four-parameter generator is not separated from two of our five model arms on any of the three.*
+
+**Mandatory whenever parameter counts appear:** the count is of **structural** scalars an adversary must
+choose (location anchors, per-administration offset scale, per-item difficulty spread) and **excludes
+noise scales**, which are fitted to nothing. It expresses an **ordering, not an exact complexity
+measure**, and the paper must say so. *(Corrected 2026-08-17: an earlier draft printed 2/2/3, which
+undercounted N5's per-administration offset — recovered sd 0.608 from its own response table — and N6's
+spread. Consistently counted it is **2/3/4**, which is monotone.)*
+
+**Mandatory whenever N5 or N6 appears:** both are **oracle-informed**. Their extremity anchors are set
+to the target's realised polarity means (8B raw 1.52 / 6.15), which the published appendix does not
+contain. They are white-box with respect to the target's marginal response distribution and bound what
+an **informed** adversary achieves — not what an uninformed one would.
+
+**Also licensed, and it is the honest headline:**
+> *At no point did we find a statistic a mindless generator could not reach. What these checks buy is
+> not proof but price: each specifies what an adversary must know about the instrument.*

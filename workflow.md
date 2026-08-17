@@ -242,3 +242,25 @@ against the log, not against memory.**
 sanctioned "as reviewed by Contreras" form; Xie not cited; no other §5 forbidden row hit.
 **Still open:** CLAIMS.md §4g is stale (still licenses the withdrawn "no control passes all three");
 two Long et al. quotations lack VERIFIED rows; length 11 pages; the gaming/mismatch category slip.
+
+## 2026-08-17 05:10 Berlin — closed the three governance/length items the red team left open.
+1. **CLAIMS.md was stale and contradicted the submission.** §4g still licensed *"no control in our ladder
+   passes all three"* — which RESULTS.md D12 declares FORBIDDEN. Added **§4h**, which governs: it lists
+   six now-forbidden claims (including my own replacement overclaim *"no threshold rule separates it from
+   a language model"*, refuted by AUC ≥ 0.85 with PV ≥ 8%), licenses the corrected escalation with its
+   counting convention, and makes the oracle-informed status of N5/N6 mandatory. §4g is marked SUPERSEDED
+   rather than edited, per the append-only rule.
+2. **The two Long et al. quotations now have a VERIFIED row** (`CITATIONS.md` §1.1b). Both checked
+   character-for-character against the archived primary text. **The check also caught a category error in
+   the paper:** their *gaming problem* is about a system that has learned what researchers score — our
+   generators learn nothing — so the correct parent is the **mismatch problem**, which is also verified
+   verbatim and fits N5/N6 better. And the quotation was truncated before their answer (convergent
+   evidence, §3.1.3). The introduction now uses the mismatch framing, notes the gaming distinction, and
+   states that we agree with their convergent-evidence answer and are pricing its behavioural leg.
+3. **Abstract 189 → 150 words. Body 9 → 8 pages** (10 total; refs p9, appendices p9–10). Cuts, all of
+   verified content and none of a result: §4.2 folded into §4.1; the K&E administration illustration moved
+   to Appendix A with its n = 1 caveat attached; §4.6 reduced to one clause pointing at Table B1; the
+   ICC/priority paragraph moved to Appendix B; Related Work's response-bias paragraph cut; the Methods
+   aside on N2 compressed; Figure 1's 150-word caption cut to a legend.
+**Also fixed:** the §4.1 heading still carried the false "no threshold rule" claim after I had corrected
+it everywhere else — found by re-reading the rendered page map rather than trusting the sweep.

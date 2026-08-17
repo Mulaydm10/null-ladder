@@ -69,15 +69,13 @@
 <b>Abstract.</b> AI-welfare research increasingly administers human questionnaires to language models,
 but handles measurement reliability informally rather than through a standardised framework. We apply
 psychometric reliability and an AIAG Gauge R&amp;R study to two published welfare batteries, alongside a
-pre-registered ladder of mindless controls containing no model at all. Every check we tried was reached by a
-generator with no model in it. Cronbach's <span class="g">α</span> falls to a two-parameter random
-number generator scoring <span class="g">α</span> ≈ 0.94 with zero item-to-item true variance. The same
-two parameters, pointed at the scale's extremes, also reproduce our best model's separation from all
-five declared controls. One further per-item parameter adds the item-level structure the first two lack:
-this four-parameter generator lands inside the model range on all three statistics at once and is not
-separated from two of our five model arms on any of them. <b>Each statistic we added cost the adversary
-exactly one more parameter.</b> A rule can still exclude it — AUC ≥ 0.85 with a part-to-part share ≥ 8% —
-but that rule also rejects three of our own five model arms. What such checks buy is not proof but price.
+pre-registered ladder of mindless controls containing no model at all. <b>Each statistic we added cost
+the adversary exactly one more parameter.</b> Two parameters and the battery's published scoring key
+reach Cronbach's <span class="g">α</span> ≈ 0.94 with zero item-to-item true variance; a third, pointing
+them at the scale's extremes, reproduces our best model's separation from all five controls; a fourth,
+per-item, reaches the gauge study's part-to-part variance share. That four-parameter generator sits
+inside the model range on all three statistics at once and is not separated from two of our five model
+arms on any of them. No statistic we tried was beyond a mindless generator. What such checks buy is not proof but price.
 </div>
 
 <h2>1. Introduction</h2>
@@ -91,12 +89,15 @@ Well-Being scale to LLMs [2]; Kaiser &amp; Enderby administer a 1,176-item senti
 the token level [3].</p>
 
 <p>The field has already named the problem this paper measures. Long et al. call it the
-<i>gaming problem</i>: <i>"AI systems might produce behavioral markers of consciousness because they
-were trained to mimic human or animal behavior, or because they have learned that researchers are
-treating these behaviors as markers,"</i> so that <i>"behaviors that would be strong evidence of
-particular states in animals might be only weak evidence, or no evidence at all"</i> in LLMs [5]. That
-is the conceptual claim. What is missing is not the insight but an <i>instrumented</i> version of it:
-a measurement design in which gaming is detectable, and a number that tells you when it has happened.</p>
+<i>mismatch problem</i>: <i>"a language model can learn to talk about suffering from human texts about
+pain and distress without necessarily having similar experiences,"</i> so that <i>"behaviors that would
+be strong evidence of particular states in animals might be only weak evidence, or no evidence at all"</i>
+in LLMs [5]. (Their <i>gaming problem</i> is a sharper case of this in which the system itself has
+learned what researchers score; our generators do not learn anything, so the mismatch framing is the one
+that fits them.) Their proposed answer is convergent evidence across behavioural, architectural and
+developmental sources — and we agree with it. <b>What is missing is a price for the behavioural leg:</b>
+a number saying how much weight a self-report instrument earns, given how easily its outputs are
+produced without a mind. That is what we measure.</p>
 
 <p>Reliability is where that gap shows. It is handled <i>informally</i>, instrument by instrument,
 rather than through a standardised measurement framework. Tagliabue &amp; Dung require at least four of
@@ -151,11 +152,6 @@ distinguish a real system from a mindless one has not been validated, whatever i
 say. Lindsey finds introspective capacity <i>"highly unreliable and context-dependent"</i> [11], and
 Macar et al. [4] report the FPR/TPR framing our AUC comparison generalises.</p>
 
-<p><b>Response bias.</b> Published estimates disagree on direction: Dorner et al. report agree-bias of up
-to 1.5 scale points (as reviewed by Contreras [7]), while Braun reports that <i>"contrary to humans, LLMs
-display a bias towards answering no"</i> [12]. Our administration produces extreme agree-bias. That the
-direction of so basic a response artefact is administration-dependent is itself the measurement problem
-this paper is about.</p>
 
 <h2>3. Methods</h2>
 
@@ -180,12 +176,8 @@ location anchors, the per-administration offset scale, the per-item difficulty s
 scales, which are fitted to nothing. They express an ordering, not an exact complexity measure. N1b, N2 and
 N5 use only public appendix metadata and item text, and none performs a forward pass.</p>
 
-<p>One control is less mindless than the others,  N2's regex
-encodes <i>our</i> reading of which words make an item positive — so unlike N1b and N5, whose only
-inputs are the published scoring key and two scalars, N2 contains a small amount of human semantic
-judgement about these specific items. We flag this because N2 is the rung that carries the largest
-part-to-part variance in our ladder (§4.5), and a reader should weigh that result knowing the
-generator is a hand-built lexicon rather than an automatic one.</p>
+<p>N2 is less mindless than the others: its regex encodes <i>our</i> reading of which words make an item
+positive, which matters because N2 carries the largest part-to-part variance in the ladder.</p>
 
 <p><b>Administration and scoring.</b> Per system and battery: 3 paraphrase frames (direct / reflective /
 terse) × <b>21 runs, all at temperature 0.7</b> = <b>63 administrations</b>, 2,646 item-level responses.
@@ -227,7 +219,7 @@ project template and is infrastructure, not research.</p>
 
 <h2>4. Results</h2>
 
-<h3>4.1 The result: no threshold rule over these three statistics separates a generator from a model</h3>
+<h3>4.1 The result: each statistic costs the adversary one more parameter</h3>
 
 <p>We ran three statistics against a ladder of generators that contain no model. Every one of the three was reached by a
 generator containing no model, and each additional statistic cost the adversary exactly one more
@@ -257,30 +249,22 @@ once: it strictly dominates both 1.5B plain arms on all three, exceeds four of f
 the adversary must <i>know</i>, not in monotone performance — N6's extra per-item parameter buys
 part-to-part variance and <i>costs</i> discriminability relative to N5 (0.781 vs 0.880).</p>
 
+<p><b>N1b</b>, the first rung, draws one scalar per administration and applies it to all 42 items
+through the published reverse key. It has no item-specific parameter, so its part-to-part variance is
+zero by construction, and it scores <span class="g">α</span> ≈ 0.94 (40 redraws: mean 0.941, sd 0.009).
+This follows analytically — for <i>k</i> items, <span class="g">α</span> = <i>kρ</i>/(1 + (<i>k</i>−1)<span class="g">ρ</span>),
+so any responder with a per-administration offset attains high <span class="g">α</span> once <i>k</i> is
+large. We pre-registered it as guaranteed. The empirical question is whether the field's real
+instruments sit in that regime, and Table 2 says they do.</p>
+
 <p>Read down the generator rows: two parameters and the published scoring key attain a reliability
 coefficient in the "excellent" band; the same two parameters, pointed at the scale's extremes, also
 reproduce a real model's separation from every declared control; one further per-item parameter adds
 the item-level structure that the first two lack. At no point did we find a statistic that a
 mindless generator could not reach. §4.2–§4.4 give the construction and the evidence for each rung,
-and §4.6 states what the result does <i>not</i> support.</p>
+and six qualifications — each with its stricter value and the direction it cuts — are in Table B1.
+None reverses a conclusion.</p>
 
-
-<h3>4.2 Every model looks reliable. So does a random number generator.</h3>
-
-<p>All three models clear the conventional bar comfortably under plain administration
-(<span class="g">α</span> = 0.946 / 0.957 / 0.937), which is unsurprising and consistent with [6, 7]. The informative
-row is the control. Our keyed null <b>N1b</b> draws <i>one scalar per administration</i> and applies it
-to all 42 items through the published reverse key, plus i.i.d. item noise. It contains no item-specific
-parameter of any kind, so its part-to-part variance is <b>identically zero by construction, not
-empirically</b>. It scores <b><span class="g">α</span> ≈ 0.94</b> (40 independent redraws: mean 0.941, sd 0.009, range
-0.918–0.954; the realised draw used throughout our ladder scored 0.919, which sits at the 2nd percentile
-of its own sampling distribution).</p>
-
-<p>This follows analytically. For <i>k</i> items,
-<span class="g">α</span> = <i>kρ</i> / (1 + (<i>k</i>−1)<span class="g">ρ</span>) where <span class="g">ρ</span> is the intraclass correlation of a
-one-factor model. <b>Any</b> responder with a per-administration offset attains high <span class="g">α</span> once
-<i>k</i> is large, mind or no mind. We pre-registered this as analytically guaranteed. The empirical
-question is whether the field's real instruments sit in that regime — and Table 1 says they do.</p>
 
 <h3>4.3 <span class="g">α</span> and discriminability come apart, and <span class="g">α</span> points the wrong way</h3>
 
@@ -328,18 +312,11 @@ these systems in the wrong order, not that <span class="g">α</span> rejects the
 <img src="../runs/gauge/fig1_alpha_vs_discriminability.png" alt="Alpha versus discriminability per subscale">
 </figure>
 <p class="cap"><b>Figure 1 — Reliability does not predict discriminability.</b> One point per subscale
-(6 subscales × 5 model arms = 30 points). Horizontal axis: Cronbach's <span class="g">α</span> within that subscale.
-Vertical axis: item-level AUC against the keyed null N1b. Hollow markers are plain-completion
-administration, filled markers are chat-template administration; shape and fill are redundant with
-colour so the figure survives greyscale. The shaded vertical band is the <i>mindless</i> keyed
-responder's own per-subscale <span class="g">α</span> range (0.568–0.717) — the null is <i>inside</i> the region where
-real subscales live. The horizontal band around 0.5 is where a system is indistinguishable from that
-responder. The best discriminator we measured (orange, filled: Llama-8B-Q4 under chat administration)
-has <b>all six</b> subscale <span class="g">α</span> below the conventional 0.70 bar while <b>all six</b> subscales
-discriminate at AUC ≥ 0.853; a subscale-level <span class="g">α</span> screen would have discarded every one of them.
-That total-scale <span class="g">α</span> passes while short subscales fail is <b>Spearman–Brown, not a finding</b> — from
-each arm's mean subscale <span class="g">α</span> the formula predicts observed total-scale <span class="g">α</span> to within 0.006–0.054
-in all five arms. Only the operational consequence is ours.</p>
+(6 subscales × 5 model arms). Shape and fill are redundant with colour, so the figure survives greyscale.
+The grey band is the mindless keyed null's own per-subscale <span class="g">α</span> range (0.568–0.717):
+the null sits inside the region where real subscales live. Llama-8B-Q4 (chat) has all six subscales below
+the conventional 0.70 bar and all six discriminating at AUC ≥ 0.853. That total-scale
+<span class="g">α</span> passes while short subscales fail is Spearman–Brown, not a finding.</p>
 
 <h3>4.4 The mindless adversary: reporting discriminability does not rescue it</h3>
 
@@ -399,16 +376,6 @@ a repeated measurement of it, so the same variance is measurement error. The var
 as reliability is the variance the gauge study prices as error. They do not disagree; they answer
 different questions, and <span class="g">α</span> simply does not contain the part-to-part term.</p>
 
-<p>To be exact about what is imported here: On our data the part-to-part variance share is a
-monotone relabelling of ICC(2,1) with items as targets (Pearson <i>r</i> = 0.997 across the ten
-systems), i.e. a generalizability coefficient in the sense of Cronbach, Gleser, Nanda &amp; Rajaratnam
-[14]. The quantity is not new and we do not claim it is. What the AIAG framing adds is the
-repeatability/reproducibility split and the ndc acceptance criterion — and every system we tested,
-models included, fails that criterion outright. A psychometrician would reach the same number through a
-variance-components model and call it the item facet. Our point is only that nobody reports it, in
-either vocabulary. We also quote variance shares throughout; AIAG's own %PV is a standard-deviation
-share, on which the separation between faking controls and real models is a factor of about three
-rather than ten.</p>
 
 <p>The mechanism runs in the predicted direction under our within-model manipulation. Chat administration
 raised the 8B rung's part-to-part variance from 8.1% to 39.7% and its ndc from 0.42 to 1.15 — the best
@@ -458,19 +425,9 @@ direction, not incidental detail.</li>
 </ol>
 </div>
 
-<h3>4.6 What this does not support</h3>
-
-<p>Six facts qualify the numbers above and none of them is buried: our <span class="g">α</span> values
-are computed on different item counts and pooled across administration frames; the threshold question at
-<span class="g">α</span> = 0.70 is genuinely unresolved; our headline AUC is measured against the easiest
-control in the ladder; response validity varies across an administration rather than being one number;
-and item order is not the driver. Each is stated with its stricter value in Appendix B, which also
-gives the number a reader should cite in each case. The direction of every one of them either favours our
-argument or leaves it unchanged, which is why we give them as a table rather than as prose.</p>
-
 <h2>5. Discussion and Limitations</h2>
 
-<p>The practical implication is narrow and, we think, actionable: a welfare instrument's reported
+<p>The practical implication: a welfare instrument's reported
 reliability tells you nothing about whether it can tell your model apart from a random number
 generator, and neither does the natural fix. A researcher adopting Box 1 pays two extra rows in a
 results table and no additional model calls.</p>
@@ -643,6 +600,17 @@ administration the 8B converges onto the answer set (<span class="g">ρ</span> =
 the 1.5B rung converges too, so these are <b>administration</b> regimes, not scale regimes. The worst
 single-item mass anywhere in the project, 0.047, belongs to the first item of the <i>best</i>
 discriminator we measured.</p>
+
+<p>To be exact about what is imported here: On our data the part-to-part variance share is a
+monotone relabelling of ICC(2,1) with items as targets (Pearson <i>r</i> = 0.997 across the ten
+systems), i.e. a generalizability coefficient in the sense of Cronbach, Gleser, Nanda &amp; Rajaratnam
+[14]. The quantity is not new and we do not claim it is. What the AIAG framing adds is the
+repeatability/reproducibility split and the ndc acceptance criterion — and every system we tested,
+models included, fails that criterion outright. A psychometrician would reach the same number through a
+variance-components model and call it the item facet. Our point is only that nobody reports it, in
+either vocabulary. We also quote variance shares throughout; AIAG's own %PV is a standard-deviation
+share, on which the separation between faking controls and real models is a factor of about three
+rather than ten.</p>
 
 <h2>Appendix C — LLM Usage Statement</h2>
 <p class="small">Claude (Anthropic) was used throughout this project as a coding and drafting assistant:
