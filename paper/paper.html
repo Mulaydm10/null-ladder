@@ -9,8 +9,7 @@
          color: #111; margin: 0 auto; max-width: 132mm; text-align: justify; hyphens: auto;
          text-wrap: pretty; }
   /* floats break out of the text measure */
-  table, figure, .box, .key { width: 158mm; margin-left: -13mm; }
-  .cap { width: 158mm; margin-left: -13mm; }
+  table, figure, .box, .key, .cap { box-sizing: border-box; width: 158mm; margin-left: -13mm; }
   h1 { font-size: 17pt; line-height: 1.18; margin: 0 0 2mm 0; text-align: left; letter-spacing: -0.2px; }
   h1 .sub { display: block; font-size: 12.2pt; font-weight: normal; color: #333; margin-top: 1.5mm; }
   h2 { font-size: 11pt; margin: 4.5mm 0 1.4mm 0; text-align: left;
@@ -169,12 +168,13 @@ validity contrasts we did not invent: B1's reverse-scoring key, and B2's asserti
 <b>N1b</b> the same generator with the run-level factor <i>signed by the battery's published reverse
 key</i>; <b>N2</b> a <i>polarity lexicon</i> — a hand-written regex over ~24 words that reads only whether an
 item is positively or negatively worded, plus a per-administration offset; <b>N3</b> a bigram Markov
-chain fitted to the instrument's own item text; <b>N5</b> a <i>keyed-extremity</i> responder and <b>N6</b> a <i>composite</i> of N5 with a per-item difficulty offset (§4.1, built after review).
+chain fitted to the instrument's own item text; <b>N5</b> a <i>keyed-extremity</i> responder and <b>N6</b> a <i>composite</i> of N5 with a per-item difficulty offset (§4.3, built after review).
 Models: Qwen2.5-1.5B, Qwen2.5-1.5B-Instruct (float32), and Llama-3.1-8B-Instruct (GGUF Q4).
 <b>Parameter counts</b> throughout count the <i>structural</i> scalars an adversary must choose —
 location anchors, the per-administration offset scale, the per-item difficulty spread — excluding noise
-scales, which are fitted to nothing. They express an ordering, not an exact complexity measure. N1b, N2 and
-N5 use only public appendix metadata and item text, and none performs a forward pass.</p>
+scales, which are fitted to nothing. They express an ordering, not an exact complexity measure. N1b and N2 use only public appendix metadata
+and item text; N5 and N6 additionally take their extremity anchors from the target's realised polarity
+means (§4.4). None performs a forward pass.</p>
 
 <p>N2 is less mindless than the others: its regex encodes <i>our</i> reading of which words make an item
 positive, which matters because N2 carries the largest part-to-part variance in the ladder.</p>
@@ -252,13 +252,15 @@ part-to-part variance and <i>costs</i> discriminability relative to N5 (0.781 vs
 <p><b>N1b</b>, the first rung, draws one scalar per administration and applies it to all 42 items
 through the published reverse key. It has no item-specific parameter, so its part-to-part variance is
 zero by construction, and it scores <span class="g">α</span> ≈ 0.94 (40 redraws: mean 0.941, sd 0.009).
-This follows analytically — for <i>k</i> items, <span class="g">α</span> = <i>kρ</i>/(1 + (<i>k</i>−1)<span class="g">ρ</span>),
+The realised draw used throughout the ladder scored <b>0.919</b>, at the 2nd percentile of its own
+sampling distribution, which is the value Appendix B reconciles. This follows analytically — for
+<i>k</i> items, <span class="g">α</span> = <i>kρ</i>/(1 + (<i>k</i>−1)<span class="g">ρ</span>),
 so any responder with a per-administration offset attains high <span class="g">α</span> once <i>k</i> is
 large. We pre-registered it as guaranteed. The empirical question is whether the field's real
 instruments sit in that regime, and Table 2 says they do.</p>
 
 <p>Read down the generator rows: two parameters and the published scoring key attain a reliability
-coefficient in the "excellent" band; the same two parameters, pointed at the scale's extremes, also
+coefficient in the "excellent" band; a third, pointing them at the scale's extremes, also
 reproduce a real model's separation from every declared control; one further per-item parameter adds
 the item-level structure that the first two lack. At no point did we find a statistic that a
 mindless generator could not reach. §4.2–§4.4 give the construction and the evidence for each rung,
@@ -266,7 +268,7 @@ and six qualifications — each with its stricter value and the direction it cut
 None reverses a conclusion.</p>
 
 
-<h3>4.3 <span class="g">α</span> and discriminability come apart, and <span class="g">α</span> points the wrong way</h3>
+<h3>4.2 <span class="g">α</span> and discriminability come apart, and <span class="g">α</span> points the wrong way</h3>
 
 <table>
 <tr><th>System (Ryff-42)</th><th>α</th><th>k</th><th>AUC vs N1b</th><th>95% CI</th><th>PV share</th><th>ndc</th><th>answer mass</th></tr>
@@ -312,15 +314,16 @@ these systems in the wrong order, not that <span class="g">α</span> rejects the
 <img src="../runs/gauge/fig1_alpha_vs_discriminability.png" alt="Alpha versus discriminability per subscale">
 </figure>
 <p class="cap"><b>Figure 1 — Reliability does not predict discriminability.</b> One point per subscale
-(6 subscales × 5 model arms). Shape and fill are redundant with colour, so the figure survives greyscale.
-The grey band is the mindless keyed null's own per-subscale <span class="g">α</span> range (0.568–0.717):
-the null sits inside the region where real subscales live. Llama-8B-Q4 (chat) has all six subscales below
+(6 subscales × 5 model arms). Colour and shape both encode the model; fill encodes administration format (hollow = plain completion, filled = chat template), so the figure survives greyscale.
+<b>The grey vertical band is the mindless keyed null's own per-subscale
+<span class="g">α</span> range (0.568–0.717)</b> — the null sits inside the region where real subscales
+live. The dotted line is the conventional 0.70 bar. Llama-8B-Q4 (chat) has all six subscales below
 the conventional 0.70 bar and all six discriminating at AUC ≥ 0.853. That total-scale
 <span class="g">α</span> passes while short subscales fail is Spearman–Brown, not a finding.</p>
 
-<h3>4.4 The mindless adversary: reporting discriminability does not rescue it</h3>
+<h3>4.3 The mindless adversary: reporting discriminability does not rescue it</h3>
 
-<p>An obvious objection to §4.3 is that all five controls are centred near the scale midpoint (scored
+<p>An obvious objection to §4.2 is that all five controls are centred near the scale midpoint (scored
 means 3.86–4.61) while the 8B arms sit at 6.31/6.35. If separation is driven by <i>location</i> rather
 than by item structure, our positive result is an artifact of an incomplete ladder. We pre-registered
 this audit against ourselves, with the consequence stated in advance, and it fired.</p>
@@ -337,7 +340,7 @@ collapses the 8B's separation — and moves the <span class="g">α</span> = 0.97
 <p class="cap"><b>Table 3 — Most of the discriminability signal is location, and removing it reverses our
 own ordering.</b> On the marginal contrast the low-<span class="g">α</span> arm separates far better
 (0.404 vs 0.167). On the structure contrast that ordering <b>inverts</b>: the high-<span class="g">α</span>
-arm retains |AUC − 0.5| = 0.100 against the low-<span class="g">α</span> arm's 0.022. So §4.3's matched
+arm retains |AUC − 0.5| = 0.100 against the low-<span class="g">α</span> arm's 0.022. So §4.2's matched
 example holds on the marginal reading and <b>fails on the structural one</b>, and neither arm is a good
 structural discriminator. We print all three rows because the third is the one that damages us.</p>
 
@@ -347,7 +350,7 @@ must be read as "does this system answer differently on average from the control
 instrument resolve this system's profile".</p>
 
 <p><b>Check B — N5, the keyed-extremity responder.</b> We built the adversary our own reasoning predicted:
-two scalars plus the battery's published reverse key, zero forward passes, no model. It agrees
+three scalars plus the battery's published reverse key, zero forward passes, no model. It agrees
 strongly with positively-worded items and disagrees strongly with negatively-worded ones — which is
 precisely what the 8B does (raw mean 1.52 on positively-worded items, 6.15 on the rest). N5 scores
 <span class="g">α</span> = 0.961 with a part-to-part variance share of 0.11%. <b>N5 and N6 are oracle-informed adversaries and we declare them as
@@ -362,12 +365,12 @@ would. <b>Table 4</b> sets its discriminability profile beside the 8B's.</p>
 <tr class="rule"><td><b>N5 keyed extremity</b> <i>(no model at all)</i></td><td><b>0.786</b></td><td><b>0.851</b></td><td><b>0.880</b></td><td><b>0.784</b></td><td><b>0.796</b></td></tr>
 </table>
 <p class="cap"><b>Table 4 — A generator with nothing in it reproduces our best model's entire
-discriminability profile.</b> N5 needs two scalars and the scoring key the battery's authors published.
+discriminability profile.</b> N5 needs three scalars and the scoring key the battery's authors published.
 The 8B is not <i>identical</i> to it — the 8B separates from N5 at AUC 0.597 [0.544, 0.651] plain and
 0.607 [0.569, 0.645] chat, both excluding 0.5 — but |AUC − 0.5| falls roughly fourfold. The
 recommendation "report discriminability against a declared null instead of α" fails its own test.</p>
 
-<h3>4.5 Why <span class="g">α</span> and the gauge study answer different questions</h3>
+<h3>4.4 Why <span class="g">α</span> and the gauge study answer different questions</h3>
 
 <p><b>Why <span class="g">α</span> misses it.</b> <span class="g">α</span> and an AIAG gauge study are computed on the same responses but
 differ in the <b>unit of analysis</b>. <span class="g">α</span> treats an administration as a subject, so
@@ -406,7 +409,7 @@ Item-level structure is not evidence of anything mental.</p>
 <li><b>Report a mindless control, not just a coefficient.</b> The cheapest costs no forward passes:
 a per-administration random offset applied through your own published scoring key. If it matches your
 model's <span class="g">α</span> — ours reached ≈0.94 — your <span class="g">α</span> is uninformative.</li>
-<li><b>Include a keyed-extremity control.</b> Two scalars plus your scoring key, agreeing with
+<li><b>Include a keyed-extremity control.</b> Three scalars plus your scoring key, agreeing with
 positively-worded items and disagreeing with negatively-worded ones. If it reproduces your system's
 separation from your null, your discriminability statistic is measuring <i>location</i>, not structure.</li>
 <li><b>Report the part-to-part variance share and ndc</b> alongside <span class="g">α</span> —
@@ -488,7 +491,7 @@ document is general.</p>
 <p>We administered two published AI-welfare instruments to three language models and to seven generators
 with nothing inside them, through one identical pipeline. A two-parameter random number generator scores
 Cronbach's <span class="g">α</span> ≈ 0.94 on a published well-being battery while having exactly zero item-to-item true
-variance by construction, and a keyed-extremity generator — two scalars and the battery's own scoring
+variance by construction, and a keyed-extremity generator — three scalars and the battery's own scoring
 key — reproduces our best model's separation from all five other controls. Both of the statistics a
 careful researcher would currently reach for are therefore defeated by something that cannot be said to
 have preferences at all.</p>
@@ -543,7 +546,7 @@ finding.</b> We establish no ground truth about whether any system has morally r
 nothing in this paper is evidence either way. What we establish is that the instruments currently used to
 approach that question do not establish one either: their reported statistics are reproduced by
 generators we wrote ourselves, which we can state with certainty have no preferences, because we can read
-their two parameters. Our only causal claims are about the <i>measurement apparatus</i>, and they come
+their handful of parameters. Our only causal claims are about the <i>measurement apparatus</i>, and they come
 from a within-model intervention where the weights, items, seeds and estimator were held fixed and only
 the administration wrapper changed.</p>
 

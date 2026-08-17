@@ -86,11 +86,10 @@ def main():
                 arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.0,
                                 connectionstyle="arc3,rad=0.24", shrinkA=6, shrinkB=7))
 
-    # inside the band, in its empty vertical stretch; verified by rendering
-    ax.text((NULL_SUB_LO + NULL_SUB_HI) / 2, 0.725,
-            f"the mindless keyed responder's own\nsubscale α range ({NULL_SUB_LO:.2f}–{NULL_SUB_HI:.2f})",
-            fontsize=7.6, color=INK, va="center", ha="center", rotation=90,
-            fontweight="bold", linespacing=1.4)
+    # ABOVE the plot area, not inside it: the rotated in-band version collided with
+    # both the 8B annotation and the chance strip (red-team SERIOUS-5).
+    # The band carries no in-plot label: every position tried collided with an
+    # annotation or the chance strip. The caption names it instead (red-team SERIOUS-5).
     ax.text(NULL_SUB_HI + 0.020, 0.80, "conventional\nbar (α = .70)", fontsize=7.6, color=MUTED,
             va="center", ha="left", linespacing=1.4)
     ax.text(0.012, 0.512, "chance — indistinguishable from a mindless responder",

@@ -264,3 +264,30 @@ two Long et al. quotations lack VERIFIED rows; length 11 pages; the gaming/misma
    aside on N2 compressed; Figure 1's 150-word caption cut to a legend.
 **Also fixed:** the §4.1 heading still carried the false "no threshold rule" claim after I had corrected
 it everywhere else — found by re-reading the rendered page map rather than trusting the sweep.
+
+## 2026-08-17 05:55 Berlin — RED TEAM VERIFICATION PASS. 7/10 landed; 3 FATAL found and fixed.
+Verified LANDED: the fabricated ndc, the ndc formula, the three-row Check A table, the false threshold
+claim, CLAIMS §4h, the CITATIONS §1.1b rows + mismatch reframe, and the 150-word abstract.
+**Three FATALs it found in the fixes themselves:**
+- **F1 — Box 1 was clipped mid-word in six places.** `.box`/`.key`/`table` had `width:158mm` plus padding
+  and border with **no `box-sizing`**, so they overflowed the 166mm content box and Chromium clipped the
+  right edge. The PDF rendered "positively-worded **ite**", "from your null, **you**", "the only **on**".
+  The paper's flagship deliverable, a six-item checklist, had four items with words cut off. Confirmed by
+  diffing `pdftotext` output against the HTML source; fixed with `box-sizing: border-box`; re-verified —
+  five probe strings now all present.
+- **F2 — the parameter-count correction did not sweep the prose.** Table 1 said N5 = 3 while five prose
+  sentences still said "two scalars"/"the same two parameters", so read literally the escalation was
+  2 → 2 → 4 — refuting the headline three inches below the table asserting it. All five fixed.
+- **F3 — Methods contradicted the oracle disclosure.** Methods said "N1b, N2 and N5 use only public
+  appendix metadata and item text"; §4.4 said their anchors come from the target's polarity means, which
+  the appendix does not contain. Methods now separates N1b/N2 from N5/N6.
+**Also fixed:** §4.2 had been deleted in the previous commit but was still cross-referenced twice, and the
+sections ran 4.1 → 4.3 → 4.4 → 4.5 (renumbered, refs repointed); the 0.919 realised-draw reconciliation
+that Table B1 depends on was deleted with §4.2 and is restored; Figure 1's rotated band label collided
+with two annotations — after two failed repositionings the label is removed from the plot entirely and
+the band is named in the caption instead; the caption's "shape and fill are redundant with colour" was
+false (fill is the *only* encoding of administration format) and is corrected.
+**Red team found ZERO numerical errors** — every value in Tables 1–4, Box 1, Appendix B, §4.4 and §5
+recomputed or traced to source, no forbidden string from CLAIMS §5 or §4h, every quotation VERIFIED.
+**Third instance of a restructure silently breaking a logged fix.** The standing check after any
+structural edit is now: diff `pdftotext` against the HTML, and re-grep every cross-reference.
