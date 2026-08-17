@@ -160,3 +160,28 @@ so the comparison cannot be cherry-picked. Also disclosed: the escalation is **n
 **Confirmed clean by the same review:** all twelve reference entries match CITATIONS.md exactly, every
 quoted string traces to a VERIFIED row, every arXiv ID is right, and Dorner/Xie are correctly handled
 (Dorner only as "as reviewed by Contreras", Xie not cited).
+
+## 2026-08-17 02:10 Berlin — RESTRUCTURE: the result now leads §4.
+Acting on the convergent finding from the writing critic and the judge simulation — not that the
+concept was unclear, but that **the paper stated every result and then dismantled it**, so a reader
+could not say what survived. Adding N6 had made this worse (five consecutive retractions).
+**Changes, all moves of verified content rather than new writing:**
+- **New §4.1 leads with the escalation table** (was Table 4, buried in §4.4) and states the finding
+  before any evidence. Sections renumbered 4.1→4.2 … 4.4→4.5; tables renumbered in document order.
+- **§4.5's wall of six disclosures → Appendix B, as Table B1** with columns
+  `Disclosure | As reported | Stricter treatment | Direction`. Appendices are excluded from the page
+  recommendation, so this costs nothing and makes the caveats *more* legible, not less. Body keeps a
+  one-paragraph pointer.
+- **De-narration pass**: removed the self-narrating constructions the writing critic counted
+  ("We should be clear about…", "presenting it as one would be dishonest", "We note honestly that…",
+  "which is why we state it", "This is the real shape of the result", "we should say so plainly").
+- **Page numbers added**; measure narrowed (22mm side margins); `.small` raised to 8.9pt and
+  left-aligned; h3 enlarged with `break-after: avoid`.
+- Duplicate Serapio-García concession cut from the intro; the closing sentence given its own paragraph.
+**THREE FORBIDDEN CLAIMS WERE STILL LIVE and are now gone** — my earlier consistency sweep was buggy
+(it stripped tags to spaces, so `bar <b>both</b> arms pass` never matched the search string). Caught by
+reading the rendered PDF instead of trusting the sweep. Fixed: "at the conventional 0.70 bar both arms
+pass" (CLAIMS §5, NOT DEFENSIBLE); "the best measurement behaviour of any system we tested" (N2's ndc
+1.26 beats it); Box 1's "the control with the highest α (0.919)" (N5 and N6 are higher).
+Sweep rewritten with whitespace normalisation; all twelve probes now clean.
+Abstract retrimmed to **150 words**. Total 10 pages: body through §6 + references = 8, appendices = 2.
