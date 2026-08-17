@@ -108,6 +108,25 @@ tasks/01_research_track/instruments/KE_sentience_16.csv
 # Third-party PDFs kept locally for verification; do not redistribute.
 tasks/01_research_track/reference/_primary/
 # Bulk raw responses (regenerable from src/); metrics CSVs are force-added instead.
-runs/gauge/responses_*.csv
-runs/gauge/probs_*.npy
 .playwright-mcp/
+
+# Raw response tables ARE published: they are our measurements (item IDs and
+# probabilities), not the upstream instruments. KE_sentience_16.csv stays out.
+!runs/gauge/responses_*.csv
+!runs/gauge/*.png
+!runs/gauge/*.pdf
+
+# Working record, not a source. Descriptions in here are known to be wrong.
+tasks/01_research_track/ideation/
+# Session scaffolding, not research.
+HANDOFF.md
+tools/AGENT_CONTEXT.md
+notes/ai_onboarding_prompt.md
+notes/task_summary_template.md
+data/
+logs/
+models/
+notebooks/
+scratch/
+tests/
+submissions/
