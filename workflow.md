@@ -211,3 +211,34 @@ Presentation 2/5 largely on this); Figure 1 illustrates §4.3, which is no longe
 Long et al. word count still reads faintly as a gotcha aimed at a sprint co-organizer.
 Judge scores on the revision: Impact 3, Execution 3 (high), Presentation 2. Verdict "solid middle."
 Fellowship: **"the clearest yes in the review."**
+
+## 2026-08-17 04:00 Berlin — RED TEAM ON THE REVISION. Three FATAL, all verified, all fixed.
+**F3 is the important one, and it is a process failure on my part.** On 2026-08-17 01:20 I recorded in
+this log that the full three-row Check A table was "now in §4.3 with the reversal stated," having called
+it "the worst exposure in the draft." **The restructure two hours later silently deleted it.** The
+paper shipped two of three rows of its own pre-registered audit — omitting the row
+(Qwen-1.5B-Instruct-chat, 0.333 → mean-centred **0.400**, |AUC−0.5| **0.100** vs the 8B-chat's 0.022)
+that inverts the matched example on the structural reading. For a paper whose differentiator is
+falsification discipline, being caught truncating its own audit table would have been fatal. **Restored
+as Table 3, with the reversal stated in the caption, and the tables renumbered.**
+**Lesson: a large restructure can silently revert a recorded fix. Re-verify fixes after any restructure,
+against the log, not against memory.**
+- **F1 — a fabricated number.** Limitations said "best ndc anywhere: 1.79, N6's". Recomputed from
+  `responses_n6_composite.csv`: N6's ndc is **0.5835**. 1.79 was the `spread=3` variant from my
+  exploratory sweep, which is not the shipped generator. The true maximum anywhere is **N2's 1.255**
+  (`gauge_rr.csv`) — and the paper says so two pages earlier, so it contradicted itself. Fixed.
+- **F2 — the Methods formula was wrong.** Paper: "ndc = 1.41 × (PV / GRR)". Code
+  (`metrics.py:105`): `1.41 * np.sqrt(PV / GRR)`, because `gauge_rr` stores PV and GRR as variances.
+  Verified: N2 gives 1.41·√(0.96681/1.22033) = 1.2548 = published 1.2550; without the root, 1.117 ≠ 1.26.
+  A wrong formula for the one statistic whose import is the paper's novelty claim. Fixed.
+- **S1** stale cross-reference (§4.5 → §4.6) left by the renumber. **S5** Box 1 claimed N2 was hardest
+  for all three models; `metrics_null_choice.csv` says **2 of 3**, the third a statistical tie. **S6**
+  Box 1 item 5 was grammatically broken by an earlier edit ("null: in our keyed null … was the easiest").
+  **S12** the paper claimed "all work done 14–16 August" while D12 and `responses_n6_composite.csv` are
+  timestamped 17 August — legitimately inside the window (deadline 17 Aug 13:59 Berlin) but contradicted
+  by the repo the paper invites judges to inspect. All fixed.
+**Red team verified clean:** every number in Tables 1–4 and B1 against source; all seven controls at
+63×42 = 2,646; every D12-corrected N6 claim; all 14 references against CITATIONS rows; Dorner in the
+sanctioned "as reviewed by Contreras" form; Xie not cited; no other §5 forbidden row hit.
+**Still open:** CLAIMS.md §4g is stale (still licenses the withdrawn "no control passes all three");
+two Long et al. quotations lack VERIFIED rows; length 11 pages; the gaming/mismatch category slip.

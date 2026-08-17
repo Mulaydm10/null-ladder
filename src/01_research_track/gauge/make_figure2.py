@@ -51,7 +51,7 @@ def arm(system):
 def main():
     d = pd.read_csv(OUT / "subscale_points_all.csv")
 
-    fig, ax = plt.subplots(figsize=(7.6, 5.4), dpi=220)
+    fig, ax = plt.subplots(figsize=(5.4, 3.9), dpi=220)
     ax.set_facecolor(SURF); fig.patch.set_facecolor(SURF)
 
     ax.axhspan(0.44, 0.56, color=MUTED, alpha=0.07, zorder=0)
@@ -99,8 +99,6 @@ def main():
 
     ax.set_xlabel("Cronbach's α   (internal consistency, per subscale)", fontsize=9.5, color=INK)
     ax.set_ylabel("Discriminability from mindless null   (AUC)", fontsize=9.5, color=INK)
-    ax.set_title("Reliability does not tell you whether a welfare instrument can discriminate",
-                 fontsize=11.5, color=INK, fontweight="bold", loc="left", pad=14)
     ax.text(0, 1.018, "Ryff-42 (AI) subscales · 5 model arms · 2 administration formats · "
                       "null = keyed random-intercept responder",
             transform=ax.transAxes, fontsize=8, color=MUTED)

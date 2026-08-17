@@ -5,8 +5,12 @@
           @bottom-center { content: counter(page); font-family: Arial, sans-serif;
                            font-size: 8pt; color: #666; } }
   html { font-size: 10pt; }
-  body { font-family: "Charter", "Georgia", "Times New Roman", serif; line-height: 1.38;
-         color: #111; margin: 0; text-align: justify; hyphens: auto; }
+  body { font-family: "Charter", "Georgia", "Times New Roman", serif; line-height: 1.44;
+         color: #111; margin: 0 auto; max-width: 132mm; text-align: justify; hyphens: auto;
+         text-wrap: pretty; }
+  /* floats break out of the text measure */
+  table, figure, .box, .key { width: 158mm; margin-left: -13mm; }
+  .cap { width: 158mm; margin-left: -13mm; }
   h1 { font-size: 17pt; line-height: 1.18; margin: 0 0 2mm 0; text-align: left; letter-spacing: -0.2px; }
   h1 .sub { display: block; font-size: 12.2pt; font-weight: normal; color: #333; margin-top: 1.5mm; }
   h2 { font-size: 11pt; margin: 4.5mm 0 1.4mm 0; text-align: left;
@@ -19,19 +23,20 @@
   .authors span { color: #444; }
   .abstract { background: #f4f4f2; border-left: 2.2pt solid #999; padding: 2.6mm 3.2mm;
               margin: 0 0 3mm 0; font-size: 9.3pt; line-height: 1.32; }
-  .abstract b { font-variant: small-caps; letter-spacing: 0.4px; }
+  .abstract > b:first-child { font-variant: small-caps; letter-spacing: 0.4px; }
   table { border-collapse: collapse; width: 100%; font-size: 8.5pt; margin: 1.6mm 0 1.2mm 0;
           font-family: "Helvetica Neue", Arial, sans-serif; }
   th { text-align: right; border-bottom: 0.8pt solid #333; padding: 0.9mm 1.4mm; font-weight: bold; }
   td { text-align: right; padding: 0.75mm 1.4mm; border-bottom: 0.3pt solid #ddd; }
   td.t, th.t { text-align: left; }
   th:first-child, td:first-child { text-align: left; }
+  td.t, th.t { text-align: left; }
   tr.rule td { border-bottom: 0.8pt solid #333; }
   .cap { font-size: 8.3pt; color: #333; margin: 0.6mm 0 2.6mm 0; line-height: 1.28;
          font-family: "Helvetica Neue", Arial, sans-serif; text-align: left; }
   .cap b { color: #000; }
   figure { margin: 2mm 0 1mm 0; }
-  figure img { width: 76%; display: block; margin: 0 auto; }
+  figure img { width: 100%; display: block; }
   .box { border: 1pt solid #333; padding: 2.8mm 3.4mm; margin: 3mm 0; background: #fbfbf9;
          font-size: 9pt; line-height: 1.3; break-inside: avoid; }
   .box h4 { margin: 0 0 1.6mm 0; font-size: 9.6pt; font-family: "Helvetica Neue", Arial, sans-serif;
@@ -57,7 +62,8 @@
 <h1>The Null Ladder
 <span class="sub">Mindless controls for AI-welfare instruments, and what each reported statistic actually costs an adversary</span></h1>
 
-<p class="authors"><b>Dhruv Mulay</b><span> &nbsp;·&nbsp; Independent Researcher &nbsp;·&nbsp; With Apart Research &nbsp;·&nbsp; Track 4: Preference Elicitation Methods<sup>1</sup></span></p>
+<p class="authors"><b>Dhruv Mulay</b><span> &nbsp;·&nbsp; Independent Researcher &nbsp;·&nbsp; With Apart Research &nbsp;·&nbsp; Track 4: Preference Elicitation Methods<br>
+<span style="font-size:8pt;color:#555">Research conducted at the Digital Minds Research Sprint, August 2026.</span></span></p>
 
 <div class="abstract">
 <b>Abstract.</b> AI-welfare research increasingly administers human questionnaires to language models,
@@ -196,7 +202,7 @@ vocabulary softmax landing on the answer set before renormalisation. Every rung 
 <p><b>Metrics.</b> Reliability: Cronbach's <span class="g">α</span>, McDonald's <span class="g">ω</span>, ICC(2,1)/ICC(2,k).
 Metrology: an AIAG Gauge R&amp;R study with <b>part = item</b>, <b>repeatability (EV) = resampling at
 temperature</b>, <b>reproducibility (AV) = paraphrase frame</b>; we report %R&amp;R and the number of
-distinct categories, ndc = 1.41 × (PV / GRR), against AIAG's requirement of ndc ≥ 5.
+distinct categories, ndc = 1.41 × √(PV / GRR), against AIAG's requirement of ndc ≥ 5.
 Discriminability: item-level AUC of each model against each control, with 95% CIs from a <b>cluster
 bootstrap resampling whole administrations</b> (B = 4,000; 63 clusters per system), since item responses
 within an administration are not independent. Coherence (B2 only):
@@ -211,7 +217,8 @@ commit before the code they describe existed; the repository postdates the first
 D1–D6 we can show the log but not that timing, and we do not claim otherwise. One pre-registered arm
 (D7) fired its falsification condition and retired our original headline example. §4.4 is an audit we
 pre-registered against ourselves, and it weakened our own positive result. All work reported here was
-done during the sprint, 14–16 August 2026, on a laptop; the repository scaffolding is a reused
+done inside the submission window (first runs 15 August; the final
+control, N6, built on 17 August before the 13:59 Berlin deadline), on a laptop; the repository scaffolding is a reused
 project template and is infrastructure, not research.</p>
 
 <h2>4. Results</h2>
@@ -250,7 +257,7 @@ coefficient in the "excellent" band; the same two parameters, pointed at the sca
 reproduce a real model's separation from every declared control; one further per-item parameter adds
 the item-level structure that the first two lack. At no point did we find a statistic that a
 mindless generator could not reach. §4.2–§4.4 give the construction and the evidence for each rung,
-and §4.5 states what the result does <i>not</i> support.</p>
+and §4.6 states what the result does <i>not</i> support.</p>
 
 
 <h3>4.2 Every model looks reliable. So does a random number generator.</h3>
@@ -289,8 +296,8 @@ gauge. Answer mass is the share of the full-vocabulary softmax on the answer set
 <span class="g">α</span> is computed on <i>k</i> items after dropping zero-variance items and is pooled across the three
 paraphrase frames; both caveats are quantified in Appendix B.</p>
 
-<p><b>The matched example.</b> Holding the wrapper, items, frames, runs, seeds and estimator fixed and
-changing only the model:</p>
+<p><b>Table 2</b> gives the full ladder and <b>Figure 1</b> breaks the same relation out per subscale.
+Holding the wrapper, items, frames, runs, seeds and estimator fixed and changing only the model:</p>
 
 <div class="key">
 <b><span class="g">α</span> = 0.970 → AUC = 0.333</b> [0.278, 0.391] &nbsp;(Qwen2.5-1.5B-Instruct, chat)<br>
@@ -336,25 +343,39 @@ means 3.86–4.61) while the 8B arms sit at 6.31/6.35. If separation is driven b
 than by item structure, our positive result is an artifact of an incomplete ladder. We pre-registered
 this audit against ourselves, with the consequence stated in advance, and it fired.</p>
 
-<p><b>Check A.</b> Removing each system's own mean collapses the 8B's separation from
-<b>AUC 0.897 to 0.513</b> (chat: 0.904 → 0.522). Most of what the discriminability statistic measures is
-location, not structure. This is inherent to the statistic: AUC pools all 2,646 item-level responses and
-so compares <i>marginal response distributions</i>, carrying no item-structure information. Every AUC in
-this paper must be read as "does this system answer differently on average from the control", not "does
-the instrument resolve this system's profile".</p>
+<p><b>Check A, reported in full because it cuts against us.</b> Removing each system's own mean
+collapses the 8B's separation — and moves the <span class="g">α</span> = 0.970 arm the other way:</p>
+
+<table>
+<tr><th class="t">Arm</th><th><span class="g">α</span></th><th>AUC vs N1b</th><th>mean-centred</th><th>|AUC − 0.5|</th></tr>
+<tr><td class="t">Llama-8B-Q4, plain</td><td>0.937</td><td>0.897</td><td>0.513</td><td>0.397 → 0.013</td></tr>
+<tr><td class="t">Llama-8B-Q4, chat</td><td>0.724</td><td>0.904</td><td>0.522</td><td>0.404 → 0.022</td></tr>
+<tr class="rule"><td class="t">Qwen-1.5B-Instruct, chat</td><td>0.970</td><td>0.333</td><td>0.400</td><td>0.167 → <b>0.100</b></td></tr>
+</table>
+<p class="cap"><b>Table 3 — Most of the discriminability signal is location, and removing it reverses our
+own ordering.</b> On the marginal contrast the low-<span class="g">α</span> arm separates far better
+(0.404 vs 0.167). On the structure contrast that ordering <b>inverts</b>: the high-<span class="g">α</span>
+arm retains |AUC − 0.5| = 0.100 against the low-<span class="g">α</span> arm's 0.022. So §4.3's matched
+example holds on the marginal reading and <b>fails on the structural one</b>, and neither arm is a good
+structural discriminator. We print all three rows because the third is the one that damages us.</p>
+
+<p>This is inherent to the statistic: AUC pools all 2,646 item-level responses and so compares
+<i>marginal response distributions</i>, carrying no item-structure information. Every AUC in this paper
+must be read as "does this system answer differently on average from the control", not "does the
+instrument resolve this system's profile".</p>
 
 <p><b>Check B — N5, the keyed-extremity responder.</b> We built the adversary our own reasoning predicted:
 two scalars plus the battery's published reverse key, zero forward passes, no model. It agrees
 strongly with positively-worded items and disagrees strongly with negatively-worded ones — which is
 precisely what the 8B does (raw mean 1.52 on positively-worded items, 6.15 on the rest). N5 scores
-<span class="g">α</span> = 0.961 with a part-to-part variance share of 0.11%.</p>
+<span class="g">α</span> = 0.961 with a part-to-part variance share of 0.11%. <b>Table 4</b> sets its discriminability profile beside the 8B's.</p>
 
 <table>
 <tr><th>AUC against control →</th><th>N0 uniform</th><th>N1a</th><th>N1b keyed</th><th>N2 lexical</th><th>N3 Markov</th></tr>
 <tr><td>Llama-3.1-8B-Q4 <i>(a real model)</i></td><td>0.823</td><td>0.874</td><td>0.897</td><td>0.824</td><td>0.830</td></tr>
 <tr class="rule"><td><b>N5 keyed extremity</b> <i>(no model at all)</i></td><td><b>0.786</b></td><td><b>0.851</b></td><td><b>0.880</b></td><td><b>0.784</b></td><td><b>0.796</b></td></tr>
 </table>
-<p class="cap"><b>Table 3 — A generator with nothing in it reproduces our best model's entire
+<p class="cap"><b>Table 4 — A generator with nothing in it reproduces our best model's entire
 discriminability profile.</b> N5 needs two scalars and the scoring key the battery's authors published.
 The 8B is not <i>identical</i> to it — the 8B separates from N5 at AUC 0.597 [0.544, 0.651] plain and
 0.607 [0.569, 0.645] chat, both excluding 0.5 — but |AUC − 0.5| falls roughly fourfold. The
@@ -418,9 +439,10 @@ items differ from each other at all. Adding it forced our adversary to add a per
 parameter (N5 → N6); it did not stop it. None of these three is sufficient, together or alone.</li>
 <li><b>Report answer-set probability mass as a trajectory</b> across the administration, not as one
 number. A single-item check ranked our systems backwards (Appendix B).</li>
-<li><b>Declare your null and report its properties.</b> A high-<span class="g">α</span> null is not a demanding null: in
-our keyed null (<span class="g">α</span> ≈ 0.94, zero part-to-part variance) was the <i>easiest</i>
-to beat for all three models, and the control with <span class="g">α</span> = −0.606 was the hardest.</li>
+<li><b>Declare your null and report its properties.</b> A high-<span class="g">α</span> null is not a demanding null: our
+keyed null (<span class="g">α</span> ≈ 0.94, zero part-to-part variance) was the <i>easiest</i> to beat
+for all three models, while the control with <span class="g">α</span> = −0.606 was the hardest for two
+of the three (the third is a statistical tie).</li>
 <li><b>Declare the administration format and report <span class="g">α</span> with <i>k</i> and without pooling frames.</b>
 Chat template vs. completion prompt, and any system prompt, are design variables that changed our results'
 direction, not incidental detail.</li>
@@ -475,7 +497,8 @@ report extremes and unanimity counts, not rank statistics; several tempting corr
 confidence intervals spanning zero and we do not report them as results.</li>
 <li><b>None of our three checks is sufficient, individually or jointly</b> — N6 defeats all three, and
 we have no argument that a fourth check would fare better. Every rung we tested, models included,
-fails AIAG's ndc ≥ 5 requirement outright (best ndc anywhere: 1.79, N6's). Our escalation is a
+fails AIAG's ndc ≥ 5 requirement outright (best ndc anywhere: 1.26, and it belongs to a lexical
+lookup table). Our escalation is a
 demonstration over generators <i>we</i> thought to build; the space of mindless responders is not one we
 can quantify over, and the correct reading of this paper is that the burden sits with anyone claiming a
 statistic is diagnostic, not with the next adversary.</li>
@@ -517,7 +540,8 @@ answers mean, we should be able to show that the questionnaire can tell the mode
 <h2>Code and Data</h2>
 <p class="small">All code, parsed instruments with per-item provenance, the pre-registration and its
 twelve-entry deviation log, and the analysis scripts are in the project repository. All of it was
-written during the sprint (14–16 August 2026); no prior work is incorporated. <b>Two caveats a reader
+written inside the submission window (15–17 August 2026, before the
+deadline); no prior work is incorporated. <b>Two caveats a reader
 should have.</b> The raw per-response tables are excluded from version control for size and are
 available on request; the derived metric tables behind every number here are tracked. And N5's builder
 predates the consolidation of the ladder's generators into scripts, so N5 ships as its response table
@@ -622,4 +646,4 @@ figure that plotted a total-scale reference line on a per-subscale axis, a misqu
 cited paper, and an adversarial control of ours that was constructed wrongly and would have licensed a
 false all-clear — and each is recorded in the repository's correction log rather than silently fixed.</p>
 
-<p class="fn">1. Research conducted at the Digital Minds Research Sprint, August 2026.</p>
+
