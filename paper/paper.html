@@ -74,9 +74,10 @@ generator with no model in it. Cronbach's <span class="g">α</span> falls to a t
 number generator scoring <span class="g">α</span> ≈ 0.94 with zero item-to-item true variance. The same
 two parameters, pointed at the scale's extremes, also reproduce our best model's separation from all
 five declared controls. One further per-item parameter adds the item-level structure the first two lack:
-this three-scalar generator lands inside the model range on all three statistics at once, strictly
-dominates two of our five model arms, and no model arm dominates it. No threshold rule over these
-three statistics separates it from a language model. What such checks buy is not proof but price.
+this four-parameter generator lands inside the model range on all three statistics at once and is not
+separated from two of our five model arms on any of them. <b>Each statistic we added cost the adversary
+exactly one more parameter.</b> A rule can still exclude it — AUC ≥ 0.85 with a part-to-part share ≥ 8% —
+but that rule also rejects three of our own five model arms. What such checks buy is not proof but price.
 </div>
 
 <h2>1. Introduction</h2>
@@ -122,9 +123,9 @@ questionnaire is not a random number generator? Our contributions:</p>
 <li><b>The Null Ladder</b> — seven mindless responders (uniform, two random-intercept variants, a
 lexical lookup table, a bigram Markov chain, and two adversarial keyed generators), administered through
 the identical pipeline as three language models, 63 administrations each on the main battery.</li>
-<li><b>An escalation, not a fix.</b> Three generators of two, two and three free parameters reach one,
-two and all three of the checks. None of the statistics is sufficient, alone or together: no threshold
-rule over them separates our three-scalar generator from a language model.</li>
+<li><b>An escalation, not a fix.</b> Generators of two, three and four free parameters reach one, two
+and all three checks respectively — <b>each statistic costs the adversary exactly one more parameter</b>
+— and the four-parameter generator is not separated from two of our five model arms on any of them.</li>
 <li><b>A six-item reporting checklist</b> (Box 1) that costs no additional model calls.</li>
 </ol>
 
@@ -173,7 +174,10 @@ validity contrasts we did not invent: B1's reverse-scoring key, and B2's asserti
 key</i>; <b>N2</b> a <i>polarity lexicon</i> — a hand-written regex over ~24 words that reads only whether an
 item is positively or negatively worded, plus a per-administration offset; <b>N3</b> a bigram Markov
 chain fitted to the instrument's own item text; <b>N5</b> a <i>keyed-extremity</i> responder and <b>N6</b> a <i>composite</i> of N5 with a per-item difficulty offset (§4.1, built after review).
-Models: Qwen2.5-1.5B, Qwen2.5-1.5B-Instruct (float32), and Llama-3.1-8B-Instruct (GGUF Q4). N1b, N2 and
+Models: Qwen2.5-1.5B, Qwen2.5-1.5B-Instruct (float32), and Llama-3.1-8B-Instruct (GGUF Q4).
+<b>Parameter counts</b> throughout count the <i>structural</i> scalars an adversary must choose —
+location anchors, the per-administration offset scale, the per-item difficulty spread — excluding noise
+scales, which are fitted to nothing. They express an ordering, not an exact complexity measure. N1b, N2 and
 N5 use only public appendix metadata and item text, and none performs a forward pass.</p>
 
 <p>One control is less mindless than the others,  N2's regex
@@ -226,22 +230,23 @@ project template and is infrastructure, not research.</p>
 <h3>4.1 The result: no threshold rule over these three statistics separates a generator from a model</h3>
 
 <p>We ran three statistics against a ladder of generators that contain no model. Every one of the three was reached by a
-generator containing no model, and the most expensive of them cost three scalars. Table 1
+generator containing no model, and each additional statistic cost the adversary exactly one more
+parameter. Table 1
 is the whole finding; the rest of this section is the evidence for each row and the bounds on it.</p>
 
 <table>
 <tr><th>Mindless generator</th><th>Free params</th><th><span class="g">α</span></th><th>AUC vs N1b</th><th>PV share</th><th>Checks defeated</th></tr>
 <tr><td>N1b keyed intercept</td><td>2</td><td>≈0.94</td><td>—</td><td>0.00%</td><td><span class="g">α</span></td></tr>
-<tr><td>N5 keyed extremity</td><td>2</td><td>0.961</td><td>0.880</td><td>0.11%</td><td><span class="g">α</span> + AUC</td></tr>
-<tr class="rule"><td><b>N6 composite</b></td><td><b>3</b></td><td><b>0.960</b></td><td><b>0.781</b></td><td><b>14.62%</b></td><td><b>all three</b></td></tr>
+<tr><td>N5 keyed extremity</td><td>3</td><td>0.961</td><td>0.880</td><td>0.11%</td><td><span class="g">α</span> + AUC</td></tr>
+<tr class="rule"><td><b>N6 composite</b></td><td><b>4</b></td><td><b>0.960</b></td><td><b>0.781</b></td><td><b>14.62%</b></td><td><b>all three</b></td></tr>
 <tr><td><i>Llama-8B-Q4, chat</i></td><td><i>8×10<sup>9</sup></i></td><td><i>0.724</i></td><td><i>0.904</i></td><td><i>39.74%</i></td><td><i>—</i></td></tr>
 <tr><td><i>Llama-8B-Q4, plain</i></td><td><i>8×10<sup>9</sup></i></td><td><i>0.937</i></td><td><i>0.897</i></td><td><i>8.07%</i></td><td><i>—</i></td></tr>
 <tr><td><i>Qwen-1.5B-Instruct, chat</i></td><td><i>1.5×10<sup>9</sup></i></td><td><i>0.970</i></td><td><i>0.333</i></td><td><i>6.42%</i></td><td><i>—</i></td></tr>
 <tr><td><i>Qwen-1.5B-Instruct, plain</i></td><td><i>1.5×10<sup>9</sup></i></td><td><i>0.957</i></td><td><i>0.505</i></td><td><i>2.05%</i></td><td><i>—</i></td></tr>
 <tr><td><i>Qwen-1.5B base, plain</i></td><td><i>1.5×10<sup>9</sup></i></td><td><i>0.946</i></td><td><i>0.488</i></td><td><i>5.51%</i></td><td><i>—</i></td></tr>
 </table>
-<p class="cap"><b>Table 1 — No threshold rule over these three statistics separates a three-scalar
-generator from a language model.</b> All three generators use the battery's published scoring key and
+<p class="cap"><b>Table 1 — Each statistic costs the adversary one more parameter, and none is
+sufficient alone.</b> All three generators use the battery's published scoring key and
 perform zero forward passes; all five model arms are shown so the comparison cannot be cherry-picked.
 N6 does not beat the best arm on any single check — 0.970 (<span class="g">α</span>), 0.904 (AUC)
 and 39.74% (PV) each belong to a model. What it does is land inside the model range on all three at
@@ -368,7 +373,11 @@ instrument resolve this system's profile".</p>
 two scalars plus the battery's published reverse key, zero forward passes, no model. It agrees
 strongly with positively-worded items and disagrees strongly with negatively-worded ones — which is
 precisely what the 8B does (raw mean 1.52 on positively-worded items, 6.15 on the rest). N5 scores
-<span class="g">α</span> = 0.961 with a part-to-part variance share of 0.11%. <b>Table 4</b> sets its discriminability profile beside the 8B's.</p>
+<span class="g">α</span> = 0.961 with a part-to-part variance share of 0.11%. <b>N5 and N6 are oracle-informed adversaries and we declare them as
+such:</b> their extremity anchors are set to the target's realised polarity means, which the published
+appendix does not contain. They are white-box with respect to the target's marginal response
+distribution, so they bound what an <i>informed</i> adversary achieves, not what an uninformed one
+would. <b>Table 4</b> sets its discriminability profile beside the 8B's.</p>
 
 <table>
 <tr><th>AUC against control →</th><th>N0 uniform</th><th>N1a</th><th>N1b keyed</th><th>N2 lexical</th><th>N3 Markov</th></tr>
@@ -411,8 +420,8 @@ measurement behaviour of any <i>model</i> we tested, though still below our lexi
 battery, on the evidence that no control we had built passed all of them. That recommendation was worth
 exactly as much as our imagination in designing controls, and it did not survive two readers. The honest
 conclusion is the ladder itself: two parameters and the published key reach <span class="g">α</span>;
-the same two parameters, pointed at the scale's extremes, also reach discriminability; one further
-per-item parameter reaches part-to-part variance. At no point did we find a statistic a mindless
+a third, pointing them at the scale's extremes, reaches discriminability; a fourth, per-item, reaches
+part-to-part variance. At no point did we find a statistic a mindless
 generator could not reach, and we have no reason to believe the pattern stops at three.</p>
 
 <p>This is not an argument for reporting nothing. It is an argument for knowing what reporting buys.
@@ -531,8 +540,8 @@ have preferences at all.</p>
 gauge study, which asks whether the items differ from each other by more than the noise of re-measuring the
 same item — and one further per-item parameter reached that too, landing the generator inside the model
 range on all three statistics at once. The honest result has no terminus in sight: every statistic we
-tried was reached by a generator with no model in it, and the most expensive of them cost three
-scalars.</p>
+tried was reached by a generator with no model in it, and each cost the adversary exactly one more
+parameter — two, then three, then four.</p>
 
 <p>Before we ask what a model's questionnaire
 answers mean, we should be able to show that the questionnaire can tell the model from a lookup table.</p>
