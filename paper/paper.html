@@ -8,8 +8,6 @@
   body { font-family: "Charter", "Georgia", "Times New Roman", serif; line-height: 1.44;
          color: #111; margin: 0 auto; max-width: 132mm; text-align: justify; hyphens: auto;
          text-wrap: pretty; }
-  /* floats break out of the text measure */
-  table, figure, .box, .key, .cap { box-sizing: border-box; width: 158mm; margin-left: -13mm; }
   h1 { font-size: 17pt; line-height: 1.18; margin: 0 0 2mm 0; text-align: left; letter-spacing: -0.2px; }
   h1 .sub { display: block; font-size: 12.2pt; font-weight: normal; color: #333; margin-top: 1.5mm; }
   h2 { font-size: 11pt; margin: 4.5mm 0 1.4mm 0; text-align: left;
@@ -56,6 +54,11 @@
         margin-top: 3mm; line-height: 1.28; }
   .pagebreak { break-before: page; }
   .avoid { break-inside: avoid; }
+  /* Wide elements break out of the text measure. MUST come last: the margin
+     shorthands above reset margin-left and silently re-introduced the overflow
+     that clipped every caption and Box 1 at the right page edge. */
+  table, figure, .box, .key, .cap {
+    box-sizing: border-box; width: 156mm; margin-left: -12mm; margin-right: 0; }
 </style>
 
 <h1>The Null Ladder
