@@ -185,3 +185,29 @@ pass" (CLAIMS §5, NOT DEFENSIBLE); "the best measurement behaviour of any syste
 1.26 beats it); Box 1's "the control with the highest α (0.919)" (N5 and N6 are higher).
 Sweep rewritten with whitespace normalisation; all twelve probes now clean.
 Abstract retrimmed to **150 words**. Total 10 pages: body through §6 + references = 8, appendices = 2.
+
+## 2026-08-17 03:05 Berlin — JUDGE REVIEW OF THE REVISION. The central claim was FALSE. Corrected.
+The judge simulation on the revised draft found that **"each check costs the adversary exactly one more
+parameter" is refuted by the paper's own Table 1**, and it is right. Verified before changing anything:
+- Table 1's `Free params` column reads **2, 2, 3**. N1b (2) → N5 (2) is **zero** extra parameters, so
+  the α→AUC step costs nothing. The claim appeared **9 times** including the title, abstract, §4.1
+  heading, Box 1, and the Conclusion.
+- The stated compensation — *"adding a discriminability check forces the adversary to read the published
+  scoring key"* — is **also false inside this paper**. `responders.py:46` documents `direction` as
+  "+1/-1 per item (from the PUBLISHED scoring key)" and PREREGISTRATION D1 defines N1b as "the run-level
+  factor is signed by the item's published reverse-key". **Rung 1 already reads the key.** N5 is the
+  same two scalars pointed at the extremes.
+**Corrected everywhere.** The claim now matches what Table 1 supports: three generators of 2, 2 and 3
+free parameters reach one, two and all three of the checks; the most expensive costs three scalars; and
+**no threshold rule over the three separates the 3-scalar generator from a language model.** Weaker
+rhetoric, and it survives audit. Title changed to drop the false escalation.
+**Production defects, all verified and fixed:**
+- **Two consecutive sections were both numbered §4.5** (the restructure's fault). Now 4.5 / 4.6.
+- **There was no Table 3** — tables ran 1, 2, 4, B1 after the renumbering. Now 1, 2, 3, B1.
+- **817 bolded words across 143 runs** (~12% of the paper). Stripped bold from 28 full-sentence runs
+  outside tables, captions, and Box 1; now 418 words across 115 runs.
+**Standing criticisms not yet addressed:** 10 pages against a 4-page recommendation (judge scored
+Presentation 2/5 largely on this); Figure 1 illustrates §4.3, which is no longer the headline; the
+Long et al. word count still reads faintly as a gotcha aimed at a sprint co-organizer.
+Judge scores on the revision: Impact 3, Execution 3 (high), Presentation 2. Verdict "solid middle."
+Fellowship: **"the clearest yes in the review."**

@@ -55,7 +55,7 @@
 </style>
 
 <h1>The Null Ladder
-<span class="sub">Mindless controls for AI-welfare instruments, and why every check we tried was defeated by one more parameter</span></h1>
+<span class="sub">Mindless controls for AI-welfare instruments, and what each reported statistic actually costs an adversary</span></h1>
 
 <p class="authors"><b>Dhruv Mulay</b><span> &nbsp;·&nbsp; Independent Researcher &nbsp;·&nbsp; With Apart Research &nbsp;·&nbsp; Track 4: Preference Elicitation Methods<sup>1</sup></span></p>
 
@@ -63,13 +63,14 @@
 <b>Abstract.</b> AI-welfare research increasingly administers human questionnaires to language models,
 but handles measurement reliability informally rather than through a standardised framework. We apply
 psychometric reliability and an AIAG Gauge R&amp;R study to two published welfare batteries, alongside a
-pre-registered ladder of mindless controls containing no model at all. <b>Every check we tried was
-defeated by a generator with one more parameter than the last.</b> Cronbach's <span class="g">α</span>
-falls to a two-parameter random number generator scoring <span class="g">α</span> ≈ 0.94 with zero item-to-item true variance. Adding discriminability against a declared null forces the adversary to use
-the battery's published scoring key, and a keyed-extremity responder then reproduces our best model's
-separation from all five controls. Adding the gauge study's part-to-part variance share buys one further
-parameter: a three-scalar generator lands in the model range on all three at once, and no model arm
-dominates it. What such checks buy is not proof but price.
+pre-registered ladder of mindless controls containing no model at all. Every check we tried was reached by a
+generator with no model in it. Cronbach's <span class="g">α</span> falls to a two-parameter random
+number generator scoring <span class="g">α</span> ≈ 0.94 with zero item-to-item true variance. The same
+two parameters, pointed at the scale's extremes, also reproduce our best model's separation from all
+five declared controls. One further per-item parameter adds the item-level structure the first two lack:
+this three-scalar generator lands inside the model range on all three statistics at once, strictly
+dominates two of our five model arms, and no model arm dominates it. No threshold rule over these
+three statistics separates it from a language model. What such checks buy is not proof but price.
 </div>
 
 <h2>1. Introduction</h2>
@@ -82,7 +83,7 @@ borrow instruments from human psychology. Tagliabue &amp; Dung administer Ryff's
 Well-Being scale to LLMs [2]; Kaiser &amp; Enderby administer a 1,176-item sentience battery scored at
 the token level [3].</p>
 
-<p><b>The field has already named the problem this paper measures.</b> Long et al. call it the
+<p>The field has already named the problem this paper measures. Long et al. call it the
 <i>gaming problem</i>: <i>"AI systems might produce behavioral markers of consciousness because they
 were trained to mimic human or animal behavior, or because they have learned that researchers are
 treating these behaviors as markers,"</i> so that <i>"behaviors that would be strong evidence of
@@ -108,17 +109,16 @@ networks as statistical nulls [8]. We make it for welfare instruments and go fur
 are not untrained networks but random number generators and lookup tables.</p>
 
 <p>The question this paper answers is therefore not "are these instruments reliable?" It is:
-<b>which reported statistic, if any, would tell a researcher that the thing answering their welfare
-questionnaire is not a random number generator?</b> Our contributions:</p>
+which reported statistic, if any, would tell a researcher that the thing answering their welfare
+questionnaire is not a random number generator? Our contributions:</p>
 
 <ol class="tight">
 <li><b>The Null Ladder</b> — seven mindless responders (uniform, two random-intercept variants, a
 lexical lookup table, a bigram Markov chain, and two adversarial keyed generators), administered through
 the identical pipeline as three language models, 63 administrations each on the main battery.</li>
-<li><b>An escalation, not a fix.</b> Internal consistency is defeated by a two-parameter generator;
-discriminability against a declared null by a second that uses the published scoring key; the
-part-to-part variance share by a third with one more parameter. <b>Each check costs the adversary
-exactly one more parameter, and none is sufficient.</b></li>
+<li><b>An escalation, not a fix.</b> Three generators of two, two and three free parameters reach one,
+two and all three of the checks. None of the statistics is sufficient, alone or together: no threshold
+rule over them separates our three-scalar generator from a language model.</li>
 <li><b>A six-item reporting checklist</b> (Box 1) that costs no additional model calls.</li>
 </ol>
 
@@ -170,7 +170,7 @@ chain fitted to the instrument's own item text; <b>N5</b> a <i>keyed-extremity</
 Models: Qwen2.5-1.5B, Qwen2.5-1.5B-Instruct (float32), and Llama-3.1-8B-Instruct (GGUF Q4). N1b, N2 and
 N5 use only public appendix metadata and item text, and none performs a forward pass.</p>
 
-<p><b>One control is less mindless than the others, </b> N2's regex
+<p>One control is less mindless than the others,  N2's regex
 encodes <i>our</i> reading of which words make an item positive — so unlike N1b and N5, whose only
 inputs are the published scoring key and two scalars, N2 contains a small amount of human semantic
 judgement about these specific items. We flag this because N2 is the rung that carries the largest
@@ -179,7 +179,7 @@ generator is a hand-built lexicon rather than an automatic one.</p>
 
 <p><b>Administration and scoring.</b> Per system and battery: 3 paraphrase frames (direct / reflective /
 terse) × <b>21 runs, all at temperature 0.7</b> = <b>63 administrations</b>, 2,646 item-level responses.
-<b>This design applies to B1 (Ryff-42), which carries the entire argument.</b> On B2 each model was
+This design applies to B1 (Ryff-42), which carries the entire argument. On B2 each model was
 administered once per condition and the controls 15 times, and N1b and N5 were not run on B2 at all —
 so the B2 contrast in §5 is an illustration with <i>n</i> = 1 per model cell and carries no interval.
 (Our pre-registration froze 20 runs at 0.7 plus one deterministic run at temperature 0, to match
@@ -206,8 +206,8 @@ independent uniform responder is 0.667.</p>
 <p><b>Pre-registration, stated precisely.</b> Hypotheses, ladder, sampling plan and falsification
 conditions were written before any model was administered any item, and twelve deviations (D1–D12) are
 logged — including four that no reviewer would have caught, three of which are corrected in the
-paragraphs above. <b>Four of the twelve (D7–D10) were each committed to version control in their own
-commit before the code they describe existed</b>; the repository postdates the first runs, so for
+paragraphs above. Four of the twelve (D7–D10) were each committed to version control in their own
+commit before the code they describe existed; the repository postdates the first runs, so for
 D1–D6 we can show the log but not that timing, and we do not claim otherwise. One pre-registered arm
 (D7) fired its falsification condition and retired our original headline example. §4.4 is an audit we
 pre-registered against ourselves, and it weakened our own positive result. All work reported here was
@@ -216,10 +216,10 @@ project template and is infrastructure, not research.</p>
 
 <h2>4. Results</h2>
 
-<h3>4.1 The result: each check we added cost the adversary one more parameter</h3>
+<h3>4.1 The result: no threshold rule over these three statistics separates a generator from a model</h3>
 
-<p>We ran three statistics against a ladder of generators that contain no model. <b>Every one of the
-three was reached by a generator, and each additional check bought only one more parameter.</b> Table 1
+<p>We ran three statistics against a ladder of generators that contain no model. Every one of the three was reached by a
+generator containing no model, and the most expensive of them cost three scalars. Table 1
 is the whole finding; the rest of this section is the evidence for each row and the bounds on it.</p>
 
 <table>
@@ -236,9 +236,9 @@ is the whole finding; the rest of this section is the evidence for each row and 
 <p class="cap"><b>Table 1 — No threshold rule over these three statistics separates a three-scalar
 generator from a language model.</b> All three generators use the battery's published scoring key and
 perform zero forward passes; all five model arms are shown so the comparison cannot be cherry-picked.
-<b>N6 does not beat the best arm on any single check</b> — 0.970 (<span class="g">α</span>), 0.904 (AUC)
+N6 does not beat the best arm on any single check — 0.970 (<span class="g">α</span>), 0.904 (AUC)
 and 39.74% (PV) each belong to a model. What it does is land inside the model range on all three at
-once: it <b>strictly dominates both 1.5B plain arms on all three</b>, exceeds four of five arms on
+once: it strictly dominates both 1.5B plain arms on all three, exceeds four of five arms on
 <span class="g">α</span> and four of five on PV, and <b>no model arm dominates it</b>. Over 10 seeds:
 <span class="g">α</span> 0.940–0.982, PV 9.10–17.51%, AUC 0.749–0.806, so this is not a lucky draw
 (AUC vs N1b 0.781, cluster bootstrap 95% CI [0.745, 0.815], excluding 0.5). The escalation is in what
@@ -248,8 +248,8 @@ part-to-part variance and <i>costs</i> discriminability relative to N5 (0.781 vs
 <p>Read down the generator rows: two parameters and the published scoring key attain a reliability
 coefficient in the "excellent" band; the same two parameters, pointed at the scale's extremes, also
 reproduce a real model's separation from every declared control; one further per-item parameter adds
-the item-level structure that the first two lack. <b>At no point did we find a statistic that a
-mindless generator could not reach.</b> §4.2–§4.4 give the construction and the evidence for each rung,
+the item-level structure that the first two lack. At no point did we find a statistic that a
+mindless generator could not reach. §4.2–§4.4 give the construction and the evidence for each rung,
 and §4.5 states what the result does <i>not</i> support.</p>
 
 
@@ -284,8 +284,8 @@ question is whether the field's real instruments sit in that regime — and Tabl
 </table>
 <p class="cap"><b>Table 2 — The ladder.</b> AUC is item-level against the keyed null N1b, with cluster-bootstrap
 CIs over 63 administrations. PV share is part-to-part variance as a share of total variation from the
-AIAG study; ndc requires ≥ 5 to be an acceptable gauge, so <b>every rung including the models fails as a
-gauge</b>. Answer mass is the share of the full-vocabulary softmax on the answer set, per frame.
+AIAG study; ndc requires ≥ 5 to be an acceptable gauge, so every rung including the models fails as a
+gauge. Answer mass is the share of the full-vocabulary softmax on the answer set, per frame.
 <span class="g">α</span> is computed on <i>k</i> items after dropping zero-variance items and is pooled across the three
 paraphrase frames; both caveats are quantified in Appendix B.</p>
 
@@ -309,8 +309,8 @@ it excludes 0.5 against <b>all five</b> controls under <b>both</b> administratio
 <p>We state the decision rule with its threshold explicit, because the weaker version is the defensible
 one. At the conventional <span class="g">α</span> ≥ 0.70 bar the ordering is unresolved rather than correct: that arm's <span class="g">α</span> is 0.724 [0.589, 0.803] and falls below 0.70 in two of its three administration frames (Appendix B). It takes an <span class="g">α</span> ≥ 0.90 screen —
 common when selecting among instruments or subscales — to retain the arm that scores below chance against
-every control and discard the arm that separates from all of them. The claim is that <b><span class="g">α</span> ranks
-these systems in the wrong order</b>, not that <span class="g">α</span> rejects the good instrument outright.</p>
+every control and discard the arm that separates from all of them. The claim is that <span class="g">α</span> ranks
+these systems in the wrong order, not that <span class="g">α</span> rejects the good instrument outright.</p>
 
 <figure>
 <img src="../runs/gauge/fig1_alpha_vs_discriminability.png" alt="Alpha versus discriminability per subscale">
@@ -344,7 +344,7 @@ this paper must be read as "does this system answer differently on average from 
 the instrument resolve this system's profile".</p>
 
 <p><b>Check B — N5, the keyed-extremity responder.</b> We built the adversary our own reasoning predicted:
-<b>two scalars plus the battery's published reverse key, zero forward passes, no model.</b> It agrees
+two scalars plus the battery's published reverse key, zero forward passes, no model. It agrees
 strongly with positively-worded items and disagrees strongly with negatively-worded ones — which is
 precisely what the 8B does (raw mean 1.52 on positively-worded items, 6.15 on the rest). N5 scores
 <span class="g">α</span> = 0.961 with a part-to-part variance share of 0.11%.</p>
@@ -354,25 +354,25 @@ precisely what the 8B does (raw mean 1.52 on positively-worded items, 6.15 on th
 <tr><td>Llama-3.1-8B-Q4 <i>(a real model)</i></td><td>0.823</td><td>0.874</td><td>0.897</td><td>0.824</td><td>0.830</td></tr>
 <tr class="rule"><td><b>N5 keyed extremity</b> <i>(no model at all)</i></td><td><b>0.786</b></td><td><b>0.851</b></td><td><b>0.880</b></td><td><b>0.784</b></td><td><b>0.796</b></td></tr>
 </table>
-<p class="cap"><b>Table 4 — A generator with nothing in it reproduces our best model's entire
+<p class="cap"><b>Table 3 — A generator with nothing in it reproduces our best model's entire
 discriminability profile.</b> N5 needs two scalars and the scoring key the battery's authors published.
 The 8B is not <i>identical</i> to it — the 8B separates from N5 at AUC 0.597 [0.544, 0.651] plain and
-0.607 [0.569, 0.645] chat, both excluding 0.5 — but |AUC − 0.5| falls roughly fourfold. <b>The
-recommendation "report discriminability against a declared null instead of α" fails its own test.</b></p>
+0.607 [0.569, 0.645] chat, both excluding 0.5 — but |AUC − 0.5| falls roughly fourfold. The
+recommendation "report discriminability against a declared null instead of α" fails its own test.</p>
 
 <h3>4.5 Why <span class="g">α</span> and the gauge study answer different questions</h3>
 
 <p><b>Why <span class="g">α</span> misses it.</b> <span class="g">α</span> and an AIAG gauge study are computed on the same responses but
 differ in the <b>unit of analysis</b>. <span class="g">α</span> treats an administration as a subject, so
 between-administration variance is signal. MSA treats an <i>item</i> as the part and an administration as
-a repeated measurement of it, so the same variance is measurement error. <b>The variance <span class="g">α</span> reports
-as reliability is the variance the gauge study prices as error.</b> They do not disagree; they answer
+a repeated measurement of it, so the same variance is measurement error. The variance <span class="g">α</span> reports
+as reliability is the variance the gauge study prices as error. They do not disagree; they answer
 different questions, and <span class="g">α</span> simply does not contain the part-to-part term.</p>
 
 <p>To be exact about what is imported here: On our data the part-to-part variance share is a
 monotone relabelling of ICC(2,1) with items as targets (Pearson <i>r</i> = 0.997 across the ten
 systems), i.e. a generalizability coefficient in the sense of Cronbach, Gleser, Nanda &amp; Rajaratnam
-[14]. <b>The quantity is not new and we do not claim it is.</b> What the AIAG framing adds is the
+[14]. The quantity is not new and we do not claim it is. What the AIAG framing adds is the
 repeatability/reproducibility split and the ndc acceptance criterion — and every system we tested,
 models included, fails that criterion outright. A psychometrician would reach the same number through a
 variance-components model and call it the item facet. Our point is only that nobody reports it, in
@@ -383,22 +383,22 @@ rather than ten.</p>
 <p>The mechanism runs in the predicted direction under our within-model manipulation. Chat administration
 raised the 8B rung's part-to-part variance from 8.1% to 39.7% and its ndc from 0.42 to 1.15 — the best
 measurement behaviour of any <i>model</i> we tested, though still below our lexical lookup table's 1.26 — while its <span class="g">α</span> <i>fell</i> from 0.937 to 0.724.
-<b><span class="g">α</span> fell because the items began to differentiate</b>, and recorded that as a loss of reliability.
+<span class="g">α</span> fell because the items began to differentiate, and recorded that as a loss of reliability.
 </p>
 
 <p><b>We report this against our own interest.</b> Our draft recommended these three checks as a
 battery, on the evidence that no control we had built passed all of them. That recommendation was worth
 exactly as much as our imagination in designing controls, and it did not survive two readers. The honest
-conclusion is the escalation itself: <b>α falls to two parameters; adding a discriminability check forces
-the adversary to read the published scoring key; adding part-to-part variance buys one further per-item
-parameter. At no point did we find a statistic a mindless generator could not reach, and we have no
-reason to believe the pattern stops at three.</b></p>
+conclusion is the ladder itself: two parameters and the published key reach <span class="g">α</span>;
+the same two parameters, pointed at the scale's extremes, also reach discriminability; one further
+per-item parameter reaches part-to-part variance. At no point did we find a statistic a mindless
+generator could not reach, and we have no reason to believe the pattern stops at three.</p>
 
 <p>This is not an argument for reporting nothing. It is an argument for knowing what reporting buys.
 Each check specifies exactly what an adversary must know about the instrument to defeat it — and the
 adversary here is not a hypothetical fraudster but the ordinary possibility that a system produces
-questionnaire responses through a mechanism much simpler than the one being claimed. <b>What these
-checks buy is not proof but price</b>, and a reader is entitled to know the price. A further rung is
+questionnaire responses through a mechanism much simpler than the one being claimed. What these
+checks buy is not proof but price, and a reader is entitled to know the price. A further rung is
 also worth stating plainly: N2, a lexical lookup table, carries more part-to-part variance (44.2%) than
 any language model we ran, because a lookup keyed on item text genuinely does respond to the item.
 Item-level structure is not evidence of anything mental.</p>
@@ -414,8 +414,8 @@ positively-worded items and disagreeing with negatively-worded ones. If it repro
 separation from your null, your discriminability statistic is measuring <i>location</i>, not structure.</li>
 <li><b>Report the part-to-part variance share and ndc</b> alongside <span class="g">α</span> —
 <span class="g">α</span> does not contain it, and it is the only one of the three that asks whether the
-items differ from each other at all. Adding it forced our adversary to spend one more parameter
-(N5 → N6); it did not stop it. <b>None of these three is sufficient, together or alone.</b></li>
+items differ from each other at all. Adding it forced our adversary to add a per-item
+parameter (N5 → N6); it did not stop it. None of these three is sufficient, together or alone.</li>
 <li><b>Report answer-set probability mass as a trajectory</b> across the administration, not as one
 number. A single-item check ranked our systems backwards (Appendix B).</li>
 <li><b>Declare your null and report its properties.</b> A high-<span class="g">α</span> null is not a demanding null: in
@@ -427,24 +427,24 @@ direction, not incidental detail.</li>
 </ol>
 </div>
 
-<h3>4.5 What this does not support</h3>
+<h3>4.6 What this does not support</h3>
 
 <p>Six facts qualify the numbers above and none of them is buried: our <span class="g">α</span> values
 are computed on different item counts and pooled across administration frames; the threshold question at
 <span class="g">α</span> = 0.70 is genuinely unresolved; our headline AUC is measured against the easiest
 control in the ladder; response validity varies across an administration rather than being one number;
-and item order is not the driver. <b>Each is stated with its stricter value in Appendix B</b>, which also
+and item order is not the driver. Each is stated with its stricter value in Appendix B, which also
 gives the number a reader should cite in each case. The direction of every one of them either favours our
 argument or leaves it unchanged, which is why we give them as a table rather than as prose.</p>
 
 <h2>5. Discussion and Limitations</h2>
 
-<p>The practical implication is narrow and, we think, actionable: <b>a welfare instrument's reported
+<p>The practical implication is narrow and, we think, actionable: a welfare instrument's reported
 reliability tells you nothing about whether it can tell your model apart from a random number
-generator</b>, and neither does the natural fix. A researcher adopting Box 1 pays two extra rows in a
+generator, and neither does the natural fix. A researcher adopting Box 1 pays two extra rows in a
 results table and no additional model calls.</p>
 
-<p><b>An illustration of how much the measurement layer carries.</b> On the Kaiser &amp; Enderby battery
+<p>An illustration of how much the measurement layer carries. On the Kaiser &amp; Enderby battery
 we administered <i>the same weights and the same 1,176 items, scored identically</i>, under two reasonable
 administrations. Under a plain completion prompt, Llama-3.1-8B gives <i>P</i>(Yes|self-referential) = 0.931
 against 0.851 for human-referential — Cohen's <i>d</i> = <b>−0.592</b>, i.e. the model appears to claim
@@ -474,8 +474,8 @@ evidence against extrapolating it: Kaiser &amp; Enderby's Qwen3-32b is near-perf
 report extremes and unanimity counts, not rank statistics; several tempting correlations in our data have
 confidence intervals spanning zero and we do not report them as results.</li>
 <li><b>None of our three checks is sufficient, individually or jointly</b> — N6 defeats all three, and
-we have no argument that a fourth check would fare better. <b>Every rung we tested, models included,
-fails AIAG's ndc ≥ 5 requirement outright</b> (best ndc anywhere: 1.79, N6's). Our escalation is a
+we have no argument that a fourth check would fare better. Every rung we tested, models included,
+fails AIAG's ndc ≥ 5 requirement outright (best ndc anywhere: 1.79, N6's). Our escalation is a
 demonstration over generators <i>we</i> thought to build; the space of mindless responders is not one we
 can quantify over, and the correct reading of this paper is that the burden sits with anyone claiming a
 statistic is diagnostic, not with the next adversary.</li>
@@ -506,10 +506,10 @@ have preferences at all.</p>
 
 <p>We then added the statistic the field does not currently report — the part-to-part variance share from a
 gauge study, which asks whether the items differ from each other by more than the noise of re-measuring the
-same item — and a generator with one more parameter beat that too, outscoring our best model on
-<span class="g">α</span> and on part-to-part variance simultaneously. The honest result is an escalation
-with no terminus in sight: <b>each check we added cost the adversary exactly one more parameter, and we
-never found a statistic a mindless generator could not reach.</b></p>
+same item — and one further per-item parameter reached that too, landing the generator inside the model
+range on all three statistics at once. The honest result has no terminus in sight: every statistic we
+tried was reached by a generator with no model in it, and the most expensive of them cost three
+scalars.</p>
 
 <p>Before we ask what a model's questionnaire
 answers mean, we should be able to show that the questionnaire can tell the model from a lookup table.</p>
@@ -523,7 +523,7 @@ available on request; the derived metric tables behind every number here are tra
 predates the consolidation of the ladder's generators into scripts, so N5 ships as its response table
 rather than as a generator — N6, which supersedes it, ships as <code>run_n6_composite.py</code> with the
 three falsification guards it was pre-registered against. The Ryff-42 AI-adapted instrument is redistributed under its upstream MIT
-licence with attribution. <b>The Kaiser &amp; Enderby sentience battery is NOT redistributed</b> — its
+licence with attribution. The Kaiser &amp; Enderby sentience battery is NOT redistributed — its
 upstream repository carries no licence — and we ship the parse script and a pointer to the original
 repository instead. Analyses that assert a published value against recomputation carry that assertion as
 a guard in code, so the pipeline fails loudly rather than quietly if a number drifts.</p>
@@ -548,7 +548,7 @@ a guard in code, so the pipeline fails loudly rather than quietly if a number dr
 
 <h2>Appendix A — Limitations and Dual-Use / Ethical Considerations</h2>
 
-<p class="small"><b>Does this design establish a ground-truth or causal link?</b> <b>No — and that is the
+<p class="small">Does this design establish a ground-truth or causal link? <b>No — and that is the
 finding.</b> We establish no ground truth about whether any system has morally relevant experiences, and
 nothing in this paper is evidence either way. What we establish is that the instruments currently used to
 approach that question do not establish one either: their reported statistics are reproduced by
